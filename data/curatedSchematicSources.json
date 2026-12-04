@@ -47,7 +47,8 @@
             "maxX": -300000,
             "minY": 390000,
             "maxY": 460000
-          }
+          },
+          "legendType": "East Oil Rig"
         }
       ],
       "unpinnedSources": [
@@ -123,7 +124,8 @@
             "maxX": -300000,
             "minY": 390000,
             "maxY": 460000
-          }
+          },
+          "legendType": "East Oil Rig"
         },
         {
           "type": "Treasure",
@@ -217,7 +219,8 @@
             "maxX": -300000,
             "minY": 390000,
             "maxY": 460000
-          }
+          },
+          "legendType": "East Oil Rig"
         },
         {
           "type": "Treasure",
@@ -315,7 +318,8 @@
             "maxX": -300000,
             "minY": 390000,
             "maxY": 460000
-          }
+          },
+          "legendType": "East Oil Rig"
         },
         {
           "type": "Oilrig Treasure Goal",
@@ -324,7 +328,8 @@
             "maxX": -750000,
             "minY": -660000,
             "maxY": -590000
-          }
+          },
+          "legendType": "Southwest Oil Rig"
         },
         {
           "type": "Treasure",

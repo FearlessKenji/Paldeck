@@ -11,8 +11,8 @@ const {
 const crypto = require(`node:crypto`);
 const path = require(`node:path`);
 const { createItemCards } = require(`../../../utils/itemCards.js`);
-const { Op } = require(`sequelize`);
 const { SearchSessions } = require(`../../../database/dbObjects.js`);
+const { cleanupExpiredSearchSessions } = require(`../../../utils/searchSessions.js`);
 const palFile = require(`../../../data/palData.json`);
 const { resolvedItemData } = require(`../../../utils/itemData.js`);
 const { createItemVariantIndex } = require(`../../../utils/itemVariants.js`);
@@ -473,7 +473,7 @@ async function storeSearch({ userId, criteria, results, originPalNumber = null, 
 	}
 
 	searchCache.set(searchId, state);
-	await SearchSessions.destroy({ where: { expires_at: { [Op.lte]: Date.now() } } });
+	await cleanupExpiredSearchSessions();
 	await SearchSessions.create({
 		search_id: searchId,
 		user_id: userId,

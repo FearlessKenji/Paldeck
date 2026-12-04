@@ -1,6 +1,6 @@
 # Paldeck
-Paldeck is an unofficial Discord companion bot for Palworld. It lets Discord users search pal information by name, number, element, work suitability, rarity, and drops.
-Paldeck is not affiliated with, endorsed by, or sponsored by Discord, Pocketpair, Palworld, Fandom, Top.gg, or any other third-party service.
+Paldeck is an unofficial Discord companion bot for Palworld. It lets Discord users search Pal and item information, plan breeding, review encounters, and read journals.
+Paldeck is not affiliated with, endorsed by, or sponsored by Discord, Pocketpair, Palworld, Fandom, or any other third-party service.
 
 ## How does it work?
 Paldeck uses Discord slash commands and autocomplete interactions through `discord.js`. Pal data is stored locally in `data/palData.json`, so pal lookups do not require a live Palworld API. When a user runs `/paldeck`, the bot searches that local data and replies with a Discord embed containing matching pal details, images, drops, work suitability, partner skill, and reference links.
@@ -10,11 +10,13 @@ The bot uses SQLite through Sequelize for local operational data such as joined 
 ## Features
 - Pal lookup by name or paldeck number
 - Pal search by element, work suitability, rarity, and drops
+- Item lookup and source browsing with local maps and icons
+- Breeding calculations, mutations, learned moves, and encounter recommendations
+- Searchable journals and Paldeck update subscriptions
 - Autocomplete for supported pal names, suitabilities, and drops
 - Discord embeds with pal details, images, and reference links
 - `/suggest` command for feature ideas and feedback
-- `/vote` command for the Top.gg voting link
-- Owner-only user and server restriction controls
+- Owner-only user and server restriction controls that block all bot processing
 - Local SQLite storage for bot operation
 - GitHub Pages-ready privacy policy and terms
 
@@ -29,8 +31,13 @@ The bot uses SQLite through Sequelize for local operational data such as joined 
 | `/item name:<name> rarity:<rarity>` | Look up an item; rarity selects the exact schematic or equipment variant. |
 | `/item source:<source>` | Browse deduplicated, paginated items from a normalized source such as Gold Chests, Towers, or Fishing. |
 | `/breed` | Calculate breeding children, parent pairs, and partner options. |
+| `/journal name:<name>` | Look up a journal or note and display its recorded location map. |
+| `/raid normal` and `/raid hard` | Get Summoning Altar raid recommendations and rewards. |
+| `/tower normal` and `/tower hard` | Get tower recommendations, rewards, and location maps. |
 | `/help` | Show Paldeck command usage help. |
 | `/suggest` | Send a feature suggestion to the configured suggestions channel. Do not submit sensitive data. |
+| `/updates channel`, `/updates clear`, and `/updates send-latest` | Configure Paldeck patch-note announcements for a server. |
+| `/announce patch-notes` | Owner-only command to broadcast the latest patch notes to subscribed servers. |
 
 ### Guild Commands
 | Command | Description |
@@ -48,7 +55,7 @@ In the configured direct-message inbox, the bot owner can reply to a forwarded D
 Global command updates can take time to appear in Discord. Guild commands are deployed only to the server matched by `guildId` in `config/config.json`, and usually appear much faster for testing.
 
 ## Requirements
-- Node.js compatible with `discord.js` v14
+- Node.js 22 or newer
 - A Discord application and bot token
 - A Discord server for testing guild commands
 
@@ -83,7 +90,7 @@ Copy `config/blank.json` to `config/config.json` and fill in the required fields
 $ Copy-Item config/blank.json config/config.json
 ```
 
-- botOwner - Copy and paste your Discord user ID for owner-only commands.
+- botOwner - Copy and paste your Discord user ID for owner-only commands. A comma-separated list or `botOwners` array is also supported.
 - guildId - Copy and paste your Discord server ID for private guild-access commands.
 
 `.env` and `config/config.json` are ignored by Git. Do not commit bot tokens or private IDs you do not want public.
@@ -151,7 +158,7 @@ Use `/paldeck search` to combine criteria:
 - drops - Filter by item drops.
 - farmable - Filter by Ranch-produced materials.
 
-The bot replies with matching pal information in Discord embeds. Search results are paginated in batches of 25 with previous and next buttons. Search pagination sessions expire after about 15 minutes. If no match is found, it replies with a private "Nothing found" message.
+The bot replies with matching pal information in Discord embeds. Search results are paginated in batches of 25 with previous and next buttons. Search pagination sessions expire after about 15 minutes and are removed by scheduled cleanup. If no match is found, it replies with a private "Nothing found" message.
 
 ## Audit Palworld data
 
@@ -163,6 +170,8 @@ $ npm run audit:palworld-data
 ```
 
 Item availability decisions are stored in `data/itemAvailability.json` with their reviewed Palworld build and rationale. CI validates that snapshot without requiring a game installation:
+
+The current checked-in Palworld data target is build `25246127`. Regenerate all build-keyed snapshots before accepting data from a different installed build.
 
 ```console
 $ npm run validate:item-availability
@@ -277,15 +286,16 @@ To pass custom options, run the script directly:
 $ node scripts/breeding/audit-paldb.js --limit 10
 ```
 
-## Suggestions and voting
+## Suggestions
 Use `/suggest` to send a feature idea or feedback message. Suggestions are posted to the suggestions channel configured in the SQLite database and numbered from saved suggestion records.
-Use `/vote` to get the Paldeck Top.gg voting link.
 
 Do not submit private, confidential, or sensitive information through `/suggest`.
 
 ## Owner controls
 The `/ban` and `/unban` commands are intended for the bot owner. They are guarded by the `botOwner` value in `config/config.json`.
-Owner controls can restrict or unrestrict users and servers. Server restrictions may store server IDs, server names, owner IDs, and owner usernames so the bot can prevent abuse and avoid rejoining restricted servers.
+Owner controls can restrict or unrestrict users and servers. A user restriction blocks slash commands, autocomplete, message controls, direct messages, and suggestion replies. If a restricted user owns a server where Paldeck is installed, the bot leaves that server immediately and leaves again if the server is re-invited while its owner remains restricted.
+
+Server restrictions may store server IDs, server names, owner IDs, and owner usernames so the bot can prevent abuse and avoid rejoining restricted servers.
 
 ## GitHub Pages
 The `docs` folder contains the public pages for GitHub Pages:

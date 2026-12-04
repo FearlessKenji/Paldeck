@@ -2,10 +2,16 @@
 
 Notable changes to Paldeck are documented here.
 
-## Unreleased
+## v1.12.2 - 2026-12-04
 
+- Enforced user and server bans across commands, autocomplete, message controls, direct messages, suggestion replies, and guild invitations; `/ban user` now also leaves servers owned by the restricted user.
+- Updated runtime dependencies to patched releases, pinned the Node.js 22 baseline, and cleared the production and development dependency audits.
+- Added full data-validation jobs to CI and made release publication wait for lint, smoke, data, and dependency-audit success.
+- Regenerated installed-game table, Pal, item, journal, location, boss, and encounter snapshots for build `25246127`; normalized item-map presentation and confirmed zero recipe, legality, Pal-field, level-up-move, and breeding-combination mismatches.
+- Renamed the Snock Terra thumbnail and habitat assets to match the corrected Pal name and added Pal asset-existence validation.
+- Added scheduled cleanup for expired Pal search sessions.
+- Updated command help and legal documentation to remove the retired voting command and describe the current command set and restriction behavior.
 - Added owner-only replies to forwarded DM reports, validating the referenced bot message before sending to its original sender and reporting delivery status in the inbox.
-- Updated audited dependency pins for brace-expansion, moment, sharp, and undici.
 
 ## v1.12.1 - 2026-09-08 - Palworld v1.0.4 Data Update
 

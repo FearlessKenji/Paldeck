@@ -75393,7 +75393,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/gold-coin-locations.png",
+				"map": "data/item-maps/gold-coin-sources.png",
 				"mapSources": {
 					"maps": [
 						{
@@ -75444,6 +75444,14 @@
 										"Sakurajima_Treasure"
 									],
 									"treasureGrade": 3
+								},
+								{
+									"type": "Treasure",
+									"href": "Sakurajima_Treasure",
+									"lotteryFields": [
+										"Sakurajima_Treasure"
+									],
+									"treasureGrade": 1
 								},
 								{
 									"type": "Fishing Spot",
@@ -75751,6 +75759,9 @@
 									],
 									"treasureGrade": 1
 								}
+							],
+							"unpinnedSources": [
+								"Salvage Rank1"
 							]
 						},
 						{
@@ -75767,9 +75778,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank1"
 					]
 				}
 			},
@@ -89639,7 +89647,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/life-lotus-l-locations.png",
+				"map": "data/item-maps/lotus-hp-02-tower-sources.png",
 				"mapSources": {
 					"map": "palpagos",
 					"markers": [
@@ -89786,7 +89794,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/stamina-lotus-l-locations.png",
+				"map": "data/item-maps/lotus-stamina-02-tower-sources.png",
 				"mapSources": {
 					"map": "palpagos",
 					"markers": [
@@ -89933,7 +89941,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/power-lotus-l-locations.png",
+				"map": "data/item-maps/lotus-attack-02-tower-sources.png",
 				"mapSources": {
 					"map": "palpagos",
 					"markers": [
@@ -90080,7 +90088,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/speed-lotus-l-locations.png",
+				"map": "data/item-maps/lotus-workspeed-02-tower-sources.png",
 				"mapSources": {
 					"map": "palpagos",
 					"markers": [
@@ -90227,7 +90235,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/carrying-lotus-l-locations.png",
+				"map": "data/item-maps/lotus-weight-02-tower-sources.png",
 				"mapSources": {
 					"map": "palpagos",
 					"markers": [
@@ -90714,10 +90722,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank1",
-						"Salvage Rank2"
 					]
 				}
 			}
@@ -92992,10 +92996,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank1",
-						"Salvage Rank2"
 					]
 				}
 			}
@@ -102580,7 +102580,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/medical-supplies-locations.png",
+				"map": "data/item-maps/medical-supplies-sources.png",
 				"mapSources": {
 					"map": "palpagos",
 					"markers": [
@@ -103031,9 +103031,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2"
 					]
 				}
 			},
@@ -110371,9 +110368,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2"
 					]
 				}
 			}
@@ -111367,9 +111361,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2"
 					]
 				}
 			}
@@ -112923,7 +112914,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/training-manual-l-locations.png",
+				"map": "data/item-maps/training-manual-l-sources.png",
 				"mapSources": {
 					"maps": [
 						{
@@ -113253,6 +113244,11 @@
 									],
 									"treasureGrade": 1
 								}
+							],
+							"unpinnedSources": [
+								"Salvage Rank1",
+								"Salvage Rank2",
+								"Ancient Relics"
 							]
 						},
 						{
@@ -113270,10 +113266,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank1",
-						"Salvage Rank2"
 					]
 				}
 			}
@@ -113872,9 +113864,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2"
 					]
 				}
 			}
@@ -117891,10 +117880,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -118529,10 +118514,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -119177,10 +119158,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -119815,10 +119792,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -120463,10 +120436,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -121111,10 +121080,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -121749,10 +121714,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -122387,10 +122348,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -122993,10 +122950,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -123631,10 +123584,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -124274,10 +124223,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -124914,10 +124859,6 @@
 								}
 							]
 						}
-					],
-					"unpinnedSources": [
-						"Salvage Rank2",
-						"Supply"
 					]
 				}
 			},
@@ -170036,16 +169977,6 @@
 								"maxY": 460000
 							},
 							"legendType": "East Oil Rig"
-						},
-						{
-							"type": "Oilrig Treasure Goal",
-							"legendType": "East Oil Rig",
-							"bounds": {
-								"minX": -350000,
-								"maxX": -300000,
-								"minY": 390000,
-								"maxY": 460000
-							}
 						}
 					],
 					"unpinnedSources": [
@@ -170164,16 +170095,6 @@
 								"maxY": 460000
 							},
 							"legendType": "East Oil Rig"
-						},
-						{
-							"type": "Oilrig Treasure Goal",
-							"legendType": "East Oil Rig",
-							"bounds": {
-								"minX": -350000,
-								"maxX": -300000,
-								"minY": 390000,
-								"maxY": 460000
-							}
 						}
 					],
 					"unpinnedSources": [
@@ -170283,16 +170204,6 @@
 								"maxY": 460000
 							},
 							"legendType": "East Oil Rig"
-						},
-						{
-							"type": "Oilrig Treasure Goal",
-							"legendType": "East Oil Rig",
-							"bounds": {
-								"minX": -350000,
-								"maxX": -300000,
-								"minY": 390000,
-								"maxY": 460000
-							}
 						}
 					],
 					"unpinnedSources": [
@@ -170416,26 +170327,6 @@
 								"maxY": -590000
 							},
 							"legendType": "Southwest Oil Rig"
-						},
-						{
-							"type": "Oilrig Treasure Goal",
-							"legendType": "East Oil Rig",
-							"bounds": {
-								"minX": -350000,
-								"maxX": -300000,
-								"minY": 390000,
-								"maxY": 460000
-							}
-						},
-						{
-							"type": "Oilrig Treasure Goal",
-							"legendType": "Southwest Oil Rig",
-							"bounds": {
-								"minX": -830000,
-								"maxX": -750000,
-								"minY": -660000,
-								"maxY": -590000
-							}
 						}
 					],
 					"unpinnedSources": [
@@ -182188,82 +182079,6 @@
 								"E_River_Rare_Mini",
 								"F_Rare"
 							]
-						},
-						{
-							"type": "Fishing Spot",
-							"commentPrefix": [
-								"E_",
-								"Dungeon_Desert_",
-								"Island_Ancient_A_",
-								"Island_Volcano_A_",
-								"Sanctuary_Dessert_"
-							]
-						},
-						{
-							"type": "Rare Fishing Spot",
-							"commentPrefix": [
-								"E_",
-								"Dungeon_Desert_",
-								"Island_Ancient_A_",
-								"Island_Volcano_A_",
-								"Sanctuary_Dessert_"
-							]
-						},
-						{
-							"type": "Fishing Spot",
-							"commentPrefix": [
-								"C_",
-								"D_",
-								"Island_Desert_A_",
-								"Island_Shipwreck_A_"
-							]
-						},
-						{
-							"type": "Rare Fishing Spot",
-							"commentPrefix": [
-								"C_",
-								"D_",
-								"Island_Desert_A_",
-								"Island_Shipwreck_A_"
-							]
-						},
-						{
-							"type": "Fishing Spot",
-							"commentPrefix": [
-								"A_",
-								"B_",
-								"Dungeon_Forest_",
-								"Island_Ice_A_",
-								"Island_Tropical_A_",
-								"Sanctuary_Grass_"
-							]
-						},
-						{
-							"type": "Rare Fishing Spot",
-							"commentPrefix": [
-								"A_",
-								"B_",
-								"Dungeon_Forest_",
-								"Island_Ice_A_",
-								"Island_Tropical_A_",
-								"Sanctuary_Grass_"
-							]
-						},
-						{
-							"type": "Fishing Spot",
-							"commentPrefix": [
-								"F_",
-								"Island_Shipwreck_B_",
-								"Sanctuary_Volcano_"
-							]
-						},
-						{
-							"type": "Rare Fishing Spot",
-							"commentPrefix": [
-								"F_",
-								"Island_Shipwreck_B_",
-								"Sanctuary_Volcano_"
-							]
 						}
 					],
 					"unpinnedSources": [
@@ -184537,7 +184352,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/beam-scatter-schematic-4-locations.png",
+				"map": "data/item-maps/blueprint-wide-penetrate-shotgun-5-tower-sources.png",
 				"mapSources": {
 					"maps": [
 						{
@@ -184773,7 +184588,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/drone-launcher-schematic-4-locations.png",
+				"map": "data/item-maps/blueprint-drone-launcher-5-tower-sources.png",
 				"mapSources": {
 					"maps": [
 						{
@@ -185009,7 +184824,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/plasma-rifle-schematic-4-locations.png",
+				"map": "data/item-maps/blueprint-electric-arc-assault-rifle-5-tower-sources.png",
 				"mapSources": {
 					"maps": [
 						{
@@ -185245,7 +185060,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/beam-launcher-schematic-4-locations.png",
+				"map": "data/item-maps/blueprint-beam-launcher-5-tower-sources.png",
 				"mapSources": {
 					"maps": [
 						{
@@ -187622,7 +187437,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/heat-resistant-ancient-armor-schematic-4-locations.png",
+				"map": "data/item-maps/blueprint-ancient-armor-heat-5-tower-sources.png",
 				"mapSources": {
 					"maps": [
 						{
@@ -187868,7 +187683,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/cold-resistant-ancient-armor-schematic-4-locations.png",
+				"map": "data/item-maps/blueprint-ancient-armor-cold-5-tower-sources.png",
 				"mapSources": {
 					"maps": [
 						{
@@ -188109,7 +187924,7 @@
 						]
 					}
 				],
-				"map": "data/item-maps/lightweight-ancient-armor-schematic-4-locations.png",
+				"map": "data/item-maps/blueprint-ancient-armor-weight-5-tower-sources.png",
 				"mapSources": {
 					"maps": [
 						{

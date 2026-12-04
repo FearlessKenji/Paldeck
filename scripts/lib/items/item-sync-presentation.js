@@ -30,13 +30,54 @@ const CURATED_MAP_RULES = {
 	},
 };
 
+function mapPanels(mapSources) {
+	if (!mapSources) {
+		return [];
+	}
+
+	return mapSources.maps || [mapSources];
+}
+
+function mergeCuratedMapSources(currentSources, curatedSources) {
+	const merged = mapPanels(currentSources).map(panel => ({
+		...panel,
+		markers: [...(panel.markers || [])],
+		unpinnedSources: [...(panel.unpinnedSources || [])],
+	}));
+
+	for (const curatedPanel of mapPanels(curatedSources)) {
+		let panel = merged.find(value => value.map === curatedPanel.map);
+		if (!panel) {
+			panel = { map: curatedPanel.map, markers: [], unpinnedSources: [] };
+			merged.push(panel);
+		}
+
+		// Retain more detailed game-derived markers and use the curated definition only to fill missing source types.
+		const existingTypes = new Set(panel.markers.map(marker => marker.type));
+		for (const marker of curatedPanel.markers || []) {
+			if (!existingTypes.has(marker.type)) {
+				panel.markers.push({ ...marker });
+				existingTypes.add(marker.type);
+			}
+		}
+		panel.unpinnedSources = [...new Set([...panel.unpinnedSources, ...(curatedPanel.unpinnedSources || [])])];
+		if (!panel.unpinnedSources.length) {
+			delete panel.unpinnedSources;
+		}
+	}
+
+	const panels = merged.filter(panel => panel.markers.length || panel.unpinnedSources?.length);
+	return panels.length === 1 ? panels[0] : { maps: panels };
+}
+
 function applyCuratedMapRules(item, id) {
 	const definition = CURATED_MAP_RULES[id];
 	if (definition) {
+		item.acquisition ||= { sources: [] };
 		item.acquisition.map = `data/item-maps/${definition.map}`;
-		item.acquisition.mapSources = {
+		item.acquisition.mapSources = mergeCuratedMapSources(item.acquisition.mapSources, {
 			map: `palpagos`, markers: definition.markers, unpinnedSources: definition.unpinnedSources,
-		};
+		});
 	}
 	if (id === `blueprint_musket_4` && item.acquisition?.mapSources?.markers) {
 		item.acquisition.mapSources.markers = item.acquisition.mapSources.markers.filter(marker => marker.type !== `Supply`);
@@ -92,7 +133,7 @@ function treasureMarkerSelectors(marker) {
 	return Array.isArray(selector) ? selector : [selector].filter(Boolean);
 }
 
-function installedAvailabilityManifest(sourceManifest, items, snapshot) {
+function installedAvailabilityManifest(sourceManifest, items, snapshot, depotManifest = null) {
 	const manifest = JSON.parse(JSON.stringify(sourceManifest));
 	manifest.items = manifest.items.filter(decision => !String(decision.reason).startsWith(`Installed build `));
 	for (const item of items.filter(value => value.category === `Schematic` && Number(value.properties?.bLegalInGame ?? 0) === 0)) {
@@ -114,6 +155,9 @@ function installedAvailabilityManifest(sourceManifest, items, snapshot) {
 	}
 	manifest.items.sort((left, right) => left.id.localeCompare(right.id));
 	manifest.game.buildId = String(snapshot.buildId);
+	if (depotManifest) {
+		manifest.game.depotManifest = String(depotManifest);
+	}
 	manifest.verifiedAt = new Date().toISOString().slice(0, 10);
 	return manifest;
 }

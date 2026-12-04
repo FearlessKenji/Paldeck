@@ -3,7 +3,11 @@ const fs = require(`node:fs`);
 const path = require(`node:path`);
 const availabilityManifest = require(`../../data/itemAvailability.json`);
 const { resolvedItemData } = require(`../../utils/itemData.js`);
-const { findAvailabilityManifestProblems, steamBuildId } = require(`../../utils/itemAvailabilityAudit.js`);
+const {
+	findAvailabilityManifestProblems,
+	steamBuildId,
+	steamDepotManifest,
+} = require(`../../utils/itemAvailabilityAudit.js`);
 
 function optionValue(name) {
 	const index = process.argv.indexOf(name);
@@ -23,11 +27,16 @@ const problems = findAvailabilityManifestProblems(resolvedItemData(), availabili
 const steamManifestPath = candidateSteamManifests().find(candidate => fs.existsSync(candidate));
 
 if (steamManifestPath) {
-	const installedBuildId = steamBuildId(fs.readFileSync(steamManifestPath, `utf8`));
+	const manifestText = fs.readFileSync(steamManifestPath, `utf8`);
+	const installedBuildId = steamBuildId(manifestText);
+	const installedDepotManifest = steamDepotManifest(manifestText);
 	if (!installedBuildId) {
 		problems.push(`Could not read a build ID from ${steamManifestPath}.`);
 	} else if (installedBuildId !== availabilityManifest.game.buildId) {
 		problems.push(`Installed Palworld build ${installedBuildId} does not match reviewed build ${availabilityManifest.game.buildId}; regenerate the availability audit.`);
+	} else if (availabilityManifest.game.depotManifest &&
+		installedDepotManifest !== availabilityManifest.game.depotManifest) {
+		problems.push(`Installed Palworld depot manifest ${installedDepotManifest || `(missing)`} does not match reviewed manifest ${availabilityManifest.game.depotManifest}; regenerate the availability audit.`);
 	}
 } else if (process.argv.includes(`--require-installed-game`)) {
 	problems.push(`No Palworld Steam app manifest was found; pass --steam-manifest or set PALWORLD_STEAM_MANIFEST.`);

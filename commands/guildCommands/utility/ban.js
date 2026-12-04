@@ -3,6 +3,7 @@ const { SlashCommandBuilder, PermissionFlagsBits, MessageFlags } = require(`disc
 const { info, error } = require(`../../../utils/writeLog.js`);
 const { JoinedServers, BannedUsers, BannedServers } = require(`../../../database/dbObjects.js`);
 const { isSnowflake } = require(`../../../utils/discordIds.js`);
+const { isConfiguredOwner } = require(`../../../utils/configValues.js`);
 
 async function fetchUser(client, id) {
 	return client.users.fetch(id).catch(() => null);
@@ -16,15 +17,55 @@ function userName(user, id) {
 	return user?.username || `Unknown User (${id})`;
 }
 
+async function leaveOwnedGuilds(client, ownerId) {
+	const joinedServers = await JoinedServers.findAll({ where: { owner_id: ownerId } });
+	const joinedGuildIds = new Set(joinedServers.map(server => server.guild_id));
+	const cachedOwnedGuilds = [...(client.guilds.cache?.values?.() || [])]
+		.filter(guild => guild.ownerId === ownerId && !joinedGuildIds.has(guild.id));
+	const leftServers = [];
+
+	for (const joinedServer of [
+		...joinedServers.map(server => ({
+			guild_id: server.guild_id,
+			guild_name: server.guild_name,
+		})),
+		...cachedOwnedGuilds.map(guild => ({
+			guild_id: guild.id,
+			guild_name: guild.name,
+		})),
+	]) {
+		const guild = await fetchGuild(client, joinedServer.guild_id);
+		const guildId = guild?.id || joinedServer.guild_id;
+		const guildName = guild?.name || joinedServer.guild_name;
+
+		if (guild) {
+			await guild.leave();
+		}
+
+		await JoinedServers.destroy({ where: { guild_id: guildId } });
+		leftServers.push(`${guildName} (${guildId})`);
+	}
+
+	return leftServers;
+}
+
 async function banUser(interaction, userId) {
 	if (await BannedUsers.findOne({ where: { user_id: userId } })) {
-		await interaction.editReply(`This user is already banned.`);
+		const leftServers = await leaveOwnedGuilds(interaction.client, userId);
+		const leftSummary = leftServers.length ?
+			`\n\nPaldeck also left server(s) owned by this user:\n${leftServers.join(`\n`)}` :
+			``;
+		await interaction.editReply(`This user is already banned.${leftSummary}`);
 		return;
 	}
 	const user = await fetchUser(interaction.client, userId);
 	const username = userName(user, userId);
 	await BannedUsers.upsert({ user_id: userId, user_username: username });
-	await interaction.editReply(`**Banned User**:\nName: ${username}\nID: ${userId}`);
+	const leftServers = await leaveOwnedGuilds(interaction.client, userId);
+	const leftSummary = leftServers.length ?
+		`\n**Left Server(s) Owned by User**:\n${leftServers.join(`\n`)}` :
+		``;
+	await interaction.editReply(`**Banned User**:\nName: ${username}\nID: ${userId}${leftSummary}`);
 	info(`Banned user ${username}`);
 }
 
@@ -120,7 +161,7 @@ module.exports = {
 		)
 		.setDefaultMemberPermissions(PermissionFlagsBits.BanMembers),
 	async execute(interaction) {
-		if (interaction.user.id !== config.botOwner) {
+		if (!isConfiguredOwner(config, interaction.user.id)) {
 			await interaction.reply({ content: `You are not authorized to use this command.`, flags: MessageFlags.Ephemeral });
 			return;
 		}

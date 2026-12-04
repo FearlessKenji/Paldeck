@@ -11,7 +11,7 @@ module.exports = {
 		const embed = new EmbedBuilder()
 			.setTitle(`Paldeck Help`)
 			.setColor(HELP_COLOR)
-			.setDescription(`Look up Pals and items, search the Paldeck, or calculate breeding results.`)
+			.setDescription(`Look up Pals, items, and journals; search the Paldeck; calculate breeding results; or inspect encounters.`)
 			.addFields(
 				{
 					name: `Pal Lookups`,
@@ -46,6 +46,15 @@ module.exports = {
 						`\`/tower normal\` and \`/tower hard\` — Get party builds, readiness factors, rewards, and a location map.`,
 						`\`/raid normal\` and \`/raid hard\` — Get flexible counter guidance, readiness facts, and completion rewards for Summoning Altar raids.`,
 						`Tower autocomplete accepts either the tower name or its boss duo. Panthalus is included as a Normal story encounter.`,
+					].join(`\n`),
+				},
+				{
+					name: `Journals and Updates`,
+					value: [
+						`\`/journal name:<name>\` — Read a journal or note and view its location map.`,
+						`\`/updates channel\` — Subscribe a server to Paldeck patch notes.`,
+						`\`/updates send-latest\` — Send the latest patch notes to the configured channel.`,
+						`\`/updates clear\` — Disable Paldeck patch-note announcements for the server.`,
 					].join(`\n`),
 				},
 				{

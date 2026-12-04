@@ -38,6 +38,16 @@
 	},
 	"Sources": [
 		{
+			"name": "Installed game table verification",
+			"version": "Steam build 25246127",
+			"retrievedAt": "2026-12-04",
+			"usage": "Verified current ranks, duplicate priorities, IgnoreCombi flags, game-table order, and DT_PalCombiUnique rows against the installed build. The native mutation formula below retains its original executable trace provenance.",
+			"assets": [
+				"Pal/Content/Pal/DataTable/Character/DT_PalCombiUnique",
+				"Pal/Content/Pal/DataTable/Character/DT_PalMonsterParameter"
+			]
+		},
+		{
 			"name": "Local Palworld game files",
 			"version": "Steam build 24575825",
 			"retrievedAt": "2026-08-15",

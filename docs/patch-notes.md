@@ -4,6 +4,14 @@ These notes are written for server owners and moderators. They include changes
 that affect setup, day-to-day use, or visible bot behavior. For the full
 developer history, see [CHANGELOG.md](https://github.com/FearlessKenji/Paldeck/blob/main/CHANGELOG.md).
 
+## v1.12.2 - 2026-12-04 - Restriction Enforcement and Data Refresh
+
+- User and server restrictions now block commands, autocomplete, message controls, direct messages, and suggestion replies. Paldeck also leaves servers owned by restricted users and leaves again if a server is re-invited while its owner remains restricted.
+- In the configured direct-message inbox, the bot owner can reply to a forwarded report to contact its original sender as Paldeck. Paldeck confirms delivery or reports why the reply could not be sent.
+- Expired Pal search sessions are now removed on a schedule instead of waiting for another search request.
+- Pal, item, journal, map, encounter, and breeding data were refreshed against Palworld build **25246127**. Journal text and source-map presentation include the latest verified corrections while existing recipes, legality, Pal facts, and encounter recommendations remain consistent with the installed game.
+- Command help, setup requirements, and legal documentation now reflect the current Pal, item, breeding, journal, encounter, and update commands.
+
 ## v1.12.1 - 2026-09-08 - Palworld v1.0.4 Data Update
 
 - Every tower and raid now presents food first in one **Strategy** section, followed by relevant team, Palbox, and level-appropriate Base Pal research guidance.

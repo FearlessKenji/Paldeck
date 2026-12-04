@@ -21421,8 +21421,8 @@
 			"suitability": "Generating Electricity 4",
 			"spawnTime": "Day/Night",
 			"farmable": "No",
-			"thumbnail": "data/pals/pal-163b-snock-lux.png",
-			"habitat": "data/maps/163b-snock-lux.png",
+			"thumbnail": "data/pals/pal-163b-snock-terra.png",
+			"habitat": "data/maps/163b-snock-terra.png",
 			"rarity": 3,
 			"breeding": {
 				"id": "elecsnail_ground",

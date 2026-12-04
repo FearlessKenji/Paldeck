@@ -1,6 +1,6 @@
 // Searches the installed-game journal catalog and displays the localized note with its individual location map.
 const path = require(`node:path`);
-const { AttachmentBuilder, EmbedBuilder, SlashCommandBuilder } = require(`discord.js`);
+const { AttachmentBuilder, EmbedBuilder, MessageFlags, SlashCommandBuilder } = require(`discord.js`);
 const journalData = require(`../../../data/journalData.json`);
 const { resolvedItemData } = require(`../../../utils/itemData.js`);
 
@@ -44,7 +44,7 @@ module.exports = {
 		const query = interaction.options.getString(`name`);
 		const journal = JOURNALS.find(value => value.id === query) || JOURNALS.find(value => normalize(value.title) === normalize(query));
 		if (!journal) {
-			await interaction.reply({ content: `Nothing found.`, ephemeral: true });
+			await interaction.reply({ content: `Nothing found.`, flags: MessageFlags.Ephemeral });
 			return;
 		}
 		const descriptions = chunks(journal.description || `No journal text is available.`);

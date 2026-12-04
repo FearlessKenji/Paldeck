@@ -2,6 +2,7 @@ const { AttachmentBuilder, EmbedBuilder } = require(`discord.js`);
 const { Buffer } = require(`node:buffer`);
 const config = require(`../config/configCheck.js`);
 const { BotSettings, JoinedServers } = require(`../database/dbObjects.js`);
+const { isBannedUser } = require(`./botAccess.js`);
 const { isConfiguredOwner } = require(`./configValues.js`);
 const { warn } = require(`./writeLog.js`);
 
@@ -105,6 +106,10 @@ async function fetchInboxReport(message) {
 }
 
 async function sendDmReply(message, userId, payload) {
+	if (await isBannedUser(userId)) {
+		return false;
+	}
+
 	try {
 		const user = await message.client.users.fetch(userId);
 		await user.send(payload);
@@ -153,6 +158,11 @@ async function handleDmForwardReply(message) {
 
 	if (!isConfiguredOwner(config, message.author.id)) {
 		await acknowledgeDmReply(message, `Only the configured bot owner can reply to forwarded direct messages.`);
+		return true;
+	}
+
+	if (await isBannedUser(userId)) {
+		await acknowledgeDmReply(message, `The original sender is restricted, so Paldeck did not send a reply.`);
 		return true;
 	}
 

@@ -1,6 +1,6 @@
 {
-	"buildId": "24575825",
-	"generatedAt": "2026-08-28",
+	"buildId": "25246127",
+	"generatedAt": "2026-12-04",
 	"Journals": [
 		{
 			"id": "WorldTreeBoss6",
@@ -93,7 +93,7 @@
 		{
 			"id": "VikingBoss1",
 			"title": "Bjorn Seligsson’s Diary - 1",
-			"description": "I have pursued strength relentlessly for that day, which may or not come.\nHave I ever doubted this path, even once?\nNay.\n\nAnd it seems I shall not end as a fool.\nThe nuisance will surely find its way here.\n\nLong ago, the wise ones,\nwith the light of their wisdom,\nraised the towers on these islands\nas the foundation of a fleeting peace.\n\nNow, as it rises to stir chaos,\nthe nuisance will see them clearly.\nHow ironic.\n\nIs it all bad?\nNay.\n\nThanks to this ever-present reminder,\nI shall not forget my duty.\n\nFor the many nameless souls of the past,\nI shall slay this nameless outsider.\n\nThe burden shall be fulfilled.",
+			"description": "I have pursued strength relentlessly for that day, which may or may not come.\nHave I ever doubted this path, even once?\nNay.\n\nAnd it seems I shall not end as a fool.\nThe nuisance will surely find its way here.\n\nLong ago, the wise ones,\nwith the light of their wisdom,\nraised the towers on these islands\nas the foundation of a fleeting peace.\n\nNow, as it rises to stir chaos,\nthe nuisance will see them clearly.\nHow ironic.\n\nIs it all bad?\nNay.\n\nThanks to this ever-present reminder,\nI shall not forget my duty.\n\nFor the many nameless souls of the past,\nI shall slay this nameless outsider.\n\nThe burden shall be fulfilled.",
 			"map": "data/item-maps/bjorn-seligsson-s-diary-1-locations.png",
 			"mapKey": "palpagos",
 			"placed": true
@@ -101,7 +101,7 @@
 		{
 			"id": "VikingBoss2",
 			"title": "Bjorn Seligsson's Diary - 2",
-			"description": "This place is cursed.\nNay, it is I and <characterName id=|SnowTigerBeastMan|/> who are cursed.\n\nThousands of years ago,\nwhen a colossal fortress still stood in this land.\nreaching towards the heavens.\n\nIt appeared suddenly.\n\nThe heavens shattered and we fell disgracefully.\nOur kin, who once looked down upon others from the sky,\nfled in panic, scattered in disgrace.\n\nBut I —nay, my ancestors— alone,\ndid not abandon this land, reduced to ashes, nor its people.\n\nFallen from the sky, we gathered the bewildered folk,\nand bared our fangs against it.\n\nForm that moment, we forged an unchanging resolve,\nbecoming the people of the Feybreak.\n\nAnd so, my kin, who once merely sullied the lowest ranks,\ntook a new throne and vowed to bear all burdens.",
+			"description": "This place is cursed.\nNay, it is I and <characterName id=|SnowTigerBeastMan|/> who are cursed.\n\nThousands of years ago,\nwhen a colossal fortress still stood in this land,\nreaching towards the heavens.\n\nIt appeared suddenly.\n\nThe heavens shattered and we fell disgracefully.\nOur kin, who once looked down upon others from the sky,\nfled in panic, scattered in disgrace.\n\nBut I —nay, my ancestors— alone,\ndid not abandon this land, reduced to ashes, nor its people.\n\nFallen from the sky, we gathered the bewildered folk,\nand bared our fangs against it.\n\nFrom that moment, we forged an unchanging resolve,\nbecoming the people of the Feybreak.\n\nAnd so, my kin, who once merely sullied the lowest ranks,\ntook a new throne and vowed to bear all burdens.",
 			"map": "data/item-maps/bjorn-seligsson-s-diary-2-locations.png",
 			"mapKey": "palpagos",
 			"placed": true
@@ -317,7 +317,7 @@
 		{
 			"id": "ForestBoss1",
 			"title": "Lily Everhart's Diary - 1",
-			"description": "Pals. Such strange creatures.\nThese noble beings have upheld our civilization since ancient times.\nThey not only boast impressive intellect, physical prowess, and adaptability,\nbut are adorable to look at as well. How could anyone not come to love them?\nHumans are savage animals.\nWith an insatiable appetite for the proliferation of their own kind, they subjugate other species and enslave them.\nThey engage in pointless strife, consume flesh for no reason, and develop beyond their needs.\nWhen one takes into account their hideous appearance, how could anyone not detest them?\nHumans capture Pals and exploit them.\nIf a Pal is confined to a so-called Pal Sphere, it becomes obedient to its wielder.\nWhat abhorrent tools. One can only say this is the greatest stain in the history of our civilization.\nPals and humans were originally meant to live alongside each other in mutual support.\nNot a relationship between master and servant, but one of equals - a harmonious coexistence, if you will.\nThere is nothing more blasphemous than eating Pals for food.",
+			"description": "Pals. Such strange creatures.\nThese noble beings have upheld our civilization since ancient times.\nThey not only boast impressive intellect, physical prowess, and adaptability,\nbut are adorable to look at as well. How could anyone not come to love them?\nHumans are savage animals.\nWith an insatiable appetite for the proliferation of their own kind, they subjugate other species and enslave them.\nThey engage in pointless strife, consume flesh for no reason, and develop beyond their needs.\nWhen one takes into account their hideous appearance, how could anyone not detest them?\nHumans capture Pals and exploit them.\nIf a Pal is confined to a so-called Pal Sphere, it becomes obedient to its wielder.\nWhat abhorrent tools. One can only say this is the greatest stain in the history of our civilization.\nBy nature, Pals and humans must live alongside each other in mutual support.\nNot a relationship between master and servant, but one of equals - a harmonious coexistence, if you will.\nThere is nothing more blasphemous than eating Pals for food.",
 			"map": "data/item-maps/lily-everhart-s-diary-1-locations.png",
 			"mapKey": "palpagos",
 			"placed": true
@@ -373,7 +373,7 @@
 		{
 			"id": "SakurajimaBoss2",
 			"title": "Saya Kurosaki's Diary - 2",
-			"description": "For countless ages, we have continued to protect this tower.\nThe reason is unknown.\nOur conveyed mission is only to maintain this island at a standstill.\n\nWe hunt the madmen from the snowy mountains who defile the land,\nwe hunt those who have proliferated in excess,\nthose who pontificate about research, justice, and such babble.\nTo preserve this landscape forever.\n\nYes, we merely exist here.\nOur time does not pass.\nIt has become unbearable.\n\nOnly when intoxicated by sake, intoxicated by myself,\ncan I avoid pondering such unnecessary matters.\n\nHow long has it been\nsince I can no longer enjoy the taste of alcohol?\n\nSomeone, please shine a light on this perpetual darkness.\n\nTonight is also a full moon.\nToday's sake tastes awful, too.",
+			"description": "For countless ages, we have continued to protect this tower.\nThe reason is unknown.\nOur conveyed mission is only to maintain this island at a standstill.\n\nWe hunt the madmen from the snowy mountains who defile the land,\nwe hunt those who have proliferated in excess,\nthose who pontificate about research, justice, and such babble.\nTo preserve this landscape forever.\n\nYes, we merely exist here.\nOur time does not pass.\nIt has become unbearable.\n\nOnly when intoxicated by sake, intoxicated by myself,\ncan I avoid pondering such unnecessary matters.\n\nHow long has it been\nsince I can no longer enjoy the taste of alcohol?\n\nSomeone, being light to this perpetual darkness.\n\nTonight is also a full moon.\nToday's sake tastes awful, too.",
 			"map": "data/item-maps/saya-kurosaki-s-diary-2-locations.png",
 			"mapKey": "palpagos",
 			"placed": true
@@ -501,7 +501,7 @@
 		{
 			"id": "GrassBoss4",
 			"title": "Zoe Rayne's Diary - 4",
-			"description": "Sometimes I wonder if there's anything beyond the sea.\nThe only thing I can see far off in the distance is that huge tree. I've never heard anyone talk about what's beyond that place.\nApparently some brave guy from long ago went to see the outside world, but he never came back.\nI have heard about people coming from beyond the sea, though.\nI don't know what those kinds of people do, but they say they use tools different from our own.\nThat's why I know there must be something beyond the sea.\nA whole bunch of islands, a whole bunch of people, a whole bunch of things...\nIt sounds scary, but I'd like to try going sometime.",
+			"description": "Sometimes I wonder if there's anything beyond the sea.\nThe only thing I can see far off in the distance is that huge tree. I've never heard anyone talk about what's beyond that place.\nApparently some brave guy from long ago went to see the outside world, but he never came back.\nI have heard about people coming from beyond the sea, though.\nI don't know what those kinds of people do, but they say they use tools different from our own.\nThat's why I know there must be something beyond the sea.\nA whole bunch of islands, a whole bunch of people, a whole bunch of things...\nIt's a little bit scary, but I'd like to try going someday.",
 			"map": "data/item-maps/zoe-rayne-s-diary-4-locations.png",
 			"mapKey": "palpagos",
 			"placed": true
