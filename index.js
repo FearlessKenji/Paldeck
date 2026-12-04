@@ -9,6 +9,11 @@ const path = require(`node:path`);
 const fs = require(`node:fs`);
 const { loadCommandCollection } = require(`./utils/commandLoader.js`);
 const { dbInit } = require(`./database/dbInit.js`);
+const {
+	cleanupExpiredSearchSessions,
+	startSearchSessionCleanup,
+	stopSearchSessionCleanup,
+} = require(`./utils/searchSessions.js`);
 
 initCrashHandlers();
 startLogCleanup({ runImmediately: true });
@@ -74,6 +79,7 @@ function shutdown() {
 	info(`Stopping bot...`);
 	updateStatus.stop();
 	stopLogCleanup();
+	stopSearchSessionCleanup();
 	client.destroy();
 	process.exit(0);
 }
@@ -81,11 +87,14 @@ function shutdown() {
 async function start() {
 	try {
 		await dbInit();
+		await cleanupExpiredSearchSessions();
+		startSearchSessionCleanup();
 		await client.login(process.env.TOKEN);
 	} catch (err) {
 		error(`Failed to start Paldeck.`, err);
 		updateStatus.stop();
 		stopLogCleanup();
+		stopSearchSessionCleanup();
 		client.destroy();
 		process.exit(1);
 	}

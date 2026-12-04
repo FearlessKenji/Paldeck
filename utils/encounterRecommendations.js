@@ -6,7 +6,7 @@ const palData = require(`../data/palData.json`);
 const { resolvedItemData } = require(`./itemData.js`);
 
 const ROOT_DIR = path.resolve(__dirname, `..`);
-const REVIEWED_BUILD_ID = `25094871`;
+const REVIEWED_BUILD_ID = `25246127`;
 const GAME_MAX_LEVEL = gameBossData.gameSettings.characterMaxLevel;
 const HP_LEVEL_MULTIPLIER = gameBossData.gameSettings.hpLevelMultiplier;
 const HP_CONSTANT = gameBossData.gameSettings.hpConstant;

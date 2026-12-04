@@ -1,3 +1,5 @@
+const fs = require(`node:fs`);
+const path = require(`node:path`);
 const palFile = require(`../../data/palData.json`);
 const breedingFile = require(`../../data/palBreeding.json`);
 const encounterFile = require(`../../data/palEncounterData.json`);
@@ -5,6 +7,7 @@ const { findPalColorProblems } = require(`../../utils/palColors.js`);
 const { eligibleMutationChildren, mutationChildrenForParents } = require(`../../utils/palMutations.js`);
 
 const TRAILING_PARTNER_TECH_PATTERN = /\s+Technology\s+\d+\s*$/i;
+const PROJECT_ROOT = path.resolve(__dirname, `..`, `..`);
 const EXPECTED_PARTNER_SKILL_TITLES = {
 	Astralym: `This Pal's abilities are a mystery...`,
 	Gorirat: `Full-Power Gorilla Mode`,
@@ -44,6 +47,27 @@ function findImplementedPlaceholderProblems(pals) {
 			pal.breeding?.canBeParent || pal.breeding?.canBeChild || pal.breeding?.canBeStandardChild,
 		)
 		.map(pal => `${pal.name}: hidden placeholder now contains released Pal data; review visibility.`);
+}
+
+function findPalAssetProblems(pals) {
+	const problems = [];
+
+	for (const pal of pals) {
+		for (const field of [`thumbnail`, `habitat`]) {
+			const assetPath = String(pal[field] || ``).trim();
+			const resolvedPath = path.resolve(PROJECT_ROOT, assetPath);
+			const relativePath = path.relative(PROJECT_ROOT, resolvedPath);
+
+			if (!assetPath || path.isAbsolute(relativePath) || relativePath.startsWith(`..`) ||
+				path.extname(resolvedPath).toLowerCase() !== `.png`) {
+				problems.push(`${pal.number} ${pal.name}: ${field} must be an in-project PNG path.`);
+			} else if (!fs.existsSync(resolvedPath)) {
+				problems.push(`${pal.number} ${pal.name}: ${field} file does not exist at ${assetPath}.`);
+			}
+		}
+	}
+
+	return problems;
 }
 
 function normalizeName(value) {
@@ -289,6 +313,7 @@ const colors = palFile.Colors?.[0] || {};
 const colorProblems = findPalColorProblems(palFile.Pals, colors);
 const partnerTechProblems = findPartnerTechProblems(palFile.Pals);
 const implementedPlaceholderProblems = findImplementedPlaceholderProblems(palFile.Pals);
+const palAssetProblems = findPalAssetProblems(palFile.Pals);
 const breedingMetadataProblems = findBreedingMetadataProblems(palFile.Pals);
 const mutationMetadataProblems = findMutationMetadataProblems(palFile.Pals);
 const levelUpMoveProblems = findLevelUpMoveProblems(palFile.Pals);
@@ -332,6 +357,14 @@ if (implementedPlaceholderProblems.length) {
 		console.error(problem);
 	}
 
+	process.exitCode = 1;
+}
+
+if (palAssetProblems.length) {
+	console.error(`Found ${palAssetProblems.length} Pal asset issue(s):`);
+	for (const problem of palAssetProblems) {
+		console.error(problem);
+	}
 	process.exitCode = 1;
 }
 
@@ -389,6 +422,7 @@ if (
 	!colorProblems.length &&
 	!partnerTechProblems.length &&
 	!implementedPlaceholderProblems.length &&
+	!palAssetProblems.length &&
 	!breedingMetadataProblems.length &&
 	!mutationMetadataProblems.length &&
 	!breedingReferenceProblems.length &&

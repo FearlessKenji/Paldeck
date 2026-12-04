@@ -1,7 +1,7 @@
 {
 	"schemaVersion": 1,
-	"buildId": "25094871",
-	"extractedAt": "2026-09-08T00:40:42.534Z",
+	"buildId": "25246127",
+	"extractedAt": "2026-12-04T19:03:33.457Z",
 	"sourceTables": {
 		"actors": "Pal/Content/Pal/DataTable/Character/DT_PalMonsterParameter",
 		"raids": "Pal/Content/Pal/Blueprint/RaidBoss/DT_PalRaidBoss"

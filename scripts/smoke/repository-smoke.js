@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Repository invariants remain together for discoverability. */
 const { Buffer } = require(`node:buffer`);
 const os = require(`node:os`);
 const { assert, fs, listFiles, path, readJson, relative, requireFresh, resolveProject, runGit, serializeDiscordPayload } = require(`./shared.js`);
@@ -478,14 +479,25 @@ function createDmReplySmokeFixture() {
 		state.failSend = true;
 	}
 
-	return { acknowledgementText, acknowledgements, botId, destinationId, failFutureSends, makeReply, reportMessage, state };
+	return {
+		acknowledgementText,
+		acknowledgements,
+		botId,
+		destinationId,
+		failFutureSends,
+		makeReply,
+		recipientId,
+		reportMessage,
+		state,
+	};
 }
 
 async function validateDmForwardReplies() {
 	const { handleDmForwardReply, saveDmForwardChannelId, clearDmForwardChannelId } = requireFresh(`utils`, `dmForwarding.js`);
+	const { BannedUsers } = require(resolveProject(`database`, `dbObjects.js`));
 	const {
 		acknowledgementText, acknowledgements, botId, destinationId,
-		failFutureSends, makeReply, reportMessage, state,
+		failFutureSends, makeReply, recipientId, reportMessage, state,
 	} = createDmReplySmokeFixture();
 
 	async function checkRejectedReplies() {
@@ -540,6 +552,14 @@ async function validateDmForwardReplies() {
 		assert(acknowledgementText(acknowledgements[0]), `Successful DM reply should be acknowledged in the inbox.`);
 		const successAcknowledgement = acknowledgementText(acknowledgements[0]);
 
+		await BannedUsers.create({ user_id: recipientId, user_username: `Restricted DM Recipient` });
+		acknowledgements.splice(0);
+		assert(await handleDmForwardReply(makeReply()), `Owner replies to restricted users should be handled locally.`);
+		assert(state.sendAttempts === 1, `Owner replies must not send a direct message to a restricted user.`);
+		assert(/restricted/iu.test(acknowledgementText(acknowledgements[0])),
+			`Blocked owner replies should explain that the recipient is restricted.`);
+		await BannedUsers.destroy({ where: { user_id: recipientId } });
+
 		await checkRejectedReplies();
 		acknowledgements.splice(0);
 		failFutureSends();
@@ -591,6 +611,20 @@ function validateCiWorkflow() {
 	assert(workflow.includes(`npm run lint`), `CI workflow does not run lint.`);
 	assert(workflow.includes(`npm run smoke`), `CI workflow does not run smoke.`);
 	assert(workflow.includes(`npm audit --audit-level=moderate`), `CI workflow does not run dependency audit.`);
+	assert(workflow.includes(`npm run validate:pal-data`), `CI workflow does not run Pal data validation.`);
+	assert(workflow.includes(`npm run validate:item-data`), `CI workflow does not run item data validation.`);
+	assert(workflow.includes(`npm run validate:item-availability`), `CI workflow does not run item availability validation.`);
+}
+
+function validateCommandDocumentation() {
+	const { loadCommandFiles } = requireFresh(`utils`, `commandLoader.js`);
+	const readme = fs.readFileSync(resolveProject(`README.md`), `utf8`);
+	const commandNames = new Set(loadCommandFiles(resolveProject(`commands`)).map(({ command }) => command.data.name));
+
+	assert(!readme.includes(`/vote`), `README should not document the retired /vote command.`);
+	for (const commandName of commandNames) {
+		assert(readme.includes(`/${commandName}`), `README is missing /${commandName}.`);
+	}
 }
 
 function validateScriptOrganization() {
@@ -633,6 +667,8 @@ function validateReleaseWorkflow() {
 	assert(workflow.includes(`require('./package.json').version`), `Release workflow should read package.json version.`);
 	assert(workflow.includes(`git tag "$RELEASE_TAG"`), `Release workflow should create missing release tags.`);
 	assert(workflow.includes(`gh release create "$RELEASE_TAG"`), `Release workflow should create GitHub releases.`);
+	assert(workflow.includes(`name: Verify release`) && workflow.includes(`needs: verify`),
+		`Release workflow must verify lint, smoke, audit, and data checks before publishing.`);
 }
 
 function validateConfigValueHelpers() {
@@ -670,6 +706,7 @@ function validateGitHygiene(warn = console.warn) {
 
 module.exports = {
 	validateAnnouncementHelpers, validateCiWorkflow, validateConfigValueHelpers, validateDatabaseModels,
+	validateCommandDocumentation,
 	validateDmForwarding, validateDmForwardReplies, validateEventsLoad, validateGitHygiene, validateGithubPagesDocs,
 	validateHiddenPalPlaceholdersStayHidden, validateHtmlTextHelpers, validateItemSourceQuantities,
 	validateMapDeduplicationSafety, validateMutationCandidateRankBoundaries, validatePalData, validateReleaseWorkflow,

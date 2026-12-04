@@ -1,18 +1,21 @@
 const { Events } = require(`discord.js`);
-const { info, error } = require(`../utils/writeLog.js`);
-const { JoinedServers, BannedServers, BannedUsers } = require(`../database/dbObjects.js`); // Import the JoinedServers model
+const { info, error, warn } = require(`../utils/writeLog.js`);
+const { JoinedServers } = require(`../database/dbObjects.js`);
+const { blockedSubject } = require(`../utils/botAccess.js`);
 
 module.exports = {
 	name: Events.GuildCreate,
 	async execute(guild) {
 		try {
 			const owner = await guild.fetchOwner();
-			const isBlockedServer = await BannedServers.findOne({ where: { guild_id: guild.id } });
-			const isBlockedOwner = await BannedUsers.findOne({ where: { user_id: owner.id } });
-			if (isBlockedServer || isBlockedOwner) {
-			// Server is blacklisted, leave the server
+			const blockedReason = await blockedSubject({ guildId: guild.id, userId: owner.id });
+
+			if (blockedReason) {
 				info(`Leaving banned server: ${guild.name} | ID: ${guild.id}`);
 				await guild.leave();
+				await JoinedServers.destroy({ where: { guild_id: guild.id } }).catch(err => {
+					warn(`Could not remove the blocked guild after leaving it.`, { meta: { error: err.message, guildId: guild.id } });
+				});
 				return;
 			}
 			info(`Added to new server: ${guild.name} | ID: ${guild.id} | Owner: ${owner} | OwnerUsername: ${owner.user.username}.`);

@@ -2,6 +2,8 @@ const { EmbedBuilder, Events } = require(`discord.js`);
 const config = require(`../config/configCheck.js`);
 const { Channels, Suggestions } = require(`../database/dbObjects.js`);
 const { warn } = require(`../utils/writeLog.js`);
+const { isBannedUser, messageBlockedSubject } = require(`../utils/botAccess.js`);
+const { isConfiguredOwner } = require(`../utils/configValues.js`);
 const { forwardDirectMessage, handleDmForwardReply } = require(`../utils/dmForwarding.js`);
 
 const MAX_EMBED_DESCRIPTION = 3500;
@@ -62,6 +64,15 @@ async function replyToModerator(message, content) {
 			},
 		});
 	});
+}
+
+async function isBlockedMessage(message) {
+	try {
+		return Boolean(await messageBlockedSubject(message));
+	} catch {
+		// Access checks fail closed so a database error cannot bypass a restriction.
+		return true;
+	}
 }
 
 async function findOriginalChannel(client, suggestion) {
@@ -130,6 +141,58 @@ async function forwardToUserDm(message, suggestion, responseText) {
 	return true;
 }
 
+async function handleGuildMessage(message) {
+	if (await handleDmForwardReply(message)) {
+		return;
+	}
+
+	const suggestionChannel = await Channels.findOne({ where: { name: `Suggestions` } });
+
+	if (!suggestionChannel || message.channelId !== suggestionChannel.id) {
+		return;
+	}
+
+	const suggestion = await Suggestions.findOne({ where: { suggestion_id: message.reference.messageId } });
+
+	if (!suggestion) {
+		return;
+	}
+
+	if (!isConfiguredOwner(config, message.author.id)) {
+		await replyToModerator(message, `Only the configured bot owner can forward suggestion replies.`);
+		return;
+	}
+
+	if (!suggestion.author_id) {
+		await replyToModerator(message, `I do not have reply context for that older suggestion. New suggestions will include it.`);
+		return;
+	}
+
+	if (await isBannedUser(suggestion.author_id)) {
+		await replyToModerator(message, `The suggestion author is restricted, so Paldeck did not send a reply.`);
+		return;
+	}
+
+	const responseText = getResponseText(message);
+
+	if (!responseText) {
+		await replyToModerator(message, `I could not read a reply body. Keep the bot mention enabled on the reply, or enable Message Content Intent for the bot.`);
+		return;
+	}
+
+	if (await forwardToOriginalChannel(message, suggestion, responseText)) {
+		await replyToModerator(message, `Forwarded to the original channel.`);
+		return;
+	}
+
+	if (await forwardToUserDm(message, suggestion, responseText)) {
+		await replyToModerator(message, `I could not reach the original channel, so I sent the response by DM instead.`);
+		return;
+	}
+
+	await replyToModerator(message, `I could not reach the original channel or DM the user.`);
+}
+
 module.exports = {
 	name: Events.MessageCreate,
 	async execute(message) {
@@ -138,6 +201,9 @@ module.exports = {
 		}
 
 		if (!message.guildId) {
+			if (await isBlockedMessage(message)) {
+				return;
+			}
 			await forwardDirectMessage(message);
 			return;
 		}
@@ -146,49 +212,10 @@ module.exports = {
 			return;
 		}
 
-		if (await handleDmForwardReply(message)) {
+		if (await isBlockedMessage(message)) {
 			return;
 		}
 
-		const suggestionChannel = await Channels.findOne({ where: { name: `Suggestions` } });
-
-		if (!suggestionChannel || message.channelId !== suggestionChannel.id) {
-			return;
-		}
-
-		const suggestion = await Suggestions.findOne({ where: { suggestion_id: message.reference.messageId } });
-
-		if (!suggestion) {
-			return;
-		}
-
-		if (message.author.id !== String(config.botOwner)) {
-			await replyToModerator(message, `Only the configured bot owner can forward suggestion replies.`);
-			return;
-		}
-
-		if (!suggestion.author_id) {
-			await replyToModerator(message, `I do not have reply context for that older suggestion. New suggestions will include it.`);
-			return;
-		}
-
-		const responseText = getResponseText(message);
-
-		if (!responseText) {
-			await replyToModerator(message, `I could not read a reply body. Keep the bot mention enabled on the reply, or enable Message Content Intent for the bot.`);
-			return;
-		}
-
-		if (await forwardToOriginalChannel(message, suggestion, responseText)) {
-			await replyToModerator(message, `Forwarded to the original channel.`);
-			return;
-		}
-
-		if (await forwardToUserDm(message, suggestion, responseText)) {
-			await replyToModerator(message, `I could not reach the original channel, so I sent the response by DM instead.`);
-			return;
-		}
-
-		await replyToModerator(message, `I could not reach the original channel or DM the user.`);
+		await handleGuildMessage(message);
 	},
 };

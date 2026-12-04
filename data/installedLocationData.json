@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "buildId": "24575825",
-  "generatedAt": "2026-08-28T19:35:33.6842158+00:00",
+  "buildId": "25246127",
+  "generatedAt": "2026-12-04T19:01:47.1217639+00:00",
   "mapPackagePrefix": "Pal/Content/Pal/Maps/MainWorld_5/PL_MainWorld5/_Generated_/MainGrid_",
   "packageFailures": 0,
   "classes": {
@@ -912,13 +912,6 @@
         "z": -1200,
         "package": "Pal/Content/Pal/Maps/MainWorld_5/PL_MainWorld5/_Generated_/MainGrid_L0_X-12_Y6_DL0.umap",
         "actor": "BP_LevelGimmickJumpSpotLarge_C_UAID_5811222ECF19366E02_1215391953"
-      },
-      {
-        "x": -297560,
-        "y": 167250,
-        "z": 190,
-        "package": "Pal/Content/Pal/Maps/MainWorld_5/PL_MainWorld5/_Generated_/MainGrid_L0_X-12_Y6_DL0.umap",
-        "actor": "BP_LevelGimmickJumpSpotLarge_C_UAID_5811222ECF19416E02_1502607505"
       },
       {
         "x": -305530,
@@ -3847,6 +3840,13 @@
         "z": 12100,
         "package": "Pal/Content/Pal/Maps/MainWorld_5/PL_MainWorld5/_Generated_/MainGrid_L0_X-12_Y1_DL0.umap",
         "actor": "BP_LevelGimmickJumpSpotSmall_C_UAID_5811222ECF19486E02_1938531010"
+      },
+      {
+        "x": -298605.594,
+        "y": 166744.531,
+        "z": 184.238,
+        "package": "Pal/Content/Pal/Maps/MainWorld_5/PL_MainWorld5/_Generated_/MainGrid_L0_X-12_Y6_DL0.umap",
+        "actor": "BP_LevelGimmickJumpSpotSmall_C_UAID_5811222ECF1934EE02_1725440476"
       },
       {
         "x": -288300,
@@ -123983,7 +123983,7 @@
       {
         "x": 497720,
         "y": -727670,
-        "z": 25305,
+        "z": 25459.176,
         "package": "Pal/Content/Pal/Maps/MainWorld_5/PL_MainWorld5/_Generated_/MainGrid_L0_X19_Y-29_DL0.umap",
         "actor": "bp_palmapobjectspawner_palegg_worldtree_grade_01_C_UAID_345A605CEA4EACAB02_1919713974"
       },
@@ -212067,9 +212067,9 @@
         "actor": "BP_PalMapObjectSpawner_RockStone6_C_UAID_5811222FB8EAB8AB01_2062926323"
       },
       {
-        "x": 133949.922,
-        "y": 398049.875,
-        "z": -1552.189,
+        "x": 133919.438,
+        "y": 397941.531,
+        "z": -1740.913,
         "package": "Pal/Content/Pal/Maps/MainWorld_5/PL_MainWorld5/_Generated_/MainGrid_L0_X5_Y15_DLA2255F0E.umap",
         "actor": "BP_PalMapObjectSpawner_RockStone6_C_UAID_5811222FB8EAB8AB01_2077052326"
       },
@@ -329284,7 +329284,7 @@
       {
         "x": 497196.469,
         "y": -727516.75,
-        "z": 25410.885,
+        "z": 25490.771,
         "package": "Pal/Content/Pal/Maps/MainWorld_5/PL_MainWorld5/_Generated_/MainGrid_L0_X19_Y-29_DL0.umap",
         "actor": "BP_PalMapObjectSpawnerTreasureBox_VisibleContent_WorldTreeDrop_C_UAID_345A605CEA4EB6C502_1295278714"
       },

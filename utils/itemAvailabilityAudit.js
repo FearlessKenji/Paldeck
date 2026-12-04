@@ -53,7 +53,12 @@ function steamBuildId(appManifestText) {
 	return /"buildid"\s+"(\d+)"/u.exec(String(appManifestText || ``))?.[1] || null;
 }
 
+function steamDepotManifest(appManifestText) {
+	return /"manifest"\s+"(\d+)"/u.exec(String(appManifestText || ``))?.[1] || null;
+}
+
 module.exports = {
 	findAvailabilityManifestProblems,
 	steamBuildId,
+	steamDepotManifest,
 };

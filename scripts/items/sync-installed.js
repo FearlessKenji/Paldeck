@@ -14,7 +14,7 @@ const implantPassives = require(`../../data/implantPassives.json`);
 const { compactItemData, resolvedItemData } = require(`../../utils/itemData.js`);
 const { applyTowerBossSources } = require(`../../utils/towerBossSources.js`);
 const { removeIndirectTreasureMapMarkers } = require(`../../utils/itemMapSources.js`);
-const { steamBuildId } = require(`../../utils/itemAvailabilityAudit.js`);
+const { steamBuildId, steamDepotManifest } = require(`../../utils/itemAvailabilityAudit.js`);
 const {
 	applyCuratedMapRules, clonedResolvedItemData, installedAvailabilityManifest, printSyncReport, restoreReviewedVisibility,
 	treasureMarkerSelectors,
@@ -106,14 +106,19 @@ function optionValue(name) {
 	return index >= 0 ? process.argv[index + 1] : null;
 }
 
-function installedBuildId() {
+function installedSteamManifestText() {
 	const candidates = [
 		optionValue(`--steam-manifest`), process.env.PALWORLD_STEAM_MANIFEST,
 		String.raw`B:\SteamLibrary\steamapps\appmanifest_1623730.acf`,
 		String.raw`C:\Program Files (x86)\Steam\steamapps\appmanifest_1623730.acf`,
 	].filter(Boolean);
 	const manifest = candidates.find(candidate => fs.existsSync(path.resolve(candidate)));
-	return manifest ? steamBuildId(fs.readFileSync(path.resolve(manifest), `utf8`)) : null;
+	return manifest ? fs.readFileSync(path.resolve(manifest), `utf8`) : null;
+}
+
+function installedBuildId() {
+	const manifestText = installedSteamManifestText();
+	return manifestText ? steamBuildId(manifestText) : null;
 }
 
 function loadSnapshot() {
@@ -840,7 +845,13 @@ function main() {
 	validateAncientRelicCatalog(itemData, snapshot);
 	validateImplantPassiveNames(itemData, snapshot);
 
-	const manifest = installedAvailabilityManifest(availabilityManifest, itemData.Items, snapshot);
+	const steamManifestText = installedSteamManifestText();
+	const manifest = installedAvailabilityManifest(
+		availabilityManifest,
+		itemData.Items,
+		snapshot,
+		steamManifestText ? steamDepotManifest(steamManifestText) : null,
+	);
 	restoreReviewedVisibility(itemData.Items, manifest);
 
 	printSyncReport(snapshot, changes, gameRecipes.malformed.length);

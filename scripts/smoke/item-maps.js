@@ -229,9 +229,10 @@ function validateSpecialRegionalMaps(context, fixtures) {
 
 function validateRegionalItemMaps(context, fixtures) {
 	const locationData = readJson(`data`, `installedLocationData.json`);
+	const expectedBuildId = readJson(`data`, `itemAvailability.json`).game.buildId;
 	const locationClasses = Object.entries(locationData.classes || {});
 	assert(
-		locationData.buildId === `24575825` && locationData.packageFailures === 0 && locationClasses.length === 154 &&
+		locationData.buildId === expectedBuildId && locationData.packageFailures === 0 && locationClasses.length === 154 &&
 		locationClasses.reduce((count, [, actors]) => count + actors.length, 0) === 47515 &&
 		locationData.classes.BP_PalMapObjectSpawner_Treasure_Element_SkyIsland_C.length === 8 &&
 		locationData.classes.BP_PalMapObjectSpawner_Treasure_WorldTree_C.length === 38,

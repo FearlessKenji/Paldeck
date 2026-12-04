@@ -1,6 +1,6 @@
 # Terms of Service for Paldeck
 
-Last updated: June 12, 2026
+Last updated: December 4, 2026
 
 These Terms of Service govern use of Paldeck, a Discord bot operated by FearlessKenji in North Carolina, United States. By adding Paldeck to a Discord server or using Paldeck commands, you agree to these Terms.
 
@@ -8,9 +8,9 @@ If you do not agree to these Terms, do not use Paldeck and remove it from your s
 
 ## What Paldeck Does
 
-Paldeck provides Discord slash commands related to Palworld information, including pal lookup, search by criteria, help text, voting links, and feature suggestions.
+Paldeck provides Discord slash commands related to Palworld information, including Pal and item lookup, breeding, encounter recommendations, journal lookup, update subscriptions, help text, and feature suggestions.
 
-Paldeck is not affiliated with, endorsed by, or sponsored by Discord, GitHub, Top.gg, Pocketpair, Palworld, Fandom, or other third-party services linked by the bot.
+Paldeck is not affiliated with, endorsed by, or sponsored by Discord, GitHub, Pocketpair, Palworld, Fandom, or other third-party services linked by the bot.
 
 ## Eligibility and Discord Rules
 
@@ -49,7 +49,7 @@ Do not submit private, confidential, or sensitive information through Paldeck co
 
 ## Bot Restrictions and Safety Controls
 
-Paldeck may include bot-owner controls that restrict users, servers, or server owners from using the bot. These controls are used to prevent abuse, protect reliability, enforce these Terms, and keep Paldeck available to Discord communities.
+Paldeck may include bot-owner controls that restrict users, servers, or server owners from using the bot. Restricted users cannot run commands, use message controls, receive autocomplete suggestions, submit direct messages for forwarding, or receive suggestion replies. Paldeck leaves servers owned by restricted users and leaves again if a server is re-invited while its owner remains restricted. These controls are used to prevent abuse, protect reliability, enforce these Terms, and keep Paldeck available to Discord communities.
 
 Restriction decisions may be based on Discord IDs, server information, logs, reports, or observed bot usage. FearlessKenji may remove Paldeck from a server or prevent Paldeck from operating in a server if necessary for safety, reliability, or abuse prevention.
 
@@ -61,7 +61,7 @@ You are responsible for verifying information before relying on it.
 
 ## Third-Party Services and Links
 
-Paldeck depends on Discord and may link to third-party services, including GitHub Pages, Top.gg, Palworld community resources, and wiki pages.
+Paldeck depends on Discord and may link to third-party services, including GitHub Pages, Palworld community resources, and wiki pages.
 
 Your use of third-party services is governed by those services' own terms and privacy policies. FearlessKenji is not responsible for third-party content, policies, availability, accuracy, security, or privacy practices.
 

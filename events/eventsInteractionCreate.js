@@ -2,6 +2,7 @@
 const { Events, MessageFlags } = require(`discord.js`);
 const { error, warn } = require(`../utils/writeLog.js`);
 const { sendAnnouncementWarningToManager } = require(`../utils/announcements.js`);
+const { interactionBlockedSubject } = require(`../utils/botAccess.js`);
 
 const UNKNOWN_INTERACTION = 10062;
 
@@ -124,9 +125,54 @@ async function dispatchInteraction(interaction) {
 	}
 }
 
+async function denyBlockedInteraction(interaction, reason) {
+	try {
+		if (interaction.isAutocomplete()) {
+			await interaction.respond([]);
+			return;
+		}
+
+		const payload = {
+			content: reason === `server` ?
+				`Paldeck is not available in this server.` :
+				`Paldeck access is restricted for this account.`,
+			flags: MessageFlags.Ephemeral,
+		};
+
+		if (interaction.replied || interaction.deferred) {
+			await interaction.followUp(payload);
+		} else {
+			await interaction.reply(payload);
+		}
+	} catch (err) {
+		if (!isUnknownInteraction(err)) {
+			error(`Could not deny a restricted ${interactionDescription(interaction)}.`, err);
+		}
+	}
+}
+
 module.exports = {
 	name: Events.InteractionCreate,
 	async execute(interaction) {
+		let blockedReason;
+
+		try {
+			blockedReason = await interactionBlockedSubject(interaction);
+		} catch (err) {
+			await reportInteractionFailure(
+				interaction,
+				`Could not verify Paldeck access restrictions.`,
+				`Paldeck could not verify access to this interaction. Please try again later.`,
+				err,
+			);
+			return;
+		}
+
+		if (blockedReason) {
+			await denyBlockedInteraction(interaction, blockedReason);
+			return;
+		}
+
 		await dispatchInteraction(interaction);
 	},
 };

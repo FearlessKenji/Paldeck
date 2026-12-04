@@ -3,6 +3,7 @@ const { SlashCommandBuilder, PermissionFlagsBits, MessageFlags } = require(`disc
 const { info } = require(`../../../utils/writeLog.js`);
 const { BannedUsers, BannedServers } = require(`../../../database/dbObjects.js`);
 const { isSnowflake } = require(`../../../utils/discordIds.js`);
+const { isConfiguredOwner } = require(`../../../utils/configValues.js`);
 
 module.exports = {
 	data: new SlashCommandBuilder()
@@ -30,7 +31,7 @@ module.exports = {
 		)
 		.setDefaultMemberPermissions(PermissionFlagsBits.BanMembers),
 	async execute(interaction) {
-		if (interaction.user.id !== config.botOwner) {
+		if (!isConfiguredOwner(config, interaction.user.id)) {
 			await interaction.reply({ content: `You are not authorized to use this command.`, flags: MessageFlags.Ephemeral });
 			return;
 		}

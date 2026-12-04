@@ -16,11 +16,12 @@ const {
 	validatePaldeckFarmableSearch, validatePaldeckSuitabilityListAutocomplete,
 } = require(`./smoke/pal-command-smoke.js`);
 const {
-	validateAnnouncementHelpers, validateCiWorkflow, validateConfigValueHelpers, validateDatabaseModels,
+	validateAnnouncementHelpers, validateCiWorkflow, validateCommandDocumentation, validateConfigValueHelpers, validateDatabaseModels,
 	validateDmForwarding, validateDmForwardReplies, validateEventsLoad, validateGitHygiene, validateGithubPagesDocs,
 	validateHiddenPalPlaceholdersStayHidden, validateHtmlTextHelpers, validateMapDeduplicationSafety,
 	validatePalData, validateReleaseWorkflow, validateStartupConfigurationOrder,
 } = require(`./smoke/repository-smoke.js`);
+const { validateBotRestrictions, validateSearchSessionCleanup } = require(`./smoke/bot-access-smoke.js`);
 
 const projectRoot = path.resolve(__dirname, `..`);
 process.chdir(projectRoot);
@@ -97,11 +98,24 @@ function cleanupSmokeRuntimeConfig() {
 async function initializeSmokeSearchStorage() {
 	smokeDatabasePath = path.join(os.tmpdir(), `paldeck-smoke-${process.pid}.sqlite`);
 	process.env.PALDECK_DATABASE_PATH = smokeDatabasePath;
-	const { BotSettings, JoinedServers, SearchSessions, sequelize } = requireFresh(`database`, `dbObjects.js`);
+	const {
+		BannedServers,
+		BannedUsers,
+		BotSettings,
+		JoinedServers,
+		SearchSessions,
+		sequelize,
+	} = requireFresh(`database`, `dbObjects.js`);
 
 	sequelizeToClose = sequelize;
 	// Interaction tests need isolated persistence tables even in a fresh CI checkout.
-	await Promise.all([BotSettings.sync(), JoinedServers.sync(), SearchSessions.sync()]);
+	await Promise.all([
+		BannedServers.sync(),
+		BannedUsers.sync(),
+		BotSettings.sync(),
+		JoinedServers.sync(),
+		SearchSessions.sync(),
+	]);
 }
 
 function cleanupSmokeDatabase() {
@@ -345,6 +359,8 @@ function validateCuratedEncounterPublication() {
 	}
 }
 
+// The suite remains linear so a failing category is immediately visible in CI logs.
+// eslint-disable-next-line max-statements
 async function main() {
 	ensureSmokeRuntimeConfig();
 	await initializeSmokeSearchStorage();
@@ -375,17 +391,20 @@ async function main() {
 		await validateDmForwarding();
 		await validateDmForwardReplies();
 	});
+	await test(`persistent bans block commands, controls, autocomplete, DMs, and banned server owners`, validateBotRestrictions);
 	await test(`database startup order and models remain valid`, () => {
 		validateStartupConfigurationOrder();
 		validateDatabaseModels();
 	});
 	await test(`database encryption preserves data for Sequelize and read-only tools`, () => validateDatabaseEncryption(projectRoot, assert));
 	await test(`Paldeck data files remain valid`, validatePalData);
+	await test(`expired Paldeck search sessions are removed without new searches`, validateSearchSessionCleanup);
 	await test(`oil-rig maps distinguish all three physical rigs`, validateOilRigLegend);
 	await test(`installed-game item audit compares decoded recipes and legality`, validateInstalledItemAuditFixture);
 	await test(`installed-game Pal audit classifies event and curated encounters`, validateInstalledPalAuditFixture);
 	await test(`curated encounter maps and raid rewards remain published`, validateCuratedEncounterPublication);
-	await test(`CI workflow includes lint, smoke, and audit jobs`, validateCiWorkflow);
+	await test(`CI workflow includes lint, smoke, data, and audit jobs`, validateCiWorkflow);
+	await test(`README documents every registered command`, validateCommandDocumentation);
 	await test(`GitHub Pages docs include theme and update links`, validateGithubPagesDocs);
 	await test(`release workflow creates package-version GitHub releases`, validateReleaseWorkflow);
 	await test(`config ID helpers normalize owner and guild IDs`, validateConfigValueHelpers);

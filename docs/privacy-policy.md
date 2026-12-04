@@ -1,6 +1,6 @@
 # Privacy Policy for Paldeck
 
-Last updated: July 27, 2026
+Last updated: December 4, 2026
 
 Paldeck is a Discord bot operated by FearlessKenji in North Carolina, United States. This Privacy Policy explains what information Paldeck collects, how it is used, and how you can request deletion or ask questions.
 
@@ -52,15 +52,17 @@ Suggestions may be sent to a Discord channel controlled by the bot owner for rev
 
 ### Command and Interaction Data
 
-When you use Paldeck commands or autocomplete, Discord sends Paldeck the command name, command options, user context, server context, and related interaction data needed to respond. Paldeck uses this data to run commands such as searching pal information, returning help text, generating a voting link, or processing suggestions.
+When you use Paldeck commands or autocomplete, Discord sends Paldeck the command name, command options, user context, server context, and related interaction data needed to respond. Paldeck uses this data to run commands such as searching Pal information, returning help text, or processing suggestions.
 
-Paldeck may store ordinary pal search criteria and generated search results temporarily so pagination buttons can continue working after the initial response. This temporary search-session data is intended to expire after about 15 minutes. Search information may also appear in error logs or Discord-retained interaction records.
+Paldeck may store ordinary Pal search criteria and generated search results temporarily so pagination buttons can continue working after the initial response. This temporary search-session data expires after about 15 minutes and is removed by scheduled cleanup. Search information may also appear in error logs or Discord-retained interaction records.
 
 ### Message Content
 
 Paldeck does not intentionally collect general server message content or full server message history. Paldeck processes text submitted directly through command options, such as suggestion text or lookup criteria.
 
 Direct messages sent to Paldeck may be forwarded verbatim to a private Discord channel controlled by the bot owner for support and operational review. A forwarded direct message includes the sender's Discord name and user ID, attachments or stickers, and the names and IDs of servers the sender is stored as owning. Do not send private, confidential, or sensitive information to Paldeck by direct message.
+
+Direct messages from restricted users are ignored and are not forwarded or answered.
 
 Paldeck does not use message content to build user profiles, run advertising, sell data, or train machine learning or AI models.
 
@@ -111,7 +113,7 @@ Information may be visible or shared in these limited situations:
 
 - With Discord, because Paldeck operates on Discord's platform
 - With GitHub, if you visit Paldeck's GitHub Pages site
-- With Top.gg or other linked third-party sites, if you choose to open those links
+- With other linked third-party sites, if you choose to open those links
 - With Palworld community resources or wiki pages, if you choose to open linked reference pages
 - With the bot owner or authorized maintainers for operation, moderation, maintenance, and support
 - When Paldeck posts information into a Discord server or bot-controlled Discord channel as part of an enabled feature, such as a suggestion
@@ -121,7 +123,7 @@ Suggestions submitted through `/suggest` may appear in a Discord channel control
 
 Direct messages sent to Paldeck may appear in a private Discord channel controlled by the bot owner, together with the sender and owned-server context described above.
 
-Paldeck does not send ordinary pal lookup searches to Top.gg or Palworld wiki pages as part of processing the command. Paldeck may include links in command responses that you can choose to open.
+Paldeck does not send ordinary Pal lookup searches to linked third-party sites as part of processing the command. Paldeck may include links in command responses that you can choose to open.
 
 ## Data Retention
 
@@ -131,10 +133,10 @@ Paldeck keeps information only as long as reasonably needed for the purposes des
 - Ban records may be kept until the restriction is removed.
 - Suggestions may be kept as long as needed to review feedback or maintain a record of requested features.
 - Forwarded direct messages remain subject to Discord's message-retention behavior and may be kept as long as needed for support, maintenance, security, or abuse prevention.
-- Temporary pal search-session records are intended to expire after about 15 minutes.
+- Temporary Pal search-session records expire after about 15 minutes and are removed by scheduled cleanup.
 - Operational logs may be kept as long as needed for security, debugging, abuse prevention, maintenance, or legal compliance.
 
-Some data may also remain in Discord, GitHub, Top.gg, backups, logs, or other third-party systems according to their own retention policies.
+Some data may also remain in Discord, GitHub, backups, logs, or other third-party systems according to their own retention policies.
 
 ## Your Choices and Requests
 
@@ -166,7 +168,7 @@ Reasonable technical and organizational measures are used to protect Paldeck dat
 
 ## Third-Party Services
 
-Paldeck operates through Discord and may link to third-party services such as GitHub Pages, Top.gg, Palworld community resources, and wiki pages.
+Paldeck operates through Discord and may link to third-party services such as GitHub Pages, Palworld community resources, and wiki pages.
 
 Third-party services have their own terms and privacy policies. FearlessKenji is not responsible for third-party content, policies, availability, security, or privacy practices.
 
