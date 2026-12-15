@@ -744,11 +744,7 @@ function applyV103HolyWater(itemData) {
 	if (!item) {throw new Error(`World Tree Holy Water is missing from the local catalog.`);}
 	const springReward = gameSourceData.fixedLocationSets.teafantSprings.reward;
 	if (springReward.itemId !== `WorldTreeHolyWater`) {throw new Error(`Teafant Spring reward metadata is invalid.`);}
-	for (const drop of item.droppedBy || []) {
-		const alpha = drop.variant === `Alpha`;
-		drop.quantity = alpha ? `20–30` : `2–4`;
-		drop.probability = alpha ? `100%` : `75%`;
-	}
+	// Pal drop rates are synchronized separately from the selected regular and area slots.
 	item.acquisition = {
 		sources: [{ type: `Teafant Springs`, entries: [
 			// v1.0.3 applies the spring increase at runtime; the underlying lottery row remains the stale 5–10 range.

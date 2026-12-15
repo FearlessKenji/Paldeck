@@ -32,8 +32,8 @@ The bot uses SQLite through Sequelize for local operational data such as joined 
 | `/item source:<source>` | Browse deduplicated, paginated items from a normalized source such as Gold Chests, Towers, or Fishing. |
 | `/breed` | Calculate breeding children, parent pairs, and partner options. |
 | `/journal name:<name>` | Look up a journal or note and display its recorded location map. |
-| `/raid normal` and `/raid hard` | Get Summoning Altar raid recommendations and rewards. |
-| `/tower normal` and `/tower hard` | Get tower recommendations, rewards, and location maps. |
+| `/raid normal`, `/raid hard`, and `/raid extreme` | Get raid recommendations and rewards, including Extreme Panthalus and Zenara & Astralym. |
+| `/tower normal`, `/tower hard`, and `/tower extreme` | Get tower recommendations, rewards, and location maps. |
 | `/help` | Show Paldeck command usage help. |
 | `/suggest` | Send a feature suggestion to the configured suggestions channel. Do not submit sensitive data. |
 | `/updates channel`, `/updates clear`, and `/updates send-latest` | Configure Paldeck patch-note announcements for a server. |
@@ -269,6 +269,8 @@ $ npm run sync:pal-mutations:write
 $ npm run sync:pal-breeding-flags
 $ npm run sync:pal-mutations
 ```
+
+The breeding flag sync reads the installed build's decoded table snapshot. Use `--snapshot <path>` to select a snapshot stored outside the default cache.
 
 The coefficients, candidate flags, sampling loop, and tie resolution were traced from the installed shipping executable and Pal parameter table. `data/palBreeding.json` records the formula and the observed Aegidron, Whalaska, and Ophydia hatch checks used to validate it.
 

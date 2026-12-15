@@ -6,7 +6,7 @@ const palData = require(`../data/palData.json`);
 const { resolvedItemData } = require(`./itemData.js`);
 
 const ROOT_DIR = path.resolve(__dirname, `..`);
-const REVIEWED_BUILD_ID = `25246127`;
+const REVIEWED_BUILD_ID = `27199634`;
 const GAME_MAX_LEVEL = gameBossData.gameSettings.characterMaxLevel;
 const HP_LEVEL_MULTIPLIER = gameBossData.gameSettings.hpLevelMultiplier;
 const HP_CONSTANT = gameBossData.gameSettings.hpConstant;
@@ -68,6 +68,8 @@ function gameTowerVariant(id, difficulty) {
 		...combatFacts(source.PalId.Key),
 		level: source.Level,
 		battleTimeLimit: source.BattleTimeLimit,
+		palboxArmy: source.bSpawnPalBox,
+		hpScaling: source.bOverrideMultiPlayerBossHPMap ? source.MultiPlayerBossHPMapOverride : undefined,
 		gameRewards: [
 			...(source.SuccessItemList || []),
 			...(difficulty === `Normal` ? boss.OneTimeRewards || [] : []).map(item => ({
@@ -314,7 +316,8 @@ function tower(id, name, towerName, aliases, normal, hard) {
 		aliases: [name, towerName, ...aliases], id, kind: `tower`, map: ENCOUNTER_MAPS[id], name, towerName,
 		variants: {
 			normal: { ...normal, ...normalFacts, party: profileExamples(normal.counterProfiles, false, normalFacts.level, 5),
-				teamGuidance: towerTeamGuidance(normal.counterProfiles, false) },
+				teamGuidance: towerTeamGuidance(normal.counterProfiles, false),
+				notes: [`Recruitment: After completing the tower’s main mission, follow the companion quest chain. Stronger versions have separate World Tree quests.`] },
 			hard: { ...hard, ...hardFacts, party: profileExamples(hard.counterProfiles, true, hardFacts.level, 5),
 				teamGuidance: towerTeamGuidance(hard.counterProfiles, true) },
 		},
@@ -322,6 +325,16 @@ function tower(id, name, towerName, aliases, normal, hard) {
 }
 
 const astralymCommunityStrategy = communityStrategy(`zenara-astralym`);
+
+function extremeVariant(id, profile, notes) {
+	// The game's data calls this difficulty Ultra. The English UI calls it Extreme.
+	const facts = gameTowerVariant(id, `Ultra`);
+	return {
+		...facts, difficultyLabel: `Extreme`, recommendedPlayerLevel: GAME_MAX_LEVEL,
+		recommendedPalLevel: GAME_MAX_LEVEL, counterProfiles: [profile],
+		party: profileExamples([profile], true, facts.level, 5), teamGuidance: towerTeamGuidance([profile], true), notes,
+	};
+}
 const ENCOUNTERS = [
 	tower(`zoe-grizzbolt`, `Zoe & Grizzbolt`, `Rayne Syndicate Tower`, [`Zoe`, `Grizzbolt`],
 		{ counterProfiles: [`ground`] }, { counterProfiles: [`ground`] }),
@@ -343,20 +356,31 @@ const ENCOUNTERS = [
 		aliases: [`Panthalus`, `Legendary Ocean King`, `Deserted Islet`], id: `panthalus`, kind: `story`, map: ENCOUNTER_MAPS.panthalus, name: `Panthalus`, towerName: `Deserted Islet Story Encounter`,
 		variants: { normal: { ...gameTowerVariant(`panthalus`, `Normal`), counterProfiles: [`electric`],
 			party: profileExamples([`electric`], false, gameTowerVariant(`panthalus`, `Normal`).level, 5),
-			teamGuidance: towerTeamGuidance([`electric`], false) } },
+			teamGuidance: towerTeamGuidance([`electric`], false) },
+		extreme: extremeVariant(`panthalus`, `electric`, [
+			`Unlocks after defeating Zenara & Astralym on Hard.`,
+			`Prepare batches of Electric attackers for the Palbox. Keep a fresh group in reserve and replace downed Pals between attacks.`,
+		]) },
 	},
 	{
 		aliases: [`Zenara & Astralym`, `Astralym`, `Zenara`, `Blightstar Calamity Tower`, `World Tree Tower`], id: `zenara-astralym`, kind: `tower-raid`, map: ENCOUNTER_MAPS[`zenara-astralym`], name: `Zenara & Astralym`, towerName: `Blightstar Calamity Tower`,
 		variants: {
 			normal: { counterProfiles: [`neutral`], ...gameTowerVariant(`zenara-astralym`, `Normal`),
 				party: profileExamples([`neutral`], false, gameTowerVariant(`zenara-astralym`, `Normal`).level, 5),
-				teamGuidance: towerTeamGuidance([`neutral`], false), notes: [`Typeless encounter: prioritize raw damage and survival rather than elemental counters.`] },
+				teamGuidance: towerTeamGuidance([`neutral`], false), notes: [
+					`This boss has no elemental weakness. Prioritize sustained damage and survival.`,
+					`After the fight, follow the quest to earn an Astralym Egg.`,
+				] },
 			hard: { profile: `neutral`, ...gameTowerVariant(`zenara-astralym`, `Hard`), verifiedHp: 5030099,
 			 recommendedPlayerLevel: GAME_MAX_LEVEL, recommendedPalLevel: GAME_MAX_LEVEL, party: astralymHardParty(),
 			 foodGuidance: `Food: Feed early Necromus waves Galeclaw Nikujaga (+25% Defense) and the final wave Mammorest Curry (+25% Attack); eat Mammorest Curry for player damage.`,
 			 raidComposition: astralymCommunityStrategy.palboxPlan,
 			 strategySources: astralymCommunityStrategy.sources,
 			 notes: [`Keep Felbat active to sustain the player while the Necromus waves deal damage.`] },
+			extreme: extremeVariant(`zenara-astralym`, `neutral`, [
+				`Unlocks after defeating Panthalus on Extreme.`,
+				`Bring high-damage Pals with strong neutral matchups, plus a separate reserve group. Replace downed Pals during safe openings and prioritize avoiding telegraphed attacks.`,
+			]),
 		},
 	},
 ];
@@ -423,7 +447,8 @@ function encountersFor(command, difficulty) {
 	return ENCOUNTERS.filter(encounter => encounter.variants[difficulty] && (
 		command === `tower` ?
 			[`tower`, `story`, `tower-raid`].includes(encounter.kind) :
-			encounter.kind === `raid` || (encounter.id === `zenara-astralym` && difficulty === `hard`)
+			encounter.kind === `raid` || (encounter.kind === `tower-raid` && difficulty === `hard`) ||
+				(difficulty === `extreme` && encounter.variants.extreme.palboxArmy)
 	));
 }
 

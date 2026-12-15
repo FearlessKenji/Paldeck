@@ -1,4 +1,5 @@
-const { eligibleMutationChildren, mutationCandidateRankRanges, mutationOutcomesForParents, mutationTargetRange } = require(`./palMutations.js`);
+const { eligibleMutationChildren, mutationCandidateRankRanges, mutationOutcomesForParents, mutationTargetRange,
+	radiantMutationOdds } = require(`./palMutations.js`);
 
 function normalizeBreedingName(value) {
 	return String(value || ``).trim().toLowerCase();
@@ -394,6 +395,7 @@ function createBreedingQueries(state, helpers, calculateForPals) {
 			outcomes,
 			parentA,
 			parentB,
+			radiant: radiantMutationOdds(parentA.breedingRank, parentB.breedingRank, mutationCandidates),
 			targetRange: mutationTargetRange(parentA.breedingRank, parentB.breedingRank),
 		};
 	}

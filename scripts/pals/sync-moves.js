@@ -8,17 +8,9 @@ const PAL_DATA_PATH = path.join(ROOT_DIR, `data`, `palData.json`);
 const MOVE_TABLE_PATH = `Pal/Content/Pal/DataTable/Waza/DT_WazaMasterLevel`;
 const MOVE_NAME_TABLE_PATH = `Pal/Content/L10N/en/Pal/DataTable/Text/DT_SkillNameText_Common`;
 
-// Astralym is represented only by its second World Tree tower-boss definition.
+// The quest companion has its own learnset. The tower actors list encounter attacks.
 const PAL_ID_OVERRIDES = new Map([
-	[`Astralym`, `GYM_WorldTreeDragon_2`],
-]);
-
-// These boss actions are present in the move table but have no English localization rows.
-const MOVE_NAME_OVERRIDES = new Map([
-	[`unique_worldtreedragon_paldiumshot`, `Paldium Shot`],
-	[`unique_worldtreedragon_paldiumcannon`, `Paldium Cannon`],
-	[`unique_worldtreedragon_paldiumrain`, `Paldium Rain`],
-	[`unique_worldtreedragon_paldiumexplosion`, `Paldium Explosion`],
+	[`Astralym`, `BOSS_WorldTreeDragon_otomo`],
 ]);
 
 function optionValue(name) {
@@ -73,9 +65,9 @@ function movesForPal(pal, rowsById, names) {
 		.map(row => {
 			const id = internalMoveId(row.WazaID);
 			const normalizedId = id.toLowerCase();
-			return { level: row.Level, name: names.get(normalizedId) || MOVE_NAME_OVERRIDES.get(normalizedId), id };
+			return { level: row.Level, name: names.get(normalizedId), id };
 		})
-		.sort((first, second) => first.level - second.level || first.name.localeCompare(second.name));
+		.sort((first, second) => first.level - second.level || first.id.localeCompare(second.id));
 }
 
 function main() {

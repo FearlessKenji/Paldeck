@@ -4,6 +4,14 @@ These notes are written for server owners and moderators. They include changes
 that affect setup, day-to-day use, or visible bot behavior. For the full
 developer history, see [CHANGELOG.md](https://github.com/FearlessKenji/Paldeck/blob/main/CHANGELOG.md).
 
+## v1.13.0 - 2026-12-15 - Palworld Side by Side
+
+- **Extreme bosses.** Use `/tower extreme` or `/raid extreme` for Panthalus and Zenara & Astralym. Both commands show how to unlock each fight, suggested teams, rewards, and how boss HP scales with player count.
+- **Tower rewards.** Tower cards show the updated 10-minute limits and outfit rewards. Hard Axel lists **Ancient Helm Schematic 4** at **10%**, and its item card shows Axel as a source.
+- **Breeding.** `/breed` now accounts for eight new fixed pairs, including Mossanda + Beakon → Grizzbolt. The mutation view shows the selected pair's Radiant Egg chance after a successful Ancient Hatchery mutation. It also shows the **1.89%** chance of hatching Golden Chikipi from a Radiant egg.
+- **Pal lookup.** Astralym's card explains how to get its quest egg and shows its companion moves and Anagenesis Partner Skill. Searching for Golden Chikipi opens Chikipi's card with its Golden Egg Ranch skill. Celesdir and Celesdir Noct's cards reflect their updated Partner Skills.
+- **Items and drops.** `/item` can find Tower Boss outfits, Golden Egg, Astralym Egg, and Large and Huge Radiant Mutated Eggs. It also shows recipes for Pal-themed accessories and lists Polapup Terra Saddle as Uncommon. Pal and item cards show updated World Tree sources for Radiant Gems, Ancient Relics, and Holy Water, along with updated Treasure Map loot on item cards.
+
 ## v1.12.2 - 2026-12-04 - Restriction Enforcement and Data Refresh
 
 - User and server restrictions now block commands, autocomplete, message controls, direct messages, and suggestion replies. Paldeck also leaves servers owned by restricted users and leaves again if a server is re-invited while its owner remains restricted.

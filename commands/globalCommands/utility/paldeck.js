@@ -66,7 +66,7 @@ const RARITY_CHOICES = [
 const palByNumber = number => PALS.find(pal => normalizeNumber(pal.number) === normalizeNumber(number));
 
 const AUTOCOMPLETE_CHOICES = {
-	name: uniqueSorted(PALS.map(pal => pal.name)),
+	name: uniqueSorted(PALS.flatMap(pal => [pal.name, ...(pal.aliases || [])])),
 	suitability: uniqueSorted(PALS.flatMap(pal => splitValues(pal.suitability))),
 	drops: uniqueSorted(PALS.flatMap(autocompleteDropValues)),
 	farmable: uniqueSorted(PALS.flatMap(farmableValues)),
@@ -227,6 +227,9 @@ function buildPalEmbed(pal, thumbnailUrl = pal.thumbnail, habitatUrl = pal.habit
 		{ name: `Work Suitability:`, value: pal.suitability },
 		{ name: `Partner Skill:`, value: pal.partner },
 	);
+	if (pal.variantPartnerSkill) {
+		fields.push({ name: `Variant Partner Skill:`, value: pal.variantPartnerSkill });
+	}
 
 	if (pal.tech) {
 		fields.push({ name: `Tech:`, value: pal.tech });
@@ -585,7 +588,9 @@ module.exports = {
 
 		if (subcommand === `name`) {
 			const palName = interaction.options.getString(`name`);
-			const pal = PALS.find(palData => normalizeText(palData.name) === normalizeText(palName));
+			const normalizedName = normalizeText(palName);
+			const pal = PALS.find(palData => [palData.name, ...(palData.aliases || [])]
+				.some(name => normalizeText(name) === normalizedName));
 
 			if (!pal) {
 				await interaction.reply({ content: `Nothing found.`, flags: MessageFlags.Ephemeral });

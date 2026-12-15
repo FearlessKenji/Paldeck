@@ -18,7 +18,7 @@
 		{
 			"category": "Armor",
 			"slug": "Armor",
-			"count": 355
+			"count": 364
 		},
 		{
 			"category": "Accessory",
@@ -28,7 +28,7 @@
 		{
 			"category": "Material",
 			"slug": "Material",
-			"count": 214
+			"count": 219
 		},
 		{
 			"category": "Consumable",
@@ -58,7 +58,7 @@
 		{
 			"category": "Schematic",
 			"slug": "Schematic",
-			"count": 602
+			"count": 603
 		}
 	],
 	"LootPools": {
@@ -9952,7 +9952,6 @@
 				"fruit-hp-01": "1: 33.333%",
 				"fruit-attack-01": "1: 33.333%",
 				"fruit-defense-01": "1: 33.333%",
-				"pal-revive": "3: 100%",
 				"work-suitability-add-ticket-emit-flame": "3: 8.333%",
 				"work-suitability-add-ticket-watering": "3: 8.333%",
 				"work-suitability-add-ticket-seeding": "3: 8.333%",
@@ -21709,71 +21708,17 @@
 				]
 			}
 		},
-		"acq-palpagos-supply-treasure-treasure-maps-variant-18": {
+		"acq-text-only-breeding": {
 			"sources": [
 				{
-					"type": "Supply",
+					"type": "Breeding",
 					"entries": [
 						{
-							"location": "SkyIsland Supply",
-							"probability": "varies"
-						}
-					]
-				},
-				{
-					"type": "Treasure",
-					"entries": [
-						{
-							"location": "SkyIsland02",
-							"probability": "varies",
-							"chestTier": "Gold Chests",
-							"lotteryField": "SkyIsland02"
-						},
-						{
-							"location": "SkyIsland_Treasure",
-							"probability": "varies",
-							"chestTier": "Gold Key Chests",
-							"lotteryField": "SkyIsland_Treasure"
-						}
-					]
-				},
-				{
-					"type": "Treasure Maps",
-					"entries": [
-						{
-							"location": "Legendary Treasure Map",
-							"quantity": "1",
-							"probability": "0.297%"
+							"location": "Ancient Hatchery"
 						}
 					]
 				}
-			],
-			"map": "data/item-maps/palpagos-enemy-camps-fishing-rare-fishing-treasure-viking1-skyisland-skyisland-treasure-6-sources.png",
-			"mapSources": {
-				"map": "palpagos",
-				"markers": [
-					{
-						"type": "Anti-Air Turret",
-						"RewardName": "Viking1",
-						"legendType": "Enemy Camp"
-					},
-					{
-						"type": "Fishing Spot",
-						"commentPrefix": [
-							"SkyIsland_"
-						]
-					},
-					{
-						"type": "Rare Fishing Spot",
-						"commentPrefix": [
-							"SkyIsland_"
-						]
-					}
-				],
-				"unpinnedSources": [
-					"Supply"
-				]
-			}
+			]
 		}
 	},
 	"MerchantLocationSets": {
@@ -22189,8 +22134,8 @@
 				{
 					"ingredients": [
 						{
-							"name": "Stone",
-							"code": "Items/Stone",
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
 							"quantity": "15"
 						},
 						{
@@ -22199,8 +22144,8 @@
 							"quantity": "20"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
+							"name": "Stone",
+							"code": "Items/Stone",
 							"quantity": "15"
 						}
 					],
@@ -22249,9 +22194,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Stone",
-							"code": "Items/Stone",
-							"quantity": "30"
+							"name": "Refined Ingot",
+							"code": "Items/IronIngot",
+							"quantity": "10"
 						},
 						{
 							"name": "Wooden Board",
@@ -22259,9 +22204,9 @@
 							"quantity": "4"
 						},
 						{
-							"name": "Refined Ingot",
-							"code": "Items/IronIngot",
-							"quantity": "10"
+							"name": "Stone",
+							"code": "Items/Stone",
+							"quantity": "30"
 						}
 					],
 					"requirement": "Technology Lv. 34"
@@ -22584,9 +22529,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "50"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "10"
 						},
 						{
 							"name": "Stone",
@@ -22594,9 +22539,9 @@
 							"quantity": "40"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "10"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "50"
 						},
 						{
 							"name": "Nail",
@@ -23319,8 +23264,8 @@
 				{
 					"ingredients": [
 						{
-							"name": "Stone",
-							"code": "Items/Stone",
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
 							"quantity": "15"
 						},
 						{
@@ -23329,8 +23274,8 @@
 							"quantity": "20"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
+							"name": "Stone",
+							"code": "Items/Stone",
 							"quantity": "15"
 						}
 					],
@@ -23379,9 +23324,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Stone",
-							"code": "Items/Stone",
-							"quantity": "30"
+							"name": "Refined Ingot",
+							"code": "Items/IronIngot",
+							"quantity": "10"
 						},
 						{
 							"name": "Wooden Board",
@@ -23389,9 +23334,9 @@
 							"quantity": "4"
 						},
 						{
-							"name": "Refined Ingot",
-							"code": "Items/IronIngot",
-							"quantity": "10"
+							"name": "Stone",
+							"code": "Items/Stone",
+							"quantity": "30"
 						}
 					],
 					"requirement": "Technology Lv. 34"
@@ -24304,9 +24249,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "50"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "15"
 						},
 						{
 							"name": "Stone",
@@ -24314,9 +24259,9 @@
 							"quantity": "50"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "15"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "50"
 						},
 						{
 							"name": "Nail",
@@ -24372,9 +24317,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "50"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "15"
 						},
 						{
 							"name": "Stone",
@@ -24382,9 +24327,9 @@
 							"quantity": "50"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "15"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "50"
 						},
 						{
 							"name": "Nail",
@@ -24612,14 +24557,14 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "18"
-						},
-						{
 							"name": "Stone",
 							"code": "Items/Stone",
 							"quantity": "6"
+						},
+						{
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "18"
 						}
 					],
 					"requirement": "Technology Lv. 3"
@@ -24665,9 +24610,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "27"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "10"
 						},
 						{
 							"name": "Stone",
@@ -24675,9 +24620,9 @@
 							"quantity": "12"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "10"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "27"
 						}
 					],
 					"requirement": "Technology Lv. 13"
@@ -24723,9 +24668,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "36"
+							"name": "Refined Ingot",
+							"code": "Items/IronIngot",
+							"quantity": "10"
 						},
 						{
 							"name": "Stone",
@@ -24733,9 +24678,9 @@
 							"quantity": "18"
 						},
 						{
-							"name": "Refined Ingot",
-							"code": "Items/IronIngot",
-							"quantity": "10"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "36"
 						}
 					],
 					"requirement": "Technology Lv. 34"
@@ -24787,13 +24732,13 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
+							"name": "Honey",
+							"code": "Items/Honey",
 							"quantity": "1"
 						},
 						{
-							"name": "Honey",
-							"code": "Items/Honey",
+							"name": "Wood",
+							"code": "Items/Wood",
 							"quantity": "1"
 						}
 					]
@@ -24840,13 +24785,13 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
+							"name": "Honey",
+							"code": "Items/Honey",
 							"quantity": "1"
 						},
 						{
-							"name": "Honey",
-							"code": "Items/Honey",
+							"name": "Wood",
+							"code": "Items/Wood",
 							"quantity": "1"
 						}
 					]
@@ -24893,14 +24838,14 @@
 				{
 					"ingredients": [
 						{
-							"name": "Paldium Fragment",
-							"code": "Items/Pal_crystal_S",
-							"quantity": "20"
-						},
-						{
 							"name": "Refined Ingot",
 							"code": "Items/IronIngot",
 							"quantity": "30"
+						},
+						{
+							"name": "Paldium Fragment",
+							"code": "Items/Pal_crystal_S",
+							"quantity": "20"
 						},
 						{
 							"name": "High Quality Cloth",
@@ -25506,9 +25451,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "62"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "12"
 						},
 						{
 							"name": "Stone",
@@ -25516,9 +25461,9 @@
 							"quantity": "50"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "12"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "62"
 						},
 						{
 							"name": "Nail",
@@ -25569,9 +25514,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "75"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "15"
 						},
 						{
 							"name": "Stone",
@@ -25579,9 +25524,9 @@
 							"quantity": "60"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "15"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "75"
 						},
 						{
 							"name": "Nail",
@@ -25632,9 +25577,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "87"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "17"
 						},
 						{
 							"name": "Stone",
@@ -25642,9 +25587,9 @@
 							"quantity": "70"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "17"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "87"
 						},
 						{
 							"name": "Nail",
@@ -25695,9 +25640,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "100"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "20"
 						},
 						{
 							"name": "Stone",
@@ -25705,9 +25650,9 @@
 							"quantity": "80"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "20"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "100"
 						},
 						{
 							"name": "Nail",
@@ -35249,9 +35194,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Paldium Fragment",
-							"code": "Items/Pal_crystal_S",
-							"quantity": "10"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "8"
 						},
 						{
 							"name": "Aquatic Pal Fluids",
@@ -35259,9 +35204,9 @@
 							"quantity": "3"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "8"
+							"name": "Paldium Fragment",
+							"code": "Items/Pal_crystal_S",
+							"quantity": "10"
 						},
 						{
 							"name": "Fiber",
@@ -35312,9 +35257,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Paldium Fragment",
-							"code": "Items/Pal_crystal_S",
-							"quantity": "20"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "16"
 						},
 						{
 							"name": "Aquatic Pal Fluids",
@@ -35322,9 +35267,9 @@
 							"quantity": "6"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "16"
+							"name": "Paldium Fragment",
+							"code": "Items/Pal_crystal_S",
+							"quantity": "20"
 						},
 						{
 							"name": "Fiber",
@@ -35379,9 +35324,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Paldium Fragment",
-							"code": "Items/Pal_crystal_S",
-							"quantity": "30"
+							"name": "Cement",
+							"code": "Items/Cement",
+							"quantity": "10"
 						},
 						{
 							"name": "High Quality Pal Oil",
@@ -35389,9 +35334,9 @@
 							"quantity": "5"
 						},
 						{
-							"name": "Cement",
-							"code": "Items/Cement",
-							"quantity": "10"
+							"name": "Paldium Fragment",
+							"code": "Items/Pal_crystal_S",
+							"quantity": "30"
 						},
 						{
 							"name": "Fiber",
@@ -35443,9 +35388,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Paldium Fragment",
-							"code": "Items/Pal_crystal_S",
-							"quantity": "60"
+							"name": "Cement",
+							"code": "Items/Cement",
+							"quantity": "20"
 						},
 						{
 							"name": "High Quality Pal Oil",
@@ -35453,9 +35398,9 @@
 							"quantity": "10"
 						},
 						{
-							"name": "Cement",
-							"code": "Items/Cement",
-							"quantity": "20"
+							"name": "Paldium Fragment",
+							"code": "Items/Pal_crystal_S",
+							"quantity": "60"
 						},
 						{
 							"name": "Fiber",
@@ -35511,9 +35456,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Paldium Fragment",
-							"code": "Items/Pal_crystal_S",
-							"quantity": "70"
+							"name": "Pal Metal Ingot",
+							"code": "Items/StealIngot",
+							"quantity": "15"
 						},
 						{
 							"name": "High Quality Pal Oil",
@@ -35521,9 +35466,9 @@
 							"quantity": "15"
 						},
 						{
-							"name": "Pal Metal Ingot",
-							"code": "Items/StealIngot",
-							"quantity": "15"
+							"name": "Paldium Fragment",
+							"code": "Items/Pal_crystal_S",
+							"quantity": "70"
 						},
 						{
 							"name": "Carbon Fiber",
@@ -35575,9 +35520,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Paldium Fragment",
-							"code": "Items/Pal_crystal_S",
-							"quantity": "140"
+							"name": "Pal Metal Ingot",
+							"code": "Items/StealIngot",
+							"quantity": "30"
 						},
 						{
 							"name": "High Quality Pal Oil",
@@ -35585,9 +35530,9 @@
 							"quantity": "20"
 						},
 						{
-							"name": "Pal Metal Ingot",
-							"code": "Items/StealIngot",
-							"quantity": "30"
+							"name": "Paldium Fragment",
+							"code": "Items/Pal_crystal_S",
+							"quantity": "140"
 						},
 						{
 							"name": "Carbon Fiber",
@@ -37113,9 +37058,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Pal Metal Ingot",
-							"code": "Items/StealIngot",
-							"quantity": "50"
+							"name": "Bio Battery",
+							"code": "Items/Bio_Battery",
+							"quantity": "30"
 						},
 						{
 							"name": "Plasteel",
@@ -37123,9 +37068,9 @@
 							"quantity": "50"
 						},
 						{
-							"name": "Bio Battery",
-							"code": "Items/Bio_Battery",
-							"quantity": "30"
+							"name": "Pal Metal Ingot",
+							"code": "Items/StealIngot",
+							"quantity": "50"
 						},
 						{
 							"name": "Computer",
@@ -41282,14 +41227,14 @@
 				{
 					"ingredients": [
 						{
-							"name": "Paldium Fragment",
-							"code": "Items/Pal_crystal_S",
-							"quantity": "40"
-						},
-						{
 							"name": "Refined Ingot",
 							"code": "Items/IronIngot",
 							"quantity": "60"
+						},
+						{
+							"name": "Paldium Fragment",
+							"code": "Items/Pal_crystal_S",
+							"quantity": "40"
 						},
 						{
 							"name": "High Quality Cloth",
@@ -41345,6 +41290,11 @@
 				{
 					"ingredients": [
 						{
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "15"
+						},
+						{
 							"name": "Wooden Board",
 							"code": "Items/Processed_Wood",
 							"quantity": "2"
@@ -41352,11 +41302,6 @@
 						{
 							"name": "Stone",
 							"code": "Items/Stone",
-							"quantity": "15"
-						},
-						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
 							"quantity": "15"
 						}
 					],
@@ -41403,14 +41348,14 @@
 				{
 					"ingredients": [
 						{
-							"name": "Hardwood",
-							"code": "Items/Wood_Fine",
-							"quantity": "30"
-						},
-						{
 							"name": "Refined Ingot",
 							"code": "Items/IronIngot",
 							"quantity": "20"
+						},
+						{
+							"name": "Hardwood",
+							"code": "Items/Wood_Fine",
+							"quantity": "30"
 						}
 					],
 					"requirement": "Technology Lv. 40"
@@ -41456,14 +41401,14 @@
 				{
 					"ingredients": [
 						{
-							"name": "Hardwood",
-							"code": "Items/Wood_Fine",
-							"quantity": "37"
-						},
-						{
 							"name": "Refined Ingot",
 							"code": "Items/IronIngot",
 							"quantity": "25"
+						},
+						{
+							"name": "Hardwood",
+							"code": "Items/Wood_Fine",
+							"quantity": "37"
 						}
 					]
 				}
@@ -41508,14 +41453,14 @@
 				{
 					"ingredients": [
 						{
-							"name": "Hardwood",
-							"code": "Items/Wood_Fine",
-							"quantity": "45"
-						},
-						{
 							"name": "Refined Ingot",
 							"code": "Items/IronIngot",
 							"quantity": "30"
+						},
+						{
+							"name": "Hardwood",
+							"code": "Items/Wood_Fine",
+							"quantity": "45"
 						}
 					]
 				}
@@ -41560,14 +41505,14 @@
 				{
 					"ingredients": [
 						{
-							"name": "Hardwood",
-							"code": "Items/Wood_Fine",
-							"quantity": "52"
-						},
-						{
 							"name": "Refined Ingot",
 							"code": "Items/IronIngot",
 							"quantity": "35"
+						},
+						{
+							"name": "Hardwood",
+							"code": "Items/Wood_Fine",
+							"quantity": "52"
 						}
 					]
 				}
@@ -41612,14 +41557,14 @@
 				{
 					"ingredients": [
 						{
-							"name": "Hardwood",
-							"code": "Items/Wood_Fine",
-							"quantity": "60"
-						},
-						{
 							"name": "Refined Ingot",
 							"code": "Items/IronIngot",
 							"quantity": "40"
+						},
+						{
+							"name": "Hardwood",
+							"code": "Items/Wood_Fine",
+							"quantity": "60"
 						}
 					]
 				}
@@ -41664,14 +41609,14 @@
 				{
 					"ingredients": [
 						{
-							"name": "Paldium Fragment",
-							"code": "Items/Pal_crystal_S",
-							"quantity": "20"
-						},
-						{
 							"name": "Soralite Ingot",
 							"code": "Items/SkyislandIngot",
 							"quantity": "30"
+						},
+						{
+							"name": "Paldium Fragment",
+							"code": "Items/Pal_crystal_S",
+							"quantity": "20"
 						},
 						{
 							"name": "High Quality Cloth",
@@ -41728,14 +41673,14 @@
 				{
 					"ingredients": [
 						{
-							"name": "Paldium Fragment",
-							"code": "Items/Pal_crystal_S",
-							"quantity": "40"
-						},
-						{
 							"name": "Soralite Ingot",
 							"code": "Items/SkyislandIngot",
 							"quantity": "60"
+						},
+						{
+							"name": "Paldium Fragment",
+							"code": "Items/Pal_crystal_S",
+							"quantity": "40"
 						},
 						{
 							"name": "High Quality Cloth",
@@ -42774,9 +42719,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "62"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "18"
 						},
 						{
 							"name": "Stone",
@@ -42784,9 +42729,9 @@
 							"quantity": "62"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "18"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "62"
 						},
 						{
 							"name": "Nail",
@@ -42837,9 +42782,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "75"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "22"
 						},
 						{
 							"name": "Stone",
@@ -42847,9 +42792,9 @@
 							"quantity": "75"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "22"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "75"
 						},
 						{
 							"name": "Nail",
@@ -42900,9 +42845,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "87"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "26"
 						},
 						{
 							"name": "Stone",
@@ -42910,9 +42855,9 @@
 							"quantity": "87"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "26"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "87"
 						},
 						{
 							"name": "Nail",
@@ -42968,9 +42913,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "100"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "30"
 						},
 						{
 							"name": "Stone",
@@ -42978,9 +42923,9 @@
 							"quantity": "100"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "30"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "100"
 						},
 						{
 							"name": "Nail",
@@ -43036,9 +42981,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "62"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "18"
 						},
 						{
 							"name": "Stone",
@@ -43046,9 +42991,9 @@
 							"quantity": "62"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "18"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "62"
 						},
 						{
 							"name": "Nail",
@@ -43099,9 +43044,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "75"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "22"
 						},
 						{
 							"name": "Stone",
@@ -43109,9 +43054,9 @@
 							"quantity": "75"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "22"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "75"
 						},
 						{
 							"name": "Nail",
@@ -43162,9 +43107,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "87"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "26"
 						},
 						{
 							"name": "Stone",
@@ -43172,9 +43117,9 @@
 							"quantity": "87"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "26"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "87"
 						},
 						{
 							"name": "Nail",
@@ -43230,9 +43175,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Wood",
-							"code": "Items/Wood",
-							"quantity": "100"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "30"
 						},
 						{
 							"name": "Stone",
@@ -43240,9 +43185,9 @@
 							"quantity": "100"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "30"
+							"name": "Wood",
+							"code": "Items/Wood",
+							"quantity": "100"
 						},
 						{
 							"name": "Nail",
@@ -47446,6 +47391,11 @@
 				{
 					"ingredients": [
 						{
+							"name": "Stone",
+							"code": "Items/Stone",
+							"quantity": "20"
+						},
+						{
 							"name": "Paldium Fragment",
 							"code": "Items/Pal_crystal_S",
 							"quantity": "10"
@@ -47453,11 +47403,6 @@
 						{
 							"name": "Wood",
 							"code": "Items/Wood",
-							"quantity": "20"
-						},
-						{
-							"name": "Stone",
-							"code": "Items/Stone",
 							"quantity": "20"
 						},
 						{
@@ -47507,9 +47452,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Ancient Civilization Parts",
-							"code": "Items/PalCrystal_Ex",
-							"quantity": "5"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "10"
 						},
 						{
 							"name": "Paldium Fragment",
@@ -47517,9 +47462,9 @@
 							"quantity": "30"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "10"
+							"name": "Ancient Civilization Parts",
+							"code": "Items/PalCrystal_Ex",
+							"quantity": "5"
 						}
 					],
 					"requirement": "Technology Lv. 16"
@@ -47563,9 +47508,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Ancient Civilization Parts",
-							"code": "Items/PalCrystal_Ex",
-							"quantity": "10"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "20"
 						},
 						{
 							"name": "Paldium Fragment",
@@ -47573,9 +47518,9 @@
 							"quantity": "50"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "20"
+							"name": "Ancient Civilization Parts",
+							"code": "Items/PalCrystal_Ex",
+							"quantity": "10"
 						}
 					],
 					"requirement": "Technology Lv. 29"
@@ -47620,9 +47565,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Ancient Civilization Parts",
-							"code": "Items/PalCrystal_Ex",
-							"quantity": "20"
+							"name": "Ingot",
+							"code": "Items/CopperIngot",
+							"quantity": "30"
 						},
 						{
 							"name": "Paldium Fragment",
@@ -47630,9 +47575,9 @@
 							"quantity": "100"
 						},
 						{
-							"name": "Ingot",
-							"code": "Items/CopperIngot",
-							"quantity": "30"
+							"name": "Ancient Civilization Parts",
+							"code": "Items/PalCrystal_Ex",
+							"quantity": "20"
 						}
 					],
 					"requirement": "Technology Lv. 43"
@@ -54658,9 +54603,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Ancient Civilization Parts",
-							"code": "Items/PalCrystal_Ex",
-							"quantity": "30"
+							"name": "Plasteel",
+							"code": "Items/Plastic",
+							"quantity": "50"
 						},
 						{
 							"name": "Paldium Fragment",
@@ -54668,9 +54613,9 @@
 							"quantity": "150"
 						},
 						{
-							"name": "Plasteel",
-							"code": "Items/Plastic",
-							"quantity": "50"
+							"name": "Ancient Civilization Parts",
+							"code": "Items/PalCrystal_Ex",
+							"quantity": "30"
 						},
 						{
 							"name": "Bio Battery",
@@ -58582,8 +58527,8 @@
 				{
 					"ingredients": [
 						{
-							"name": "Ancient Civilization Parts",
-							"code": "Items/PalCrystal_Ex",
+							"name": "Hexolite",
+							"code": "Items/StainlessSteel",
 							"quantity": "50"
 						},
 						{
@@ -58592,8 +58537,8 @@
 							"quantity": "200"
 						},
 						{
-							"name": "Hexolite",
-							"code": "Items/StainlessSteel",
+							"name": "Ancient Civilization Parts",
+							"code": "Items/PalCrystal_Ex",
 							"quantity": "50"
 						},
 						{
@@ -62007,7 +61952,17 @@
 				"durability": 300
 			},
 			"detailPath": "Herbil_Headband",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip050",
 				"typeA": "Armor",
@@ -62071,7 +62026,17 @@
 				"durability": 300
 			},
 			"detailPath": "Jelliette_Hat",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip053",
 				"typeA": "Armor",
@@ -62138,7 +62103,17 @@
 				"durability": 300
 			},
 			"detailPath": "Turtacle_Cap",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip054",
 				"typeA": "Armor",
@@ -62234,6 +62209,11 @@
 								"location": "Zenara & Astralym, Hard",
 								"quantity": "1",
 								"probability": "100%"
+							},
+							{
+								"location": "Zenara & Astralym, Extreme",
+								"quantity": "1",
+								"probability": "100%"
 							}
 						]
 					}
@@ -62275,7 +62255,17 @@
 				"durability": 300
 			},
 			"detailPath": "Kingpaca_Headband",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip051",
 				"typeA": "Armor",
@@ -62333,7 +62323,17 @@
 				"durability": 300
 			},
 			"detailPath": "Gloopie_Hat",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip052",
 				"typeA": "Armor",
@@ -62400,7 +62400,17 @@
 				"durability": 300
 			},
 			"detailPath": "Croajiro_Cap",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip055",
 				"typeA": "Armor",
@@ -62464,7 +62474,17 @@
 				"durability": 300
 			},
 			"detailPath": "Chikipi_Cap",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip056",
 				"typeA": "Armor",
@@ -62531,7 +62551,17 @@
 				"durability": 300
 			},
 			"detailPath": "Dandilord_Hat",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip057",
 				"typeA": "Armor",
@@ -62604,7 +62634,17 @@
 				"durability": 300
 			},
 			"detailPath": "Shroomer_Hat",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip058",
 				"typeA": "Armor",
@@ -62662,7 +62702,17 @@
 				"durability": 300
 			},
 			"detailPath": "Ghangler_Accessory",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip059",
 				"typeA": "Armor",
@@ -62720,7 +62770,17 @@
 				"durability": 300
 			},
 			"detailPath": "Icelyn_Hat",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip060",
 				"typeA": "Armor",
@@ -62778,7 +62838,17 @@
 				"durability": 300
 			},
 			"detailPath": "Splatterina_Hat",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip061",
 				"typeA": "Armor",
@@ -62836,7 +62906,17 @@
 				"durability": 300
 			},
 			"detailPath": "Tarantriss_Hat",
-			"recipes": [],
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
 			"properties": {
 				"iconName": "HeadEquip062",
 				"typeA": "Armor",
@@ -62897,9 +62977,9 @@
 				{
 					"ingredients": [
 						{
-							"name": "Ancient Civilization Parts",
-							"code": "Items/PalCrystal_Ex",
-							"quantity": "50"
+							"name": "Soralite Ingot",
+							"code": "Items/SkyislandIngot",
+							"quantity": "30"
 						},
 						{
 							"name": "Paldium Fragment",
@@ -62907,9 +62987,9 @@
 							"quantity": "250"
 						},
 						{
-							"name": "Soralite Ingot",
-							"code": "Items/SkyislandIngot",
-							"quantity": "30"
+							"name": "Ancient Civilization Parts",
+							"code": "Items/PalCrystal_Ex",
+							"quantity": "50"
 						},
 						{
 							"name": "AI Core",
@@ -75451,6 +75531,30 @@
 									"lotteryFields": [
 										"Sakurajima_Treasure"
 									],
+									"treasureGrade": 3
+								},
+								{
+									"type": "Treasure",
+									"href": "Sakurajima_Treasure",
+									"lotteryFields": [
+										"Sakurajima_Treasure"
+									],
+									"treasureGrade": 1
+								},
+								{
+									"type": "Treasure",
+									"href": "Sakurajima_Treasure",
+									"lotteryFields": [
+										"Sakurajima_Treasure"
+									],
+									"treasureGrade": 3
+								},
+								{
+									"type": "Treasure",
+									"href": "Sakurajima_Treasure",
+									"lotteryFields": [
+										"Sakurajima_Treasure"
+									],
 									"treasureGrade": 1
 								},
 								{
@@ -75776,7 +75880,8 @@
 								{
 									"type": "Rare Fishing Spot"
 								}
-							]
+							],
+							"unpinnedSources": []
 						}
 					]
 				}
@@ -90588,6 +90693,36 @@
 								"probability": "varies"
 							}
 						]
+					},
+					{
+						"type": "Treasure Maps",
+						"entries": [
+							{
+								"location": "Common Treasure Map",
+								"quantity": "20–50",
+								"probability": "100%"
+							},
+							{
+								"location": "Uncommon Treasure Map",
+								"quantity": "60–100",
+								"probability": "100%"
+							},
+							{
+								"location": "Rare Treasure Map",
+								"quantity": "110–160",
+								"probability": "100%"
+							},
+							{
+								"location": "Epic Treasure Map",
+								"quantity": "170–230",
+								"probability": "100%"
+							},
+							{
+								"location": "Legendary Treasure Map",
+								"quantity": "240–310",
+								"probability": "100%"
+							}
+						]
 					}
 				],
 				"map": "data/item-maps/dog-coin-locations.png",
@@ -93560,13 +93695,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Faleris Aqua",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Shaolong",
 					"variant": "Alpha",
 					"quantity": "1–3",
@@ -93583,6 +93711,13 @@
 					"pal": "Solmora Lux",
 					"variant": "World Tree",
 					"level": 70,
+					"quantity": "1–3",
+					"probability": "50%"
+				},
+				{
+					"pal": "Faleris Aqua",
+					"variant": "World Tree",
+					"level": 80,
 					"quantity": "1–3",
 					"probability": "50%"
 				}
@@ -93649,13 +93784,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Grizzbolt",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Beakon",
 					"variant": "World Tree",
 					"level": 80,
@@ -93671,13 +93799,6 @@
 				},
 				{
 					"pal": "Fenglope Lux",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Mossanda Lux",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -93700,6 +93821,27 @@
 					"pal": "Orserk",
 					"variant": "World Tree",
 					"level": 70,
+					"quantity": "1–3",
+					"probability": "50%"
+				},
+				{
+					"pal": "Grizzbolt",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "50%"
+				},
+				{
+					"pal": "Mossanda Lux",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "50%"
+				},
+				{
+					"pal": "Orserk",
+					"variant": "World Tree",
+					"level": 80,
 					"quantity": "1–3",
 					"probability": "50%"
 				}
@@ -93780,21 +93922,7 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Knocklem",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Sekhmet",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Dualith",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -93832,6 +93960,20 @@
 					"pal": "Knocklem",
 					"variant": "World Tree",
 					"level": 70,
+					"quantity": "1–3",
+					"probability": "50%"
+				},
+				{
+					"pal": "Knocklem",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "50%"
+				},
+				{
+					"pal": "Dualith",
+					"variant": "World Tree",
+					"level": 80,
 					"quantity": "1–3",
 					"probability": "50%"
 				}
@@ -93919,13 +94061,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Lyleen",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Braloha",
 					"variant": "World Tree",
 					"level": 80,
@@ -94007,6 +94142,20 @@
 					"level": 70,
 					"quantity": "1–3",
 					"probability": "100%"
+				},
+				{
+					"pal": "Lyleen",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "50%"
+				},
+				{
+					"pal": "Lyleen Noct",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "50%"
 				}
 			],
 			"stats": {
@@ -94113,13 +94262,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Faleris",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Blazamut",
 					"variant": "World Tree",
 					"level": 80,
@@ -94135,13 +94277,6 @@
 				},
 				{
 					"pal": "Moldron",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Renjishi",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -94194,6 +94329,20 @@
 					"level": 70,
 					"quantity": "1–3",
 					"probability": "100%"
+				},
+				{
+					"pal": "Faleris",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "50%"
+				},
+				{
+					"pal": "Renjishi",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "50%"
 				}
 			],
 			"stats": {
@@ -94237,13 +94386,6 @@
 					"probability": "50%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "100%"
-				},
-				{
 					"pal": "Elgrove Cryst",
 					"variant": "World Tree",
 					"level": 70,
@@ -94256,13 +94398,6 @@
 					"level": 70,
 					"quantity": "1–3",
 					"probability": "50%"
-				},
-				{
-					"pal": "Elgrove Cryst",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "100%"
 				},
 				{
 					"pal": "Moldron Cryst",
@@ -94300,13 +94435,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Azurobe Cryst",
 					"variant": "World Tree",
 					"level": 80,
@@ -94315,13 +94443,6 @@
 				},
 				{
 					"pal": "Mammorest Cryst",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Whalaska Ignis",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -94337,6 +94458,34 @@
 					"pal": "Whalaska Ignis",
 					"variant": "World Tree",
 					"level": 70,
+					"quantity": "1–3",
+					"probability": "50%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "100%"
+				},
+				{
+					"pal": "Elgrove Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "100%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "50%"
+				},
+				{
+					"pal": "Whalaska Ignis",
+					"variant": "World Tree",
+					"level": 80,
 					"quantity": "1–3",
 					"probability": "50%"
 				},
@@ -94396,13 +94545,6 @@
 					"probability": "50%"
 				},
 				{
-					"pal": "Eidrolon Ignis",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "100%"
-				},
-				{
 					"pal": "Aegidron",
 					"variant": "Alpha",
 					"level": 70,
@@ -94445,13 +94587,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Orserk",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Silvegis",
 					"variant": "World Tree",
 					"level": 80,
@@ -94460,13 +94595,6 @@
 				},
 				{
 					"pal": "Eidrolon",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Aegidron",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -94526,6 +94654,27 @@
 					"level": 70,
 					"quantity": "1–3",
 					"probability": "50%"
+				},
+				{
+					"pal": "Eidrolon Ignis",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "100%"
+				},
+				{
+					"pal": "Orserk",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "50%"
+				},
+				{
+					"pal": "Aegidron",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "50%"
 				}
 			],
 			"stats": {
@@ -94583,27 +94732,6 @@
 					"probability": "50%"
 				},
 				{
-					"pal": "Celesdir Noct",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "100%"
-				},
-				{
-					"pal": "Loomen",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "100%"
-				},
-				{
-					"pal": "Dandilord",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "100%"
-				},
-				{
 					"pal": "Shadowbeak",
 					"variant": "World Tree",
 					"level": 80,
@@ -94625,21 +94753,7 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Selyne",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Splatterina",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Lyleen Noct",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -94706,6 +94820,34 @@
 					"level": 70,
 					"quantity": "1–3",
 					"probability": "100%"
+				},
+				{
+					"pal": "Celesdir Noct",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "100%"
+				},
+				{
+					"pal": "Loomen",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "100%"
+				},
+				{
+					"pal": "Dandilord",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "100%"
+				},
+				{
+					"pal": "Selyne",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "50%"
 				}
 			],
 			"stats": {
@@ -95041,13 +95183,6 @@
 					"probability": "10%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–10",
-					"probability": "50%"
-				},
-				{
 					"pal": "Rayhound Cryst",
 					"variant": "World Tree",
 					"level": 70,
@@ -95328,13 +95463,6 @@
 					"probability": "10%"
 				},
 				{
-					"pal": "Univolt Cryst",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–10",
-					"probability": "50%"
-				},
-				{
 					"pal": "Rayhound Cryst",
 					"variant": "Alpha",
 					"level": 70,
@@ -95350,13 +95478,6 @@
 				},
 				{
 					"pal": "Starryon Primo",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–10",
-					"probability": "50%"
-				},
-				{
-					"pal": "Celesdir Noct",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–10",
@@ -95391,21 +95512,7 @@
 					"probability": "50%"
 				},
 				{
-					"pal": "Elgrove Cryst",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–10",
-					"probability": "50%"
-				},
-				{
 					"pal": "Dualith",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–10",
-					"probability": "50%"
-				},
-				{
-					"pal": "Eidrolon Ignis",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–10",
@@ -95427,13 +95534,6 @@
 				},
 				{
 					"pal": "Renjishi",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–10",
-					"probability": "50%"
-				},
-				{
-					"pal": "Loomen",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–10",
@@ -95531,13 +95631,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Dandilord",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–10",
-					"probability": "100%"
-				},
-				{
 					"pal": "Jormuntide",
 					"variant": "World Tree",
 					"level": 80,
@@ -95574,13 +95667,6 @@
 				},
 				{
 					"pal": "Azurobe",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
-					"pal": "Grizzbolt",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "30–50",
@@ -95643,13 +95729,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Faleris",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
 					"pal": "Blazamut",
 					"variant": "World Tree",
 					"level": 80,
@@ -95686,13 +95765,6 @@
 				},
 				{
 					"pal": "Mossanda",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
-					"pal": "Lyleen",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "30–50",
@@ -95748,20 +95820,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Knocklem",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
-					"pal": "Orserk",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
 					"pal": "Moldron",
 					"variant": "World Tree",
 					"level": 80,
@@ -95797,13 +95855,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Selyne",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
 					"pal": "Splatterina",
 					"variant": "World Tree",
 					"level": 80,
@@ -95825,21 +95876,7 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
 					"pal": "Braloha",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
-					"pal": "Dualith",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "30–50",
@@ -95868,20 +95905,6 @@
 				},
 				{
 					"pal": "Eidrolon",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
-					"pal": "Renjishi",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
-					"pal": "Aegidron",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "30–50",
@@ -95972,13 +95995,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Faleris Aqua",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
 					"pal": "Blazamut Ryu",
 					"variant": "World Tree",
 					"level": 80,
@@ -95987,20 +96003,6 @@
 				},
 				{
 					"pal": "Quivern Botan",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
-					"pal": "Mossanda Lux",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
-					"pal": "Lyleen Noct",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "30–50",
@@ -96022,13 +96024,6 @@
 				},
 				{
 					"pal": "Chillet Ignis",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "30–50",
-					"probability": "100%"
-				},
-				{
-					"pal": "Whalaska Ignis",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "30–50",
@@ -96081,6 +96076,153 @@
 					"variant": "Alpha",
 					"quantity": "1–10",
 					"probability": "100%"
+				},
+				{
+					"pal": "Faleris Aqua",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Grizzbolt",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Mossanda Lux",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Knocklem",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Dualith",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Lyleen",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Faleris",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Renjishi",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–10",
+					"probability": "50%"
+				},
+				{
+					"pal": "Elgrove Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–10",
+					"probability": "50%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Whalaska Ignis",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Univolt Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–10",
+					"probability": "50%"
+				},
+				{
+					"pal": "Eidrolon Ignis",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–10",
+					"probability": "50%"
+				},
+				{
+					"pal": "Orserk",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Aegidron",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Celesdir Noct",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–10",
+					"probability": "50%"
+				},
+				{
+					"pal": "Loomen",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–10",
+					"probability": "50%"
+				},
+				{
+					"pal": "Dandilord",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–10",
+					"probability": "100%"
+				},
+				{
+					"pal": "Selyne",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
+				},
+				{
+					"pal": "Lyleen Noct",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–10",
+					"probability": "10%"
 				}
 			],
 			"stats": {
@@ -96124,13 +96266,6 @@
 					"probability": "5%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–5",
-					"probability": "25%"
-				},
-				{
 					"pal": "Rayhound Cryst",
 					"variant": "World Tree",
 					"level": 70,
@@ -96411,13 +96546,6 @@
 					"probability": "5%"
 				},
 				{
-					"pal": "Univolt Cryst",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–5",
-					"probability": "25%"
-				},
-				{
 					"pal": "Rayhound Cryst",
 					"variant": "Alpha",
 					"level": 70,
@@ -96433,13 +96561,6 @@
 				},
 				{
 					"pal": "Starryon Primo",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–5",
-					"probability": "25%"
-				},
-				{
-					"pal": "Celesdir Noct",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–5",
@@ -96474,21 +96595,7 @@
 					"probability": "25%"
 				},
 				{
-					"pal": "Elgrove Cryst",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–5",
-					"probability": "25%"
-				},
-				{
 					"pal": "Dualith",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–5",
-					"probability": "25%"
-				},
-				{
-					"pal": "Eidrolon Ignis",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–5",
@@ -96510,13 +96617,6 @@
 				},
 				{
 					"pal": "Renjishi",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–5",
-					"probability": "25%"
-				},
-				{
-					"pal": "Loomen",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–5",
@@ -96614,13 +96714,6 @@
 					"probability": "50%"
 				},
 				{
-					"pal": "Dandilord",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–5",
-					"probability": "50%"
-				},
-				{
 					"pal": "Jormuntide",
 					"variant": "World Tree",
 					"level": 80,
@@ -96657,13 +96750,6 @@
 				},
 				{
 					"pal": "Azurobe",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Grizzbolt",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -96726,13 +96812,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Faleris",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Blazamut",
 					"variant": "World Tree",
 					"level": 80,
@@ -96769,13 +96848,6 @@
 				},
 				{
 					"pal": "Mossanda",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Lyleen",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -96831,20 +96903,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Knocklem",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Orserk",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Moldron",
 					"variant": "World Tree",
 					"level": 80,
@@ -96880,13 +96938,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Selyne",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Splatterina",
 					"variant": "World Tree",
 					"level": 80,
@@ -96908,21 +96959,7 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Braloha",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Dualith",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -96951,20 +96988,6 @@
 				},
 				{
 					"pal": "Eidrolon",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Renjishi",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Aegidron",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -97055,13 +97078,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Faleris Aqua",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
 					"pal": "Blazamut Ryu",
 					"variant": "World Tree",
 					"level": 80,
@@ -97070,20 +97086,6 @@
 				},
 				{
 					"pal": "Quivern Botan",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Mossanda Lux",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Lyleen Noct",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -97105,13 +97107,6 @@
 				},
 				{
 					"pal": "Chillet Ignis",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "10–20",
-					"probability": "100%"
-				},
-				{
-					"pal": "Whalaska Ignis",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "10–20",
@@ -97164,6 +97159,153 @@
 					"variant": "Alpha",
 					"quantity": "1–5",
 					"probability": "50%"
+				},
+				{
+					"pal": "Faleris Aqua",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Grizzbolt",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Mossanda Lux",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Knocklem",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Dualith",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Lyleen",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Faleris",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Renjishi",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–5",
+					"probability": "25%"
+				},
+				{
+					"pal": "Elgrove Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–5",
+					"probability": "25%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Whalaska Ignis",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Univolt Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–5",
+					"probability": "25%"
+				},
+				{
+					"pal": "Eidrolon Ignis",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–5",
+					"probability": "25%"
+				},
+				{
+					"pal": "Orserk",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Aegidron",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Celesdir Noct",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–5",
+					"probability": "25%"
+				},
+				{
+					"pal": "Loomen",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–5",
+					"probability": "25%"
+				},
+				{
+					"pal": "Dandilord",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–5",
+					"probability": "50%"
+				},
+				{
+					"pal": "Selyne",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
+				},
+				{
+					"pal": "Lyleen Noct",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–5",
+					"probability": "5%"
 				}
 			],
 			"stats": {
@@ -97208,13 +97350,6 @@
 					"probability": "3.33%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "15%"
-				},
-				{
 					"pal": "Rayhound Cryst",
 					"variant": "World Tree",
 					"level": 70,
@@ -97495,13 +97630,6 @@
 					"probability": "3.33%"
 				},
 				{
-					"pal": "Univolt Cryst",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "15%"
-				},
-				{
 					"pal": "Rayhound Cryst",
 					"variant": "Alpha",
 					"level": 70,
@@ -97517,13 +97645,6 @@
 				},
 				{
 					"pal": "Starryon Primo",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "15%"
-				},
-				{
-					"pal": "Celesdir Noct",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–3",
@@ -97558,21 +97679,7 @@
 					"probability": "15%"
 				},
 				{
-					"pal": "Elgrove Cryst",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "15%"
-				},
-				{
 					"pal": "Dualith",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "15%"
-				},
-				{
-					"pal": "Eidrolon Ignis",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–3",
@@ -97594,13 +97701,6 @@
 				},
 				{
 					"pal": "Renjishi",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "15%"
-				},
-				{
-					"pal": "Loomen",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–3",
@@ -97698,13 +97798,6 @@
 					"probability": "30%"
 				},
 				{
-					"pal": "Dandilord",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–3",
-					"probability": "30%"
-				},
-				{
 					"pal": "Jormuntide",
 					"variant": "World Tree",
 					"level": 80,
@@ -97741,13 +97834,6 @@
 				},
 				{
 					"pal": "Azurobe",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
-					"pal": "Grizzbolt",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "4–8",
@@ -97810,13 +97896,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Faleris",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
 					"pal": "Blazamut",
 					"variant": "World Tree",
 					"level": 80,
@@ -97853,13 +97932,6 @@
 				},
 				{
 					"pal": "Mossanda",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
-					"pal": "Lyleen",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "4–8",
@@ -97915,20 +97987,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Knocklem",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
-					"pal": "Orserk",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
 					"pal": "Moldron",
 					"variant": "World Tree",
 					"level": 80,
@@ -97964,13 +98022,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Selyne",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
 					"pal": "Splatterina",
 					"variant": "World Tree",
 					"level": 80,
@@ -97992,21 +98043,7 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
 					"pal": "Braloha",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
-					"pal": "Dualith",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "4–8",
@@ -98035,20 +98072,6 @@
 				},
 				{
 					"pal": "Eidrolon",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
-					"pal": "Renjishi",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
-					"pal": "Aegidron",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "4–8",
@@ -98139,13 +98162,6 @@
 					"probability": "100%"
 				},
 				{
-					"pal": "Faleris Aqua",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
 					"pal": "Blazamut Ryu",
 					"variant": "World Tree",
 					"level": 80,
@@ -98154,20 +98170,6 @@
 				},
 				{
 					"pal": "Quivern Botan",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
-					"pal": "Mossanda Lux",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
-					"pal": "Lyleen Noct",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "4–8",
@@ -98189,13 +98191,6 @@
 				},
 				{
 					"pal": "Chillet Ignis",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "4–8",
-					"probability": "100%"
-				},
-				{
-					"pal": "Whalaska Ignis",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "4–8",
@@ -98248,6 +98243,153 @@
 					"variant": "Alpha",
 					"quantity": "1–3",
 					"probability": "30%"
+				},
+				{
+					"pal": "Faleris Aqua",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Grizzbolt",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Mossanda Lux",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Knocklem",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Dualith",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Lyleen",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Faleris",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Renjishi",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "15%"
+				},
+				{
+					"pal": "Elgrove Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "15%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Whalaska Ignis",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Univolt Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "15%"
+				},
+				{
+					"pal": "Eidrolon Ignis",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "15%"
+				},
+				{
+					"pal": "Orserk",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Aegidron",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Celesdir Noct",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "15%"
+				},
+				{
+					"pal": "Loomen",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "15%"
+				},
+				{
+					"pal": "Dandilord",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–3",
+					"probability": "30%"
+				},
+				{
+					"pal": "Selyne",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
+				},
+				{
+					"pal": "Lyleen Noct",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–3",
+					"probability": "3.33%"
 				}
 			],
 			"stats": {
@@ -98292,13 +98434,6 @@
 					"probability": "2.5%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–2",
-					"probability": "12.5%"
-				},
-				{
 					"pal": "Rayhound Cryst",
 					"variant": "World Tree",
 					"level": 70,
@@ -98579,13 +98714,6 @@
 					"probability": "2.5%"
 				},
 				{
-					"pal": "Univolt Cryst",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–2",
-					"probability": "12.5%"
-				},
-				{
 					"pal": "Rayhound Cryst",
 					"variant": "Alpha",
 					"level": 70,
@@ -98601,13 +98729,6 @@
 				},
 				{
 					"pal": "Starryon Primo",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–2",
-					"probability": "12.5%"
-				},
-				{
-					"pal": "Celesdir Noct",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–2",
@@ -98642,21 +98763,7 @@
 					"probability": "12.5%"
 				},
 				{
-					"pal": "Elgrove Cryst",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–2",
-					"probability": "12.5%"
-				},
-				{
 					"pal": "Dualith",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–2",
-					"probability": "12.5%"
-				},
-				{
-					"pal": "Eidrolon Ignis",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–2",
@@ -98678,13 +98785,6 @@
 				},
 				{
 					"pal": "Renjishi",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–2",
-					"probability": "12.5%"
-				},
-				{
-					"pal": "Loomen",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1–2",
@@ -98782,13 +98882,6 @@
 					"probability": "25%"
 				},
 				{
-					"pal": "Dandilord",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1–2",
-					"probability": "25%"
-				},
-				{
 					"pal": "Jormuntide",
 					"variant": "World Tree",
 					"level": 80,
@@ -98825,13 +98918,6 @@
 				},
 				{
 					"pal": "Azurobe",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
-					"pal": "Grizzbolt",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "2–3",
@@ -98894,13 +98980,6 @@
 					"probability": "50%"
 				},
 				{
-					"pal": "Faleris",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
 					"pal": "Blazamut",
 					"variant": "World Tree",
 					"level": 80,
@@ -98937,13 +99016,6 @@
 				},
 				{
 					"pal": "Mossanda",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
-					"pal": "Lyleen",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "2–3",
@@ -98999,20 +99071,6 @@
 					"probability": "50%"
 				},
 				{
-					"pal": "Knocklem",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
-					"pal": "Orserk",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
 					"pal": "Moldron",
 					"variant": "World Tree",
 					"level": 80,
@@ -99048,13 +99106,6 @@
 					"probability": "50%"
 				},
 				{
-					"pal": "Selyne",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
 					"pal": "Splatterina",
 					"variant": "World Tree",
 					"level": 80,
@@ -99076,21 +99127,7 @@
 					"probability": "50%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
 					"pal": "Braloha",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
-					"pal": "Dualith",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "2–3",
@@ -99119,20 +99156,6 @@
 				},
 				{
 					"pal": "Eidrolon",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
-					"pal": "Renjishi",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
-					"pal": "Aegidron",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "2–3",
@@ -99223,13 +99246,6 @@
 					"probability": "50%"
 				},
 				{
-					"pal": "Faleris Aqua",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
 					"pal": "Blazamut Ryu",
 					"variant": "World Tree",
 					"level": 80,
@@ -99238,20 +99254,6 @@
 				},
 				{
 					"pal": "Quivern Botan",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
-					"pal": "Mossanda Lux",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
-					"pal": "Lyleen Noct",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "2–3",
@@ -99273,13 +99275,6 @@
 				},
 				{
 					"pal": "Chillet Ignis",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "2–3",
-					"probability": "50%"
-				},
-				{
-					"pal": "Whalaska Ignis",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "2–3",
@@ -99332,6 +99327,153 @@
 					"variant": "Alpha",
 					"quantity": "1–2",
 					"probability": "25%"
+				},
+				{
+					"pal": "Faleris Aqua",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Grizzbolt",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Mossanda Lux",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Knocklem",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Dualith",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Lyleen",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Faleris",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Renjishi",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–2",
+					"probability": "12.5%"
+				},
+				{
+					"pal": "Elgrove Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–2",
+					"probability": "12.5%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Whalaska Ignis",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Univolt Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–2",
+					"probability": "12.5%"
+				},
+				{
+					"pal": "Eidrolon Ignis",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–2",
+					"probability": "12.5%"
+				},
+				{
+					"pal": "Orserk",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Aegidron",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Celesdir Noct",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–2",
+					"probability": "12.5%"
+				},
+				{
+					"pal": "Loomen",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–2",
+					"probability": "12.5%"
+				},
+				{
+					"pal": "Dandilord",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1–2",
+					"probability": "25%"
+				},
+				{
+					"pal": "Selyne",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
+				},
+				{
+					"pal": "Lyleen Noct",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1–2",
+					"probability": "2.5%"
 				}
 			],
 			"stats": {
@@ -99376,13 +99518,6 @@
 					"probability": "2%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1",
-					"probability": "10%"
-				},
-				{
 					"pal": "Rayhound Cryst",
 					"variant": "World Tree",
 					"level": 70,
@@ -99663,13 +99798,6 @@
 					"probability": "2%"
 				},
 				{
-					"pal": "Univolt Cryst",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1",
-					"probability": "10%"
-				},
-				{
 					"pal": "Rayhound Cryst",
 					"variant": "Alpha",
 					"level": 70,
@@ -99685,13 +99813,6 @@
 				},
 				{
 					"pal": "Starryon Primo",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1",
-					"probability": "10%"
-				},
-				{
-					"pal": "Celesdir Noct",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1",
@@ -99726,21 +99847,7 @@
 					"probability": "10%"
 				},
 				{
-					"pal": "Elgrove Cryst",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1",
-					"probability": "10%"
-				},
-				{
 					"pal": "Dualith",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1",
-					"probability": "10%"
-				},
-				{
-					"pal": "Eidrolon Ignis",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1",
@@ -99762,13 +99869,6 @@
 				},
 				{
 					"pal": "Renjishi",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1",
-					"probability": "10%"
-				},
-				{
-					"pal": "Loomen",
 					"variant": "Alpha",
 					"level": 70,
 					"quantity": "1",
@@ -99866,13 +99966,6 @@
 					"probability": "20%"
 				},
 				{
-					"pal": "Dandilord",
-					"variant": "Alpha",
-					"level": 70,
-					"quantity": "1",
-					"probability": "20%"
-				},
-				{
 					"pal": "Jormuntide",
 					"variant": "World Tree",
 					"level": 80,
@@ -99909,13 +100002,6 @@
 				},
 				{
 					"pal": "Azurobe",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
-					"pal": "Grizzbolt",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "1",
@@ -99978,13 +100064,6 @@
 					"probability": "25%"
 				},
 				{
-					"pal": "Faleris",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
 					"pal": "Blazamut",
 					"variant": "World Tree",
 					"level": 80,
@@ -100021,13 +100100,6 @@
 				},
 				{
 					"pal": "Mossanda",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
-					"pal": "Lyleen",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "1",
@@ -100083,20 +100155,6 @@
 					"probability": "25%"
 				},
 				{
-					"pal": "Knocklem",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
-					"pal": "Orserk",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
 					"pal": "Moldron",
 					"variant": "World Tree",
 					"level": 80,
@@ -100132,13 +100190,6 @@
 					"probability": "25%"
 				},
 				{
-					"pal": "Selyne",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
 					"pal": "Splatterina",
 					"variant": "World Tree",
 					"level": 80,
@@ -100160,21 +100211,7 @@
 					"probability": "25%"
 				},
 				{
-					"pal": "Bastigor",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
 					"pal": "Braloha",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
-					"pal": "Dualith",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "1",
@@ -100203,20 +100240,6 @@
 				},
 				{
 					"pal": "Eidrolon",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
-					"pal": "Renjishi",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
-					"pal": "Aegidron",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "1",
@@ -100307,13 +100330,6 @@
 					"probability": "25%"
 				},
 				{
-					"pal": "Faleris Aqua",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
 					"pal": "Blazamut Ryu",
 					"variant": "World Tree",
 					"level": 80,
@@ -100322,20 +100338,6 @@
 				},
 				{
 					"pal": "Quivern Botan",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
-					"pal": "Mossanda Lux",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
-					"pal": "Lyleen Noct",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "1",
@@ -100357,13 +100359,6 @@
 				},
 				{
 					"pal": "Chillet Ignis",
-					"variant": "World Tree",
-					"level": 80,
-					"quantity": "1",
-					"probability": "25%"
-				},
-				{
-					"pal": "Whalaska Ignis",
 					"variant": "World Tree",
 					"level": 80,
 					"quantity": "1",
@@ -100416,6 +100411,153 @@
 					"variant": "Alpha",
 					"quantity": "1",
 					"probability": "20%"
+				},
+				{
+					"pal": "Faleris Aqua",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Grizzbolt",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Mossanda Lux",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Knocklem",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Dualith",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Lyleen",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Faleris",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Renjishi",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1",
+					"probability": "10%"
+				},
+				{
+					"pal": "Elgrove Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1",
+					"probability": "10%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Whalaska Ignis",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Univolt Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1",
+					"probability": "10%"
+				},
+				{
+					"pal": "Eidrolon Ignis",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1",
+					"probability": "10%"
+				},
+				{
+					"pal": "Orserk",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Aegidron",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Celesdir Noct",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1",
+					"probability": "10%"
+				},
+				{
+					"pal": "Loomen",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1",
+					"probability": "10%"
+				},
+				{
+					"pal": "Dandilord",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "1",
+					"probability": "20%"
+				},
+				{
+					"pal": "Selyne",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
+				},
+				{
+					"pal": "Lyleen Noct",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "1",
+					"probability": "2%"
 				}
 			],
 			"stats": {
@@ -108810,6 +108952,11 @@
 								"location": "Zenara & Astralym, Hard",
 								"quantity": "1",
 								"probability": "100%"
+							},
+							{
+								"location": "Zenara & Astralym, Extreme",
+								"quantity": "1",
+								"probability": "100%"
 							}
 						]
 					}
@@ -110607,16 +110754,6 @@
 								]
 							}
 						]
-					},
-					{
-						"type": "Treasure Maps",
-						"entries": [
-							{
-								"location": "Common Treasure Map",
-								"quantity": "5",
-								"probability": "100%"
-							}
-						]
 					}
 				],
 				"map": "data/item-maps/low-quality-recovery-meds-locations.png",
@@ -110806,16 +110943,6 @@
 									"Caravan_Shop_16",
 									"Caravan_Shop_17"
 								]
-							}
-						]
-					},
-					{
-						"type": "Treasure Maps",
-						"entries": [
-							{
-								"location": "Uncommon Treasure Map",
-								"quantity": "5",
-								"probability": "100%"
 							}
 						]
 					}
@@ -111184,16 +111311,6 @@
 								"shopIds": [
 									"Caravan_Shop_17"
 								]
-							}
-						]
-					},
-					{
-						"type": "Treasure Maps",
-						"entries": [
-							{
-								"location": "Rare Treasure Map",
-								"quantity": "5",
-								"probability": "100%"
 							}
 						]
 					}
@@ -113264,7 +113381,8 @@
 								{
 									"type": "Rare Fishing Spot"
 								}
-							]
+							],
+							"unpinnedSources": []
 						}
 					]
 				}
@@ -117098,20 +117216,6 @@
 				"sortId": 4180,
 				"bLegalInGame": 1,
 				"itemStaticClass": "CommonConsume"
-			},
-			"acquisition": {
-				"sources": [
-					{
-						"type": "Treasure Maps",
-						"entries": [
-							{
-								"location": "Legendary Treasure Map",
-								"quantity": "3",
-								"probability": "100%"
-							}
-						]
-					}
-				]
 			}
 		},
 		{
@@ -117238,18 +117342,7 @@
 				"sneakAttackRate": 1
 			},
 			"acquisition": {
-				"sources": [
-					{
-						"type": "Treasure Maps",
-						"entries": [
-							{
-								"location": "Epic Treasure Map",
-								"quantity": "5",
-								"probability": "100%"
-							}
-						]
-					}
-				],
+				"sources": [],
 				"map": "data/item-maps/palpagos-southwest-oil-rig-sources.png",
 				"mapSources": {
 					"map": "palpagos",
@@ -117479,12 +117572,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -118113,12 +118206,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -118747,12 +118840,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -119391,12 +119484,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -120025,12 +120118,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -120669,12 +120762,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -121313,12 +121406,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -121947,12 +122040,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -122564,12 +122657,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -123183,12 +123276,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -123817,12 +123910,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -124457,12 +124550,12 @@
 							{
 								"location": "Common Treasure Map",
 								"quantity": "1",
-								"probability": "4.167%"
+								"probability": "2.083%"
 							},
 							{
 								"location": "Uncommon Treasure Map",
 								"quantity": "1",
-								"probability": "5.833%"
+								"probability": "4.167%"
 							},
 							{
 								"location": "Rare Treasure Map",
@@ -125636,16 +125729,64 @@
 						"type": "Treasure",
 						"entries": [
 							{
+								"location": "DarkIsland_Treasure",
+								"probability": "varies",
+								"chestTier": "Gold Key Chests",
+								"lotteryField": "DarkIsland_Treasure"
+							},
+							{
+								"location": "Desert01",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Desert01"
+							},
+							{
 								"location": "Desert02",
 								"probability": "varies",
 								"chestTier": "Gold Chests",
 								"lotteryField": "Desert02"
 							},
 							{
+								"location": "Forest01",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Forest01"
+							},
+							{
+								"location": "Grass01",
+								"probability": "varies",
+								"chestTier": "Regular Chests",
+								"lotteryField": "Grass01"
+							},
+							{
+								"location": "Sakurajima_Treasure",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Sakurajima_Treasure"
+							},
+							{
+								"location": "SkyIsland_Treasure",
+								"probability": "varies",
+								"chestTier": "Gold Key Chests",
+								"lotteryField": "SkyIsland_Treasure"
+							},
+							{
+								"location": "Snow01",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Snow01"
+							},
+							{
 								"location": "Snow02",
 								"probability": "varies",
 								"chestTier": "Gold Chests",
 								"lotteryField": "Snow02"
+							},
+							{
+								"location": "Volcano01",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Volcano01"
 							},
 							{
 								"location": "Volcano02",
@@ -125741,6 +125882,18 @@
 						"type": "Treasure",
 						"entries": [
 							{
+								"location": "DarkIsland_Treasure",
+								"probability": "varies",
+								"chestTier": "Gold Key Chests",
+								"lotteryField": "DarkIsland_Treasure"
+							},
+							{
+								"location": "Desert01",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Desert01"
+							},
+							{
 								"location": "Desert02",
 								"probability": "varies",
 								"chestTier": "Gold Chests",
@@ -125753,10 +125906,34 @@
 								"lotteryField": "Sakurajima02"
 							},
 							{
+								"location": "Sakurajima_Treasure",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Sakurajima_Treasure"
+							},
+							{
+								"location": "SkyIsland_Treasure",
+								"probability": "varies",
+								"chestTier": "Gold Key Chests",
+								"lotteryField": "SkyIsland_Treasure"
+							},
+							{
+								"location": "Snow01",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Snow01"
+							},
+							{
 								"location": "Snow02",
 								"probability": "varies",
 								"chestTier": "Gold Chests",
 								"lotteryField": "Snow02"
+							},
+							{
+								"location": "Volcano01",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Volcano01"
 							},
 							{
 								"location": "Volcano02",
@@ -125862,16 +126039,46 @@
 								"lotteryField": "DarkIsland02"
 							},
 							{
+								"location": "DarkIsland_Treasure",
+								"probability": "varies",
+								"chestTier": "Gold Key Chests",
+								"lotteryField": "DarkIsland_Treasure"
+							},
+							{
+								"location": "Desert01",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Desert01"
+							},
+							{
 								"location": "Sakurajima02",
 								"probability": "varies",
 								"chestTier": "Gold Chests",
 								"lotteryField": "Sakurajima02"
 							},
 							{
+								"location": "Sakurajima_Treasure",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Sakurajima_Treasure"
+							},
+							{
 								"location": "SkyIsland02",
 								"probability": "varies",
 								"chestTier": "Gold Chests",
 								"lotteryField": "SkyIsland02"
+							},
+							{
+								"location": "SkyIsland_Treasure",
+								"probability": "varies",
+								"chestTier": "Gold Key Chests",
+								"lotteryField": "SkyIsland_Treasure"
+							},
+							{
+								"location": "Snow01",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Snow01"
 							},
 							{
 								"location": "Snow02",
@@ -125978,16 +126185,34 @@
 								"lotteryField": "DarkIsland02"
 							},
 							{
+								"location": "DarkIsland_Treasure",
+								"probability": "varies",
+								"chestTier": "Gold Key Chests",
+								"lotteryField": "DarkIsland_Treasure"
+							},
+							{
 								"location": "Sakurajima02",
 								"probability": "varies",
 								"chestTier": "Gold Chests",
 								"lotteryField": "Sakurajima02"
 							},
 							{
+								"location": "Sakurajima_Treasure",
+								"probability": "varies",
+								"chestTier": "Silver Chests",
+								"lotteryField": "Sakurajima_Treasure"
+							},
+							{
 								"location": "SkyIsland02",
 								"probability": "varies",
 								"chestTier": "Gold Chests",
 								"lotteryField": "SkyIsland02"
+							},
+							{
+								"location": "SkyIsland_Treasure",
+								"probability": "varies",
+								"chestTier": "Gold Key Chests",
+								"lotteryField": "SkyIsland_Treasure"
 							}
 						]
 					}
@@ -126105,6 +126330,12 @@
 								"probability": "varies",
 								"chestTier": "Gold Chests",
 								"lotteryField": "SkyIsland02"
+							},
+							{
+								"location": "SkyIsland_Treasure",
+								"probability": "varies",
+								"chestTier": "Gold Key Chests",
+								"lotteryField": "SkyIsland_Treasure"
 							}
 						]
 					}
@@ -126136,9 +126367,9 @@
 							"type": "Treasure",
 							"Spawn": "SkyIsland_Treasure",
 							"lotteryFields": [
-								"SkyIsland02"
+								"SkyIsland_Treasure"
 							],
-							"treasureGrade": 5
+							"treasureGrade": 6
 						},
 						{
 							"type": "Anti-Air Turret",
@@ -129200,6 +129431,153 @@
 					"level": 70,
 					"quantity": "20–30",
 					"probability": "100%"
+				},
+				{
+					"pal": "Faleris Aqua",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Grizzbolt",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Mossanda Lux",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Knocklem",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Dualith",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Lyleen",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Faleris",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Renjishi",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "20–30",
+					"probability": "100%"
+				},
+				{
+					"pal": "Elgrove Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "20–30",
+					"probability": "100%"
+				},
+				{
+					"pal": "Bastigor",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Whalaska Ignis",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Univolt Cryst",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "20–30",
+					"probability": "100%"
+				},
+				{
+					"pal": "Eidrolon Ignis",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "20–30",
+					"probability": "100%"
+				},
+				{
+					"pal": "Orserk",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Aegidron",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Celesdir Noct",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "20–30",
+					"probability": "100%"
+				},
+				{
+					"pal": "Loomen",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "20–30",
+					"probability": "100%"
+				},
+				{
+					"pal": "Dandilord",
+					"variant": "Alpha",
+					"level": 70,
+					"quantity": "20–30",
+					"probability": "100%"
+				},
+				{
+					"pal": "Selyne",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
+				},
+				{
+					"pal": "Lyleen Noct",
+					"variant": "World Tree",
+					"level": 80,
+					"quantity": "2–4",
+					"probability": "75%"
 				}
 			],
 			"stats": {
@@ -129887,7 +130265,7 @@
 				"typeA": "Consume",
 				"typeB": "ConsumeOther",
 				"sortId": 6500,
-				"bLegalInGame": 1,
+				"bLegalInGame": 0,
 				"sneakAttackRate": 1,
 				"floatValue1": 20
 			}
@@ -145422,7 +145800,7 @@
 			"source": "Key_Items",
 			"droppedBy": [],
 			"stats": {
-				"rank": 1,
+				"rank": 2,
 				"goldCoin": 1,
 				"buyPrice": 1,
 				"sellPrice": 0,
@@ -145473,7 +145851,7 @@
 			"source": "Key_Items",
 			"droppedBy": [],
 			"stats": {
-				"rank": 1,
+				"rank": 4,
 				"goldCoin": 1,
 				"buyPrice": 1,
 				"sellPrice": 0,
@@ -145524,7 +145902,7 @@
 			"source": "Key_Items",
 			"droppedBy": [],
 			"stats": {
-				"rank": 1,
+				"rank": 2,
 				"goldCoin": 1,
 				"buyPrice": 1,
 				"sellPrice": 0,
@@ -150482,7 +150860,7 @@
 			"source": "Key_Items",
 			"droppedBy": [],
 			"stats": {
-				"rank": 1,
+				"rank": 2,
 				"goldCoin": 1,
 				"buyPrice": 1,
 				"sellPrice": 0,
@@ -151817,7 +152195,7 @@
 			"source": "Key_Items",
 			"droppedBy": [],
 			"stats": {
-				"rank": 1,
+				"rank": 4,
 				"goldCoin": 1,
 				"buyPrice": 1,
 				"sellPrice": 0,
@@ -152315,8 +152693,8 @@
 			"name": "Polapup Terra Saddle",
 			"nameKey": "polapup-terra-saddle",
 			"category": "Key Items",
-			"rarity": "Epic",
-			"rarityRank": 3,
+			"rarity": "Uncommon",
+			"rarityRank": 1,
 			"description": "Saddle for safely riding Polapup Terra .",
 			"iconUrl": "data/items/t-itemicon-essential-skill-unlock-saddle.png",
 			"source": "Key_Items",
@@ -187064,7 +187442,87 @@
 				"bLegalInGame": 1,
 				"visualBlueprintClassName": "BP_Item_Blueprint"
 			},
-			"acquisitionRef": "acq-palpagos-supply-treasure-treasure-maps-variant-18"
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Supply",
+						"entries": [
+							{
+								"location": "SkyIsland Supply",
+								"probability": "varies"
+							}
+						]
+					},
+					{
+						"type": "Treasure",
+						"entries": [
+							{
+								"location": "SkyIsland02",
+								"probability": "varies",
+								"chestTier": "Gold Chests",
+								"lotteryField": "SkyIsland02"
+							},
+							{
+								"location": "SkyIsland_Treasure",
+								"probability": "varies",
+								"chestTier": "Gold Key Chests",
+								"lotteryField": "SkyIsland_Treasure"
+							}
+						]
+					},
+					{
+						"type": "Treasure Maps",
+						"entries": [
+							{
+								"location": "Legendary Treasure Map",
+								"quantity": "1",
+								"probability": "0.297%"
+							}
+						]
+					},
+					{
+						"type": "Tower Boss",
+						"entries": [
+							{
+								"location": "Axel & Orserk, Hard",
+								"quantity": "1",
+								"probability": "10%"
+							}
+						]
+					}
+				],
+				"map": "data/item-maps/blueprint-ancient-helmet-5-tower-sources.png",
+				"mapSources": {
+					"map": "palpagos",
+					"markers": [
+						{
+							"type": "Anti-Air Turret",
+							"RewardName": "Viking1",
+							"legendType": "Enemy Camp"
+						},
+						{
+							"type": "Fishing Spot",
+							"commentPrefix": [
+								"SkyIsland_"
+							]
+						},
+						{
+							"type": "Rare Fishing Spot",
+							"commentPrefix": [
+								"SkyIsland_"
+							]
+						},
+						{
+							"type": "Tower",
+							"href": "Brothers_of_the_Eternal_Pyre_Soul_Leader_Axel_%26_Orserk",
+							"legendType": "Tower Boss"
+						}
+					],
+					"unpinnedSources": [
+						"Supply"
+					]
+				}
+			}
 		},
 		{
 			"id": "blueprint-ancient-armor-2",
@@ -187222,7 +187680,72 @@
 				"bLegalInGame": 1,
 				"visualBlueprintClassName": "BP_Item_Blueprint"
 			},
-			"acquisitionRef": "acq-palpagos-supply-treasure-treasure-maps-variant-18"
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Supply",
+						"entries": [
+							{
+								"location": "SkyIsland Supply",
+								"probability": "varies"
+							}
+						]
+					},
+					{
+						"type": "Treasure",
+						"entries": [
+							{
+								"location": "SkyIsland02",
+								"probability": "varies",
+								"chestTier": "Gold Chests",
+								"lotteryField": "SkyIsland02"
+							},
+							{
+								"location": "SkyIsland_Treasure",
+								"probability": "varies",
+								"chestTier": "Gold Key Chests",
+								"lotteryField": "SkyIsland_Treasure"
+							}
+						]
+					},
+					{
+						"type": "Treasure Maps",
+						"entries": [
+							{
+								"location": "Legendary Treasure Map",
+								"quantity": "1",
+								"probability": "0.297%"
+							}
+						]
+					}
+				],
+				"map": "data/item-maps/palpagos-enemy-camps-fishing-rare-fishing-treasure-viking1-skyisland-skyisland-treasure-6-sources.png",
+				"mapSources": {
+					"map": "palpagos",
+					"markers": [
+						{
+							"type": "Anti-Air Turret",
+							"RewardName": "Viking1",
+							"legendType": "Enemy Camp"
+						},
+						{
+							"type": "Fishing Spot",
+							"commentPrefix": [
+								"SkyIsland_"
+							]
+						},
+						{
+							"type": "Rare Fishing Spot",
+							"commentPrefix": [
+								"SkyIsland_"
+							]
+						}
+					],
+					"unpinnedSources": [
+						"Supply"
+					]
+				}
+			}
 		},
 		{
 			"id": "blueprint-ancient-armor-heat-2",
@@ -187428,11 +187951,6 @@
 								"location": "Marcus & Faleris, Hard",
 								"quantity": "1",
 								"probability": "5%"
-							},
-							{
-								"location": "Axel & Orserk, Hard",
-								"quantity": "1",
-								"probability": "10%"
 							}
 						]
 					}
@@ -187457,11 +187975,6 @@
 								{
 									"type": "Tower",
 									"href": "PIDF_Commander_Marcus_%26_Faleris",
-									"legendType": "Tower Boss"
-								},
-								{
-									"type": "Tower",
-									"href": "Brothers_of_the_Eternal_Pyre_Soul_Leader_Axel_%26_Orserk",
 									"legendType": "Tower Boss"
 								}
 							]
@@ -202782,6 +203295,749 @@
 						}
 					]
 				}
+			}
+		},
+		{
+			"id": "player-outfit-snowboss001",
+			"code": "Items/Player_Outfit_SnowBoss001",
+			"name": "Victor Outfit",
+			"nameKey": "victor-outfit",
+			"category": "Armor",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "Outfit awarded by the corresponding Tower Boss. Use the Antique Dresser to equip its appearance.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Armor",
+			"droppedBy": [],
+			"stats": {
+				"rank": 99,
+				"maxStackCount": 1,
+				"weight": 30,
+				"health": 100,
+				"defense": 50,
+				"durability": 1800
+			},
+			"detailPath": "Victor_Outfit",
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
+			"properties": {
+				"iconName": "Player_Outfit_SnowBoss001",
+				"sortId": 1159,
+				"bLegalInGame": 1
+			},
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Tower Boss",
+						"entries": [
+							{
+								"location": "Victor & Shadowbeak, Normal",
+								"quantity": "1",
+								"probability": "100%"
+							}
+						]
+					}
+				],
+				"map": "data/item-maps/player-outfit-snowboss001-tower-sources.png",
+				"mapSources": {
+					"map": "palpagos",
+					"markers": [
+						{
+							"type": "Tower",
+							"href": "PAL_Genetic_Research_Unit_Commander_Victor_%26_Shadowbeak",
+							"legendType": "Tower Boss"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "player-outfit-desertboss001",
+			"code": "Items/Player_Outfit_DesertBoss001",
+			"name": "Marcus Outfit",
+			"nameKey": "marcus-outfit",
+			"category": "Armor",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "Outfit awarded by the corresponding Tower Boss. Use the Antique Dresser to equip its appearance.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Armor",
+			"droppedBy": [],
+			"stats": {
+				"rank": 99,
+				"maxStackCount": 1,
+				"weight": 30,
+				"health": 100,
+				"defense": 50,
+				"durability": 1800
+			},
+			"detailPath": "Marcus_Outfit",
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
+			"properties": {
+				"iconName": "Player_Outfit_DesertBoss001",
+				"sortId": 1158,
+				"bLegalInGame": 1
+			},
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Tower Boss",
+						"entries": [
+							{
+								"location": "Marcus & Faleris, Normal",
+								"quantity": "1",
+								"probability": "100%"
+							}
+						]
+					}
+				],
+				"map": "data/item-maps/player-outfit-desertboss001-tower-sources.png",
+				"mapSources": {
+					"map": "palpagos",
+					"markers": [
+						{
+							"type": "Tower",
+							"href": "PIDF_Commander_Marcus_%26_Faleris",
+							"legendType": "Tower Boss"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "player-outfit-forestboss001",
+			"code": "Items/Player_Outfit_ForestBoss001",
+			"name": "Lily Outfit",
+			"nameKey": "lily-outfit",
+			"category": "Armor",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "Outfit awarded by the corresponding Tower Boss. Use the Antique Dresser to equip its appearance.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Armor",
+			"droppedBy": [],
+			"stats": {
+				"rank": 99,
+				"maxStackCount": 1,
+				"weight": 30,
+				"health": 100,
+				"defense": 50,
+				"durability": 1800
+			},
+			"detailPath": "Lily_Outfit",
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
+			"properties": {
+				"iconName": "Player_Outfit_ForestBoss001",
+				"sortId": 1156,
+				"bLegalInGame": 1
+			},
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Tower Boss",
+						"entries": [
+							{
+								"location": "Lily & Lyleen, Normal",
+								"quantity": "1",
+								"probability": "100%"
+							}
+						]
+					}
+				],
+				"map": "data/item-maps/player-outfit-forestboss001-tower-sources.png",
+				"mapSources": {
+					"map": "palpagos",
+					"markers": [
+						{
+							"type": "Tower",
+							"href": "Free_Pal_Alliance_Founder_Lily_%26_Lyleen",
+							"legendType": "Tower Boss"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "player-outfit-sakurajimaboss001",
+			"code": "Items/Player_Outfit_SakurajimaBoss001",
+			"name": "Saya Outfit",
+			"nameKey": "saya-outfit",
+			"category": "Armor",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "Outfit awarded by the corresponding Tower Boss. Use the Antique Dresser to equip its appearance.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Armor",
+			"droppedBy": [],
+			"stats": {
+				"rank": 99,
+				"maxStackCount": 1,
+				"weight": 30,
+				"health": 100,
+				"defense": 50,
+				"durability": 1800
+			},
+			"detailPath": "Saya_Outfit",
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
+			"properties": {
+				"iconName": "Player_Outfit_SakurajimaBoss001",
+				"sortId": 1160,
+				"bLegalInGame": 1
+			},
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Tower Boss",
+						"entries": [
+							{
+								"location": "Saya & Selyne, Normal",
+								"quantity": "1",
+								"probability": "100%"
+							}
+						]
+					}
+				],
+				"map": "data/item-maps/player-outfit-sakurajimaboss001-tower-sources.png",
+				"mapSources": {
+					"map": "palpagos",
+					"markers": [
+						{
+							"type": "Tower",
+							"href": "Leader_of_the_Moonflowers_Saya_%26_Selyne",
+							"legendType": "Tower Boss"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "player-outfit-sorajimaboss001",
+			"code": "Items/Player_Outfit_SorajimaBoss001",
+			"name": "Auri Outfit",
+			"nameKey": "auri-outfit",
+			"category": "Armor",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "Outfit awarded by the corresponding Tower Boss. Use the Antique Dresser to equip its appearance.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Armor",
+			"droppedBy": [],
+			"stats": {
+				"rank": 99,
+				"maxStackCount": 1,
+				"weight": 30,
+				"health": 100,
+				"defense": 50,
+				"durability": 1800
+			},
+			"detailPath": "Auri_Outfit",
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
+			"properties": {
+				"iconName": "Player_Outfit_SorajimaBoss001",
+				"sortId": 1162,
+				"bLegalInGame": 1
+			},
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Tower Boss",
+						"entries": [
+							{
+								"location": "Auri & Shaolong, Normal",
+								"quantity": "1",
+								"probability": "100%"
+							}
+						]
+					}
+				],
+				"map": "data/item-maps/player-outfit-sorajimaboss001-tower-sources.png",
+				"mapSources": {
+					"map": "palpagos",
+					"markers": [
+						{
+							"type": "Tower",
+							"href": "High_Keeper_of_the_Azure_Covenant_Auri_%26_Shaolong",
+							"legendType": "Tower Boss"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "player-outfit-grassboss001",
+			"code": "Items/Player_Outfit_GrassBoss001",
+			"name": "Zoe Outfit",
+			"nameKey": "zoe-outfit",
+			"category": "Armor",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "Outfit awarded by the corresponding Tower Boss. Use the Antique Dresser to equip its appearance.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Armor",
+			"droppedBy": [],
+			"stats": {
+				"rank": 99,
+				"maxStackCount": 1,
+				"weight": 30,
+				"health": 100,
+				"defense": 50,
+				"durability": 1800
+			},
+			"detailPath": "Zoe_Outfit",
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
+			"properties": {
+				"iconName": "Player_Outfit_GrassBoss001",
+				"sortId": 1155,
+				"bLegalInGame": 1
+			},
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Tower Boss",
+						"entries": [
+							{
+								"location": "Zoe & Grizzbolt, Normal",
+								"quantity": "1",
+								"probability": "100%"
+							}
+						]
+					}
+				],
+				"map": "data/item-maps/player-outfit-grassboss001-tower-sources.png",
+				"mapSources": {
+					"map": "palpagos",
+					"markers": [
+						{
+							"type": "Tower",
+							"href": "Rayne_Syndicate_Boss_Zoe_%26_Grizzbolt",
+							"legendType": "Tower Boss"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "player-outfit-electricboss001",
+			"code": "Items/Player_Outfit_ElectricBoss001",
+			"name": "Axel Outfit",
+			"nameKey": "axel-outfit",
+			"category": "Armor",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "Outfit awarded by the corresponding Tower Boss. Use the Antique Dresser to equip its appearance.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Armor",
+			"droppedBy": [],
+			"stats": {
+				"rank": 99,
+				"maxStackCount": 1,
+				"weight": 30,
+				"health": 100,
+				"defense": 50,
+				"durability": 1800
+			},
+			"detailPath": "Axel_Outfit",
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
+			"properties": {
+				"iconName": "Player_Outfit_ElectricBoss001",
+				"sortId": 1157,
+				"bLegalInGame": 1
+			},
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Tower Boss",
+						"entries": [
+							{
+								"location": "Axel & Orserk, Normal",
+								"quantity": "1",
+								"probability": "100%"
+							}
+						]
+					}
+				],
+				"map": "data/item-maps/player-outfit-electricboss001-tower-sources.png",
+				"mapSources": {
+					"map": "palpagos",
+					"markers": [
+						{
+							"type": "Tower",
+							"href": "Brothers_of_the_Eternal_Pyre_Soul_Leader_Axel_%26_Orserk",
+							"legendType": "Tower Boss"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "player-outfit-vikingboss001",
+			"code": "Items/Player_Outfit_VikingBoss001",
+			"name": "Bjorn Outfit",
+			"nameKey": "bjorn-outfit",
+			"category": "Armor",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "Outfit awarded by the corresponding Tower Boss. Use the Antique Dresser to equip its appearance.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Armor",
+			"droppedBy": [],
+			"stats": {
+				"rank": 99,
+				"maxStackCount": 1,
+				"weight": 30,
+				"health": 100,
+				"defense": 50,
+				"durability": 1800
+			},
+			"detailPath": "Bjorn_Outfit",
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
+			"properties": {
+				"iconName": "Player_Outfit_VikingBoss001",
+				"sortId": 1161,
+				"bLegalInGame": 1
+			},
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Tower Boss",
+						"entries": [
+							{
+								"location": "Bjorn & Bastigor, Normal",
+								"quantity": "1",
+								"probability": "100%"
+							}
+						]
+					}
+				],
+				"map": "data/item-maps/player-outfit-vikingboss001-tower-sources.png",
+				"mapSources": {
+					"map": "palpagos",
+					"markers": [
+						{
+							"type": "Tower",
+							"href": "Jarl_of_Feybreak__Bjorn_%26_Bastigor",
+							"legendType": "Tower Boss"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "player-outfit-worldtreeboss001",
+			"code": "Items/Player_Outfit_WorldTreeBoss001",
+			"name": "Zenara Outfit",
+			"nameKey": "zenara-outfit",
+			"category": "Armor",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "Outfit awarded by the corresponding Tower Boss. Use the Antique Dresser to equip its appearance.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Armor",
+			"droppedBy": [],
+			"stats": {
+				"rank": 99,
+				"maxStackCount": 1,
+				"weight": 30,
+				"health": 100,
+				"defense": 50,
+				"durability": 1800
+			},
+			"detailPath": "Zenara_Outfit",
+			"recipes": [
+				{
+					"ingredients": [
+						{
+							"name": "Cloth",
+							"code": "Items/Cloth",
+							"quantity": "1"
+						}
+					]
+				}
+			],
+			"properties": {
+				"iconName": "Player_Outfit_WorldTreeBoss001",
+				"sortId": 1163,
+				"bLegalInGame": 1
+			},
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Tower Boss",
+						"entries": [
+							{
+								"location": "Zenara & Astralym, Normal",
+								"quantity": "1",
+								"probability": "100%"
+							}
+						]
+					}
+				],
+				"map": "data/item-maps/player-outfit-worldtreeboss001-tower-sources.png",
+				"mapSources": {
+					"map": "worldtree",
+					"markers": [
+						{
+							"type": "Tower",
+							"href": "Nullstar_Calamity_Zenara_%26_Astralym",
+							"legendType": "Tower Boss"
+						}
+					]
+				}
+			}
+		},
+		{
+			"id": "egg-gold",
+			"code": "Items/Egg_Gold",
+			"name": "Golden Egg",
+			"nameKey": "golden-egg",
+			"category": "Material",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "An egg produced by Lucky Chikipi.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Material",
+			"droppedBy": [],
+			"stats": {
+				"rank": 1,
+				"maxStackCount": 999,
+				"weight": 0.5
+			},
+			"detailPath": "Golden_Egg",
+			"recipes": [],
+			"properties": {
+				"iconName": "Egg_Gold",
+				"sortId": 5809,
+				"bLegalInGame": 1
+			},
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Ranch",
+						"entries": [
+							{
+								"location": "Lucky Chikipi"
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "palegg-specialmutationpal-03",
+			"code": "Items/PalEgg_SpecialMutationPal_03",
+			"name": "Large Radiant Mutated Egg",
+			"nameKey": "large-radiant-mutated-egg",
+			"category": "Material",
+			"rarity": "Rare",
+			"rarityRank": 2,
+			"description": "A special egg produced through breeding in the Ancient Hatchery.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Material",
+			"droppedBy": [],
+			"stats": {
+				"rank": 1,
+				"maxStackCount": 1,
+				"weight": 25
+			},
+			"detailPath": "Large_Radiant_Mutated_Egg",
+			"recipes": [],
+			"properties": {
+				"iconName": "PalEgg_SpecialMutationPal",
+				"sortId": 5758,
+				"bLegalInGame": 1
+			},
+			"acquisitionRef": "acq-text-only-breeding"
+		},
+		{
+			"id": "palegg-specialmutationpal-04",
+			"code": "Items/PalEgg_SpecialMutationPal_04",
+			"name": "Large Radiant Mutated Egg",
+			"nameKey": "large-radiant-mutated-egg",
+			"category": "Material",
+			"rarity": "Epic",
+			"rarityRank": 3,
+			"description": "A special egg produced through breeding in the Ancient Hatchery.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Material",
+			"droppedBy": [],
+			"stats": {
+				"rank": 1,
+				"maxStackCount": 1,
+				"weight": 25
+			},
+			"detailPath": "Large_Radiant_Mutated_Egg",
+			"recipes": [],
+			"properties": {
+				"iconName": "PalEgg_SpecialMutationPal",
+				"sortId": 5759,
+				"bLegalInGame": 1
+			},
+			"acquisitionRef": "acq-text-only-breeding"
+		},
+		{
+			"id": "palegg-specialmutationpal-05",
+			"code": "Items/PalEgg_SpecialMutationPal_05",
+			"name": "Huge Radiant Mutated Egg",
+			"nameKey": "huge-radiant-mutated-egg",
+			"category": "Material",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "A special egg produced through breeding in the Ancient Hatchery.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Material",
+			"droppedBy": [],
+			"stats": {
+				"rank": 1,
+				"maxStackCount": 1,
+				"weight": 50
+			},
+			"detailPath": "Huge_Radiant_Mutated_Egg",
+			"recipes": [],
+			"properties": {
+				"iconName": "PalEgg_SpecialMutationPal",
+				"sortId": 5760,
+				"bLegalInGame": 1
+			},
+			"acquisitionRef": "acq-text-only-breeding"
+		},
+		{
+			"id": "palegg-worldtreedragon-01",
+			"code": "Items/PalEgg_WorldTreeDragon_01",
+			"name": "Astralym Egg",
+			"nameKey": "astralym-egg",
+			"category": "Material",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "Hatches into Astralym. Complete the follow-up quest after defeating the World Tree Boss.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Material",
+			"droppedBy": [],
+			"stats": {
+				"rank": 1,
+				"maxStackCount": 1,
+				"weight": 50
+			},
+			"detailPath": "Astralym_Egg",
+			"recipes": [],
+			"properties": {
+				"iconName": "PalEgg_WorldTreeDragon_01",
+				"sortId": 5761,
+				"bLegalInGame": 0
+			},
+			"acquisition": {
+				"sources": [
+					{
+						"type": "Mission",
+						"entries": [
+							{
+								"location": "Astralym’s quest after defeating the World Tree Boss"
+							}
+						]
+					}
+				]
+			}
+		},
+		{
+			"id": "blueprint-furniture-palegg-worldtreedragon",
+			"code": "Items/Blueprint_Furniture_PalEgg_WorldTreeDragon",
+			"name": "Astralym Egg Model Schematics",
+			"nameKey": "astralym-egg-model-schematics",
+			"category": "Schematic",
+			"rarity": "Legendary",
+			"rarityRank": 4,
+			"description": "Blueprint for the decorative Astralym Egg Model.",
+			"iconUrl": "data/items/t-icon-unknown.png",
+			"source": "Schematic",
+			"droppedBy": [],
+			"stats": {
+				"rank": 1,
+				"maxStackCount": 9999
+			},
+			"detailPath": "Astralym_Egg_Model_Schematics",
+			"recipes": [],
+			"properties": {
+				"iconName": "Blueprint_Building",
+				"sortId": 9027,
+				"bLegalInGame": 1
 			}
 		}
 	]

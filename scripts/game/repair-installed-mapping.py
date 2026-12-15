@@ -200,13 +200,14 @@ class Mapping:
             index += prop["dim"]
         return result
 
-    def write(self, replacements):
+    def write(self, replacements, enums=None):
         chunks = [replacements.get(name, self.data[schema["start"]:schema["end"]])
                   for name, schema in self.schemas.items()]
         chunks.extend(value for name, value in replacements.items() if name not in self.schemas)
         names = struct.pack("<I", len(self.names)) + b"".join(
             struct.pack("<H", len(name.encode())) + name.encode() for name in self.names)
-        payload = (names + self.data[self.enum_start:self.struct_start] + struct.pack("<I", len(chunks))
+        enum_bytes = self.data[self.enum_start:self.struct_start] if enums is None else enums
+        payload = (names + enum_bytes + struct.pack("<I", len(chunks))
                    + b"".join(chunks) + self.data[self.extension_start:])
         return self.data[:8] + struct.pack("<II", len(payload), len(payload)) + payload
 
@@ -223,6 +224,54 @@ def property_roots(rows):
             del roots[-count:]
         roots.append(node)
     return roots
+
+
+def repair_from_review(mapping, review):
+    """Apply the reviewed field and enum changes to the matching baseline."""
+    def encode_type(spec):
+        kind, *children = spec
+        if kind == 9:
+            return [kind, mapping.name_index(children[0])]
+        if kind == 26:
+            return [kind, encode_type(children[0]), mapping.name_index(children[1])]
+        return [kind, *(encode_type(child) for child in children)]
+
+    replacements = {}
+    for name, schema in review["schemas"].items():
+        previous = mapping.schemas.get(name, {"props": [], "super": None})
+        properties = list(previous["props"])
+        for edit in schema["edits"]:
+            anchor = edit["before"]
+            index = next(i for i, prop in enumerate(properties) if prop["name"] == anchor) if anchor else len(properties)
+            removed = edit["remove"]
+            if [prop["name"] for prop in properties[index:index + len(removed)]] != removed:
+                raise ValueError(f"Unexpected baseline fields in {name}: {removed}")
+            properties[index:index + len(removed)] = [
+                {"name": prop["name"], "dim": prop["dim"], "type": encode_type(prop["type"])}
+                for prop in edit["insert"]
+            ]
+        replacements[name] = mapping.encode_schema(name, schema["super"], properties)
+
+    # Enum values are serialized numeric IDs; preserve each ID even when names move.
+    mapping.position = mapping.enum_start
+    enumerations = {}
+    for _ in range(mapping.read("I")):
+        name_index, count = mapping.read("IH")
+        enumerations[mapping.names[name_index]] = dict(mapping.read("qI") for _ in range(count))
+    for name, values in review["enums"].items():
+        enumeration = enumerations.setdefault(name, {})
+        for number, label in values.items():
+            if label is None:
+                del enumeration[int(number)]
+            else:
+                enumeration[int(number)] = mapping.name_index(label)
+    encoded = struct.pack("<I", len(enumerations)) + b"".join(
+        struct.pack("<IH", mapping.name_index(name), len(values)) + b"".join(
+            struct.pack("<qI", number, label) for number, label in sorted(values.items())
+        )
+        for name, values in enumerations.items()
+    )
+    return mapping.write(replacements, encoded)
 
 
 def repair(mapping, native):
@@ -300,15 +349,28 @@ def main():
     if not build:
         raise ValueError("Steam manifest has no installed build ID")
     native = NativeReflection(options.exe)
-    output, evidence = repair(Mapping(options.mapping.read_bytes()), native)
+    mapping_bytes = options.mapping.read_bytes()
+    executable_hash = hashlib.sha256(native.data).hexdigest()
+    source_hash = hashlib.sha256(mapping_bytes).hexdigest()
+    review_file = Path(__file__).with_name(f"mapping-repair-{build[1]}.json")
+    if review_file.exists():
+        review = json.loads(review_file.read_text())
+        if executable_hash != review["executableSha256"] or source_hash != review["sourceMappingSha256"]:
+            raise ValueError(f"Reviewed repair for {build[1]} requires its verified executable and baseline mapping")
+        output = repair_from_review(Mapping(mapping_bytes), review)
+        evidence = {"reviewedRepair": review_file.name}
+        repaired_count = len(review["schemas"])
+    else:
+        output, evidence = repair(Mapping(mapping_bytes), native)
+        repaired_count = len(evidence)
     options.output.parent.mkdir(parents=True, exist_ok=True)
     options.output.write_bytes(output)
     report = {"buildId": build[1], "executable": str(options.exe.resolve()),
-              "executableSha256": hashlib.sha256(native.data).hexdigest(),
-              "sourceMappingSha256": hashlib.sha256(options.mapping.read_bytes()).hexdigest(),
+              "executableSha256": executable_hash,
+              "sourceMappingSha256": source_hash,
               "mappingSha256": hashlib.sha256(output).hexdigest(), "nativeProperties": evidence}
     options.output.with_suffix(".json").write_text(json.dumps(report, indent=2) + "\n")
-    print(f"Repaired {len(evidence)} schemas from installed build {build[1]}: {options.output}")
+    print(f"Repaired {repaired_count} schemas from installed build {build[1]}: {options.output}")
 
 
 if __name__ == "__main__":

@@ -12,10 +12,15 @@ const actorIds = new Set([
 	`GYM_ElecPanda`, `GYM_ElecPanda_2`, `GYM_LilyQueen`, `GYM_LilyQueen_2`, `GYM_ThunderDragonMan`, `GYM_ThunderDragonMan_2`,
 	`GYM_Horus`, `GYM_Horus_2`, `GYM_BlackGriffon`, `GYM_BlackGriffon_2`, `GYM_MoonQueen`, `GYM_MoonQueen_2`,
 	`GYM_SnowTigerBeastman`, `GYM_SnowTigerBeastman_2`, `GYM_BlueSkyDragon`, `GYM_BlueSkyDragon_2`,
-	`BOSS_KingWhale`, `GYM_WorldTreeDragon`, `GYM_WorldTreeDragon_2`, `RAID_NightLady`, `RAID_NightLady_Dark`,
+	`BOSS_KingWhale`, `BOSS_KingWhale_2`, `GYM_WorldTreeDragon`, `GYM_WorldTreeDragon_2`, `GYM_WorldTreeDragon_3`,
+	`RAID_NightLady`, `RAID_NightLady_Dark`,
 	`RAID_NightLady_Dark_2`, `RAID_KingBahamut_Dragon`, `RAID_KingBahamut_Dragon_2`, `RAID_DarkMechaDragon`,
 	`RAID_DarkMechaDragon_2`, `RAID_YakushimaBoss002`, `RAID_YakushimaBoss002_2`, `RAID_LegendDeer`, `RAID_LegendDeer_2`,
 ]);
+const missing = [...actorIds].filter(id => !actorTable[id]);
+if (missing.length || !Object.keys(raidTable).length) {
+	throw new Error(`Incomplete encounter extraction. Missing actors: ${missing.join(`, `) || `none`}.`);
+}
 const output = {
 	schemaVersion: 1,
 	buildId: String(snapshot.buildId),

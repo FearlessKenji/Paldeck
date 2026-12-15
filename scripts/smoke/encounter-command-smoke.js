@@ -20,7 +20,8 @@ function validatePartyHeadings(assert, party, fields) {
 
 function validateStrategyField(assert, encounter, difficulty, fields) {
 	const strategy = fields?.find(field => field.name === `Strategy`);
-	const usesPalboxArmy = encounter.kind === `raid` || (encounter.kind === `tower-raid` && difficulty === `hard`);
+	const usesPalboxArmy = encounter.variants[difficulty].palboxArmy ||
+		encounter.kind === `raid` || (encounter.kind === `tower-raid` && difficulty === `hard`);
 	assert(strategy?.value.startsWith(`• Food:`), `${encounter.name} ${difficulty} strategy must put food first.`);
 	assert(strategy?.value.includes(`Base research:`) === usesPalboxArmy,
 		`${encounter.name} ${difficulty} must show research advice only when a Palbox army participates.`);
@@ -78,6 +79,20 @@ function validateAstralymCommandParity(assert) {
 		JSON.stringify(raidPayload.embeds.map(embed => embed.toJSON())) &&
 		towerPayload.files[0]?.name === raidPayload.files[0]?.name,
 	`Astralym Hard must produce the same recommendation, map, and rewards through /tower and /raid.`);
+}
+
+function validateExtremeEncounters(assert) {
+	const axel = findEncounter(`tower`, `hard`, `axel-orserk`);
+	assert(completionRewards(axel, axel.variants.hard).includes(`Ancient Helm Schematic 4 ×1 — 10%`),
+		`Hard Axel should list the installed schematic reward and its chance.`);
+	assert(axel.variants.hard.battleTimeLimit === 600, `Hard Axel should show the ten-minute timer.`);
+	for (const [name, level] of [[`Panthalus`, 80], [`Astralym`, 120]]) {
+		const encounter = findEncounter(`tower`, `extreme`, name);
+		assert(encounter === findEncounter(`raid`, `extreme`, name));
+		assert(encounter.variants.extreme.level === level && encounter.variants.extreme.hpScaling.length === 8);
+		const readiness = buildPayload(`tower`, `extreme`, encounter).embeds[0].toJSON().fields[0].value;
+		assert(readiness.includes(`8p ×2.55`) && readiness.includes(`10 minutes`) && readiness.includes(`Estimated solo HP`));
+	}
 }
 
 function validateEncounterAutocomplete(assert) {
@@ -173,7 +188,8 @@ function validateEncounterCommands(assert) {
 	assert(completionRewards(bellanoir, bellanoir.variants.normal).every(line => !line.includes(`(one of)`)));
 	assert(completionRewards(bellanoir, bellanoir.variants.normal).includes(`Bellanoir Egg — 100% (10% Alpha)`));
 	const astralym = findEncounter(`tower`, `normal`, `zenara-astralym`);
-	assert(completionRewards(astralym, astralym.variants.normal).includes(`No item drops recorded in the installed boss manager.`));
+	assert(completionRewards(astralym, astralym.variants.normal).includes(`Zenara Outfit ×1 — 100%`));
+	validateExtremeEncounters(assert);
 	const astralymHard = findEncounter(`raid`, `hard`, `zenara-astralym`).variants.hard;
 	assert(astralymHard.level === 100 && astralymHard.recommendedPlayerLevel === 80 && astralymHard.recommendedPalLevel === 80,
 		`Hard Astralym is level 100, but its recommendations must respect the level-80 player and Pal cap.`);
@@ -197,11 +213,38 @@ function validateExceptionalBreedingEligibility(assert) {
 	assert(!astralym.breeding.canBeParent && !astralym.breeding.canBeChild);
 	assert(astralym.drops === `None`, `Astralym must not publish unused ordinary-actor drops.`);
 	const calculator = createBreedingCalculator(palData, palBreeding);
+	validateRadiantMutationOdds(assert, calculator);
 	assert(calculator.parentPals.some(pal => pal.name === `Panthalus`));
 	assert(!calculator.childPals.some(pal => pal.name === `Panthalus`));
 	assert(!calculator.parentPals.some(pal => pal.name === `Astralym`));
 	assert(!calculator.childPals.some(pal => pal.name === `Astralym`));
 	assert(calculator.findParentPairs(`Panthalus`) === null);
+	for (const [first, second, offspring] of [
+		[`Mossanda`, `Beakon`, `Grizzbolt`],
+		[`Petallia`, `Lullu`, `Lyleen`],
+		[`Ragnahawk`, `Frostplume`, `Faleris`],
+		[`Azurmane`, `Quivern`, `Orserk`],
+		[`Maraith`, `Silvegis`, `Shadowbeak`],
+		[`Splatterina`, `Wistella`, `Selyne`],
+		[`Lapure`, `Cryolinx`, `Bastigor`],
+		[`Eidrolon`, `Ophydia`, `Shaolong`],
+	]) {
+		assert(calculator.calculateChild(first, second)?.child?.name === offspring,
+			`${first} and ${second} should produce ${offspring}.`);
+	}
+}
+
+function validateRadiantMutationOdds(assert, calculator) {
+	for (const [first, second, chance] of [
+		[`Hartalis`, `Hartalis`, `60.00`],
+		[`Dualith Noct`, `Eidrolon`, `21.60`],
+		[`Lamball`, `Lamball`, `0.00`],
+	]) {
+		const odds = calculator.getMutatedChildrenForParents(first, second).radiant;
+		assert((odds.radiantGivenMutation * 100).toFixed(2) === chance,
+			`${first} and ${second} should have a ${chance}% Radiant chance after a successful Hatchery mutation.`);
+		assert((odds.goldenGivenRadiant * 100).toFixed(2) === `1.89`, `Radiant eggs should use Golden Chikipi's weighted odds.`);
+	}
 }
 
 function palsByName(name) {

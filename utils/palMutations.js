@@ -2,6 +2,11 @@ const MUTATION_RANK_COEFFICIENT = 0.5;
 const MUTATION_RANK_DIFFERENCE_PENALTY = 0.4;
 const MUTATION_RANDOM_COEFFICIENT = 0.1;
 const MUTATION_RATE = 0.01;
+const RADIANT_MAX_INITIAL_RANK = 140;
+const RADIANT_ROLL_RATE = 0.6;
+const GOLDEN_CHIKIPI_WEIGHT = 5;
+const RANDOM_SAMPLE_COUNT = 32768;
+const RANDOM_NORMALIZER = Math.fround(1 / (RANDOM_SAMPLE_COUNT - 1));
 
 function mutationRateForBonus(bonusPercent = 0) {
 	const normalizedBonus = Number.isFinite(bonusPercent) ? bonusPercent : 0;
@@ -18,6 +23,11 @@ function compareMutationCandidates(first, second) {
 	return first.breeding.index - second.breeding.index;
 }
 
+function compareMutationTies(first, second) {
+	// The native lookup compares priority after distance, then keeps the first table row.
+	return second.breeding.priority - first.breeding.priority || first.breeding.index - second.breeding.index;
+}
+
 function nearestMutationCandidate(candidates, targetRank) {
 	return candidates.reduce((nearest, candidate) => {
 		if (!nearest) {
@@ -28,7 +38,7 @@ function nearestMutationCandidate(candidates, targetRank) {
 		if (candidateDistance !== nearestDistance) {
 			return candidateDistance < nearestDistance ? candidate : nearest;
 		}
-		return compareMutationCandidates(candidate, nearest) < 0 ? candidate : nearest;
+		return compareMutationTies(candidate, nearest) < 0 ? candidate : nearest;
 	}, null);
 }
 
@@ -73,11 +83,39 @@ function eligibleMutationChildren(pals) {
 	);
 }
 
+function nativeUniformIndex(sample, size) {
+	return Math.min(size - 1, Math.trunc(Math.fround(Math.fround(sample * size) * RANDOM_NORMALIZER)));
+}
+
+function radiantMutationOdds(firstParentRank, secondParentRank, candidates) {
+	const range = mutationTargetRange(firstParentRank, secondParentRank);
+	if (!range || !candidates.length) {
+		return null;
+	}
+	const size = range.maximum - range.minimum + 1;
+	const eligibleByIndex = Array.from({ length: size }, (_, index) =>
+		nearestMutationCandidate(candidates, range.minimum + index).breeding.rank <= RADIANT_MAX_INITIAL_RANK);
+	const poolSize = candidates.length + GOLDEN_CHIKIPI_WEIGHT;
+	let eligible = 0;
+	let special = 0;
+	let golden = 0;
+	for (let sample = 0; sample < RANDOM_SAMPLE_COUNT; sample += 1) {
+		eligible += Number(eligibleByIndex[nativeUniformIndex(sample, size)]);
+		special += Number(Math.fround(sample * RANDOM_NORMALIZER) < Math.fround(RADIANT_ROLL_RATE));
+		// Regular candidate rows precede the weighted extra entries in the native pool.
+		golden += Number(nativeUniformIndex(sample, poolSize) >= candidates.length);
+	}
+	return {
+		radiantGivenMutation: (eligible / RANDOM_SAMPLE_COUNT) * (special / RANDOM_SAMPLE_COUNT),
+		goldenGivenRadiant: golden / RANDOM_SAMPLE_COUNT,
+	};
+}
+
 function mutationCandidateRankRanges(candidates) {
 	const winnersByRank = new Map();
 	for (const candidate of candidates) {
 		const current = winnersByRank.get(candidate.breeding.rank);
-		if (!current || compareMutationCandidates(candidate, current) < 0) {
+		if (!current || compareMutationTies(candidate, current) < 0) {
 			winnersByRank.set(candidate.breeding.rank, candidate);
 		}
 	}
@@ -89,12 +127,12 @@ function mutationCandidateRankRanges(candidates) {
 		let maximum = Number.POSITIVE_INFINITY;
 		if (previous) {
 			const sum = previous.breeding.rank + candidate.breeding.rank;
-			const winsTie = sum % 2 === 0 && compareMutationCandidates(candidate, previous) < 0;
+			const winsTie = sum % 2 === 0 && compareMutationTies(candidate, previous) < 0;
 			minimum = Math.floor(sum / 2) + (winsTie ? 0 : 1);
 		}
 		if (next) {
 			const sum = candidate.breeding.rank + next.breeding.rank;
-			const losesTie = sum % 2 === 0 && compareMutationCandidates(candidate, next) > 0;
+			const losesTie = sum % 2 === 0 && compareMutationTies(candidate, next) > 0;
 			maximum = Math.floor(sum / 2) - (losesTie ? 1 : 0);
 		}
 		return [candidate.name, { maximum, minimum }];
@@ -113,4 +151,5 @@ module.exports = {
 	mutationRateForBonus,
 	mutationTargetRange,
 	nearestMutationCandidate,
+	radiantMutationOdds,
 };

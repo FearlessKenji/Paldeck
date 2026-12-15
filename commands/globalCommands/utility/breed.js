@@ -247,6 +247,19 @@ function sortMutationOutcomes(first, second) {
 	return second.probability - first.probability || first.name.localeCompare(second.name);
 }
 
+function mutationDescription(radiant) {
+	const ordinary = `Possible Alpha children from a regular Breeding Farm mutation.`;
+	if (!radiant) {
+		return ordinary;
+	}
+	if (!radiant.radiantGivenMutation) {
+		return `${ordinary}\nThis pair cannot produce a Radiant Mutated Egg at the Ancient Hatchery.`;
+	}
+	const egg = (radiant.radiantGivenMutation * 100).toFixed(2);
+	const golden = (radiant.goldenGivenRadiant * 100).toFixed(2);
+	return `${ordinary}\nAncient Hatchery: **${egg}% of successful mutations** become Radiant with this pair. **${golden}% of Radiant eggs** hatch Golden Chikipi.`;
+}
+
 async function replyWithPairMutationChildren(interaction, parentAName, parentBName, mutationBackTarget) {
 	const result = calculator.getMutatedChildrenForParents(parentAName, parentBName);
 	if (!result) {
@@ -255,7 +268,7 @@ async function replyWithPairMutationChildren(interaction, parentAName, parentBNa
 	}
 	await replyWithList(interaction, {
 		color: getResultColor(result.children[0] || result.parentA),
-		description: `Possible Alpha children from a mutated egg.`,
+		description: mutationDescription(result.radiant),
 		emptyText: `No mutated children found.`,
 		lines: [...result.outcomes].sort(sortMutationOutcomes).map(formatProbability),
 		mutationBackTarget,

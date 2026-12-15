@@ -45,7 +45,7 @@ module.exports = {
 					value: [
 						`\`/tower normal\` and \`/tower hard\` — Get party builds, readiness factors, rewards, and a location map.`,
 						`\`/raid normal\` and \`/raid hard\` — Get flexible counter guidance, readiness facts, and completion rewards for Summoning Altar raids.`,
-						`Tower autocomplete accepts either the tower name or its boss duo. Panthalus is included as a Normal story encounter.`,
+						`\`/tower extreme\` and \`/raid extreme\` — See Panthalus and Zenara & Astralym strategies, unlock requirements, and multiplayer HP scaling.`,
 					].join(`\n`),
 				},
 				{

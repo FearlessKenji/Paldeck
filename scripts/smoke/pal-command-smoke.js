@@ -288,6 +288,8 @@ async function validateMutationButton(breed, resultPayload) {
 	assert(serializedMutation.includes(`Aegidron`), `Hartalis mutation results should resolve to Aegidron.`);
 	assert(serializedMutation.includes(`Mutated Child`), `A single mutation result should be labeled deterministically.`);
 	assert(serializedMutation.includes(`Aegidron (100%)`), `Mutation results should show the weighted percentage in parentheses.`);
+	assert(serializedMutation.includes(`60.00% of successful mutations`) && serializedMutation.includes(`1.89% of Radiant eggs`),
+		`The mutation view should show the Hatchery and Golden Chikipi odds with their conditions.`);
 	assert(!serializedMutation.includes(`rolls)`), `Mutation results should omit internal roll fractions.`);
 	assert(!serializedMutation.includes(`Mutation chance:`), `Mutation results should omit the egg mutation rate.`);
 	assert(!serializedMutation.includes(`target-rank range`), `Mutation results should omit the native target-rank range.`);
