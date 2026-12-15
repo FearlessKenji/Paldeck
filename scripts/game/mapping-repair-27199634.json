@@ -1,0 +1,1784 @@
+{
+  "executableSha256": "034664f448e5f425a3bc6418e333dfae04671a861b9dfb699bb87e4bdb3ae1c2",
+  "sourceMappingSha256": "b2b20bd838e3188f95d63a51ac3a88252d585a74d2eb153de22314396afdb482",
+  "schemas": {
+    "PalBossBattleManager": {
+      "super": "PalWorldSubsystem",
+      "edits": [
+        {
+          "before": "BossBattleSequencerMap",
+          "remove": [],
+          "insert": [
+            {
+              "name": "CutsceneSkipOverride",
+              "dim": 1,
+              "type": [
+                9,
+                "PalBossBattleCutsceneSkip"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalMapObject": {
+      "super": "Actor",
+      "edits": [
+        {
+          "before": "DamagableType",
+          "remove": [],
+          "insert": [
+            {
+              "name": "LabelHUDId",
+              "dim": 1,
+              "type": [
+                9,
+                "Guid"
+              ]
+            },
+            {
+              "name": "LocalInteractTargetedCount",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "before": "HPHUDId",
+          "remove": [],
+          "insert": [
+            {
+              "name": "HPHUDDisplayOffset",
+              "dim": 1,
+              "type": [
+                9,
+                "Vector"
+              ]
+            }
+          ]
+        },
+        {
+          "before": "AllowOverlapCollisionPresetNames",
+          "remove": [],
+          "insert": [
+            {
+              "name": "bUseStaticMobilityAfterInitialize",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "before": "ConcreteModelClass",
+          "remove": [],
+          "insert": [
+            {
+              "name": "VeryNearReplicationDistance",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalSkeletalMeshComponent": {
+      "super": "SkeletalMeshComponent",
+      "edits": [
+        {
+          "before": "ItemName",
+          "remove": [],
+          "insert": [
+            {
+              "name": "LoadingABPSoftPtr",
+              "dim": 1,
+              "type": [
+                17
+              ]
+            },
+            {
+              "name": "AppliedMeshSoftPtr",
+              "dim": 1,
+              "type": [
+                17
+              ]
+            },
+            {
+              "name": "bShownFullBodyEquipment",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "bPendingFullBodyHide",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "before": "CurrentUpdateInterval",
+          "remove": [],
+          "insert": [
+            {
+              "name": "RenderedUpdateRateCap",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "RenderedEvaluationRateCap",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "before": "DefaultLocation",
+          "remove": [],
+          "insert": [
+            {
+              "name": "bUseFixedSkelBoundsOverride",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "FixedSkelBoundsOverride",
+              "dim": 1,
+              "type": [
+                9,
+                "BoxSphereBounds"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalGameSetting": {
+      "super": "BlueprintFunctionLibrary",
+      "edits": [
+        {
+          "before": "SkippedAchievementIdsOnPS5",
+          "remove": [],
+          "insert": [
+            {
+              "name": "EndingExcludeCharacterIDPrefixes",
+              "dim": 1,
+              "type": [
+                8,
+                [
+                  10
+                ]
+              ]
+            },
+            {
+              "name": "EndingRestNPCCharacterIDs",
+              "dim": 1,
+              "type": [
+                8,
+                [
+                  9,
+                  "PalDataTableRowName_PalHumanData"
+                ]
+              ]
+            },
+            {
+              "name": "EndingAlwaysRestCharacterIDs",
+              "dim": 1,
+              "type": [
+                8,
+                [
+                  9,
+                  "PalDataTableRowName_PalHumanData"
+                ]
+              ]
+            },
+            {
+              "name": "EndingHumanHeightToRadiusRate",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "before": "BreedingItemEffectDataAsset",
+          "remove": [],
+          "insert": [
+            {
+              "name": "Combi_SpecialMutationRate",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "Combi_SpecialMutationCombiRankThreshold",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "Combi_SpecialMutationExtraCandidates",
+              "dim": 1,
+              "type": [
+                8,
+                [
+                  9,
+                  "PalSpecialMutationExtraCandidate"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "before": "MapObjectMultiplayModifierDisplayTime",
+          "remove": [],
+          "insert": [
+            {
+              "name": "MapObjectLabelDisplayDistance",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "MapObjectLabelDisplayOffset",
+              "dim": 1,
+              "type": [
+                9,
+                "Vector"
+              ]
+            }
+          ]
+        },
+        {
+          "before": "CaptureJudgeRateArray",
+          "remove": [],
+          "insert": [
+            {
+              "name": "ShootingTargetRayCastMaxDegree_RidePal",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "before": "bIsEggLauncherExplosion",
+          "remove": [],
+          "insert": [
+            {
+              "name": "FastRegeneInterval",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalLevelObject_Talkable": {
+      "super": "PalLevelObjectActor",
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "bAvoidBuildObject",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "AvoidBuildObjectCheckInterval",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AvoidBuildObjectTraceTopMargin",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalNPCSpawnerBase": {
+      "super": "Actor",
+      "edits": [
+        {
+          "before": "OverwriteRayUpOffset",
+          "remove": [],
+          "insert": [
+            {
+              "name": "bAvoidBuildObject",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "bAvoidOverheadBuildObjects",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "AvoidBuildObjectCheckInterval",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AvoidBuildObjectTraceTopMargin",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalPassiveSkillEffect": {
+      "super": null,
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "EffectRowName",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "IsNotStackableSameRow",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "before": "Type",
+          "remove": [
+            "Type"
+          ],
+          "insert": [
+            {
+              "name": "Type",
+              "dim": 1,
+              "type": [
+                26,
+                [
+                  20
+                ],
+                "EPalPassiveSkillEffectType"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalPassivePartnerSkillItemParameter": {
+      "super": null,
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "bUseMeleeWeaponRule",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalDebugOtomoPalInfo": {
+      "super": null,
+      "edits": [
+        {
+          "before": "FriendshipRank",
+          "remove": [],
+          "insert": [
+            {
+              "name": "WorkSuitabilityRank",
+              "dim": 1,
+              "type": [
+                8,
+                [
+                  9,
+                  "PalWorkSuitabilityInfo"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalBossBattleStaticInfo": {
+      "super": null,
+      "edits": [
+        {
+          "before": "DifficultyParameter",
+          "remove": [],
+          "insert": [
+            {
+              "name": "EndingStreamingLevel",
+              "dim": 1,
+              "type": [
+                17
+              ]
+            },
+            {
+              "name": "EndingStreamingTimeoutSeconds",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "EndingStreamingReleaseDelaySeconds",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "EndingStreamingMinimumAvailableMiB",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalBossBattleDifficultyParameter": {
+      "super": null,
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "PalBoxAreaRange",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "bSkipPreEntryCutscene",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "bSkipIntroCutscene",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "bOverrideMultiPlayerBossHPMap",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "MultiPlayerBossHPMapOverride",
+              "dim": 1,
+              "type": [
+                24,
+                [
+                  2
+                ],
+                [
+                  3
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "before": "BattleTimeLimit",
+          "remove": [],
+          "insert": [
+            {
+              "name": "UnlockTriggerBossType",
+              "dim": 1,
+              "type": [
+                26,
+                [
+                  0
+                ],
+                "EPalBossType"
+              ]
+            },
+            {
+              "name": "UnlockTriggerDifficulty",
+              "dim": 1,
+              "type": [
+                26,
+                [
+                  0
+                ],
+                "EPalBossBattleDifficulty"
+              ]
+            },
+            {
+              "name": "UnlockNoticeTextID",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalOptionWorldSettings": {
+      "super": null,
+      "edits": [
+        {
+          "before": "bIsForceEnableRandomizerPalLevelRandom_ForUI",
+          "remove": [],
+          "insert": [
+            {
+              "name": "MaxProductionReservationNum",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalLabResearchMasterData": {
+      "super": "TableRowBase",
+      "edits": [
+        {
+          "before": "EffectType",
+          "remove": [
+            "EffectType"
+          ],
+          "insert": [
+            {
+              "name": "EffectType",
+              "dim": 1,
+              "type": [
+                26,
+                [
+                  20
+                ],
+                "EPalPassiveSkillEffectType"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalPassivePartnerSkillActiveSkillParameters": {
+      "super": null,
+      "edits": [
+        {
+          "before": "ActiveSkill_MainValue_Overview_EditorOnly",
+          "remove": [],
+          "insert": [
+            {
+              "name": "bCanExecuteAdvanceAbort",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "AdvanceAbortMinimalProcTime",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalTechnologyDataTableRowBase": {
+      "super": "TableRowBase",
+      "edits": [
+        {
+          "before": "RequireTechnology",
+          "remove": [],
+          "insert": [
+            {
+              "name": "RequireDefeatUltraTowerBoss",
+              "dim": 1,
+              "type": [
+                26,
+                [
+                  0
+                ],
+                "EPalBossType"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalDropItemDatabaseRow": {
+      "super": "TableRowBase",
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "AreaType",
+              "dim": 1,
+              "type": [
+                26,
+                [
+                  0
+                ],
+                "EPalDropItemAreaType"
+              ]
+            },
+            {
+              "name": "AreaItemId1",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "AreaRate1",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AreaMin1",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaMax1",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaItemId2",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "AreaRate2",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AreaMin2",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaMax2",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaItemId3",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "AreaRate3",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AreaMin3",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaMax3",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaItemId4",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "AreaRate4",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AreaMin4",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaMax4",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaItemId5",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "AreaRate5",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AreaMin5",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaMax5",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaItemId6",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "AreaRate6",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AreaMin6",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaMax6",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaItemId7",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "AreaRate7",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AreaMin7",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaMax7",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaItemId8",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "AreaRate8",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AreaMin8",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaMax8",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaItemId9",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "AreaRate9",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AreaMin9",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaMax9",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaItemId10",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "AreaRate10",
+              "dim": 1,
+              "type": [
+                3
+              ]
+            },
+            {
+              "name": "AreaMin10",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            },
+            {
+              "name": "AreaMax10",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalPartnerSkillParameterDataRow": {
+      "super": "TableRowBase",
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "bIsFunnelPal_ForUI",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "bHasBaseCampEffect_ForUI",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "bIsRideable_ForUI",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalPassiveSkillDatabaseRow": {
+      "super": "TableRowBase",
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "GroupPassiveId",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "IsNotStackableSameRow",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "before": "EffectType4",
+          "remove": [
+            "EffectType4"
+          ],
+          "insert": [
+            {
+              "name": "EffectType4",
+              "dim": 1,
+              "type": [
+                26,
+                [
+                  20
+                ],
+                "EPalPassiveSkillEffectType"
+              ]
+            }
+          ]
+        },
+        {
+          "before": "EffectType3",
+          "remove": [
+            "EffectType3"
+          ],
+          "insert": [
+            {
+              "name": "EffectType3",
+              "dim": 1,
+              "type": [
+                26,
+                [
+                  20
+                ],
+                "EPalPassiveSkillEffectType"
+              ]
+            }
+          ]
+        },
+        {
+          "before": "EffectType2",
+          "remove": [
+            "EffectType2"
+          ],
+          "insert": [
+            {
+              "name": "EffectType2",
+              "dim": 1,
+              "type": [
+                26,
+                [
+                  20
+                ],
+                "EPalPassiveSkillEffectType"
+              ]
+            }
+          ]
+        },
+        {
+          "before": "EffectType1",
+          "remove": [
+            "EffectType1"
+          ],
+          "insert": [
+            {
+              "name": "EffectType1",
+              "dim": 1,
+              "type": [
+                26,
+                [
+                  20
+                ],
+                "EPalPassiveSkillEffectType"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalPassiveSkillEffectConditionDataRow": {
+      "super": "TableRowBase",
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "bIsStackableEquipAndPartnerSkill",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalPassiveSkillSetupInfo": {
+      "super": null,
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "GroupMainSkillName",
+              "dim": 1,
+              "type": [
+                5
+              ]
+            },
+            {
+              "name": "bIsGroupResolved",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalPlayerEquipmentMeshDataRow": {
+      "super": "TableRowBase",
+      "edits": [
+        {
+          "before": "bUseCustomDepthPass",
+          "remove": [],
+          "insert": [
+            {
+              "name": "HeadOverrideRowNameByVisibleBody",
+              "dim": 1,
+              "type": [
+                24,
+                [
+                  5
+                ],
+                [
+                  5
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalQuestDataSetRow": {
+      "super": "TableRowBase",
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "AchievementId",
+              "dim": 1,
+              "type": [
+                10
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalSpecialMutationExtraCandidate": {
+      "super": null,
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "CharacterID",
+              "dim": 1,
+              "type": [
+                9,
+                "PalDataTableRowName_PalMonsterData"
+              ]
+            },
+            {
+              "name": "Weight",
+              "dim": 1,
+              "type": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "PalBossBattleCutsceneSkip": {
+      "super": null,
+      "edits": [
+        {
+          "before": null,
+          "remove": [],
+          "insert": [
+            {
+              "name": "bSkipPreEntryCutscene",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            },
+            {
+              "name": "bSkipIntroCutscene",
+              "dim": 1,
+              "type": [
+                1
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "enums": {
+    "EPalWazaID": {
+      "77": "Unique_KingWhale_TidalBore_Ultra",
+      "78": "Unique_KingWhale_SuperTidalBore",
+      "79": "Unique_KingWhale_SuperTidalBore_Ultra",
+      "80": "Unique_KingWhale_WaveTackle",
+      "81": "Unique_KingWhale_Breaching",
+      "82": "Unique_KingWhale_Breaching_P3",
+      "83": "Unique_KingWhale_BaseCampAttack",
+      "84": "Unique_KingWhale_HomingBubble_Ultra",
+      "85": "Unique_KingWhale_AquaBlade_Ultra",
+      "86": "CreepingBubble_Ultra",
+      "87": "Unique_KingWhale_Maelstrom_Ultra",
+      "88": "Unique_KingWhale_AquaTornado_Ultra",
+      "89": "Unique_KingWhale_WaveTackle_Ultra",
+      "90": "Unique_KingWhale_Breaching_Ultra",
+      "91": "Unique_BluePlatypus_Toboggan",
+      "92": "Unique_TentacleTurtle_HydroSpin",
+      "93": "Unique_SakuraSaurus_Water_SplashTackle",
+      "94": "WindCutter",
+      "95": "GrassTornado",
+      "96": "SolarBeam",
+      "97": "SeedMachinegun",
+      "98": "SeedMine",
+      "99": "RootAttack",
+      "100": "SpecialCutter",
+      "101": "CrossWind",
+      "102": "ReflectiveShuriken",
+      "103": "HealingTree",
+      "104": "Unique_QueenBee_SpinLance",
+      "105": "ThunderRain",
+      "106": "ThunderBall",
+      "107": "LineThunder",
+      "108": "CrossThunder",
+      "109": "ThreeThunder",
+      "110": "ElecWave",
+      "111": "Thunderbolt",
+      "112": "ThunderFunnel",
+      "113": "SpreadPulse",
+      "114": "LockonLaser",
+      "115": "LightningStrike",
+      "116": "ThunderSpear",
+      "117": "Unique_ElecPanda_ElecScratch",
+      "118": "Unique_Kirin_LightningTackle",
+      "119": "Unique_FlowerDinosaur_Electric_ThunderWhip",
+      "120": "Unique_ThunderDog_Bite",
+      "121": "Unique_ThunderDog_BiteV2",
+      "122": "IceMissile",
+      "123": "BlizzardLance",
+      "124": "SnowStorm",
+      "125": "IcicleThrow",
+      "126": "IceBlade",
+      "127": "Unique_IceHorse_IceBladeAttack",
+      "128": "Unique_IceNarwhal_JumpingHorn",
+      "129": "Unique_KingAlpaca_Ice_IcePress",
+      "130": "SandTornado",
+      "131": "ThrowRock",
+      "132": "RockLance",
+      "133": "MudShot",
+      "134": "StoneShotgun",
+      "135": "Unique_DrillGame_ShellAttack",
+      "136": "Unique_Deer_Ground_DirtyHorn",
+      "137": "Unique_Gorilla_Ground_EarthPunch",
+      "138": "Unique_GoldenHorse_Bite",
+      "139": "Unique_GoldenHorse_BiteV2",
+      "140": "DarkLaser",
+      "141": "DarkWave",
+      "142": "ShadowBall",
+      "143": "Psychokinesis",
+      "144": "PoisonShot",
+      "145": "GhostFlame",
+      "146": "GravityShot",
+      "147": "Unique_DarkCrow_TelePoke",
+      "148": "Unique_Baphomet_Dark_DarkKite",
+      "149": "Unique_IceHorse_Dark_DarkBladeAttack",
+      "150": "Unique_AmaterasuWolf_Dark_Bite",
+      "151": "Unique_AmaterasuWolf_Dark_BiteV2",
+      "152": "Unique_BlackPuppy_Bite",
+      "153": "Unique_BlackPuppy_BiteV2",
+      "154": "DragonMeteor",
+      "155": "DragonBreath",
+      "156": "DragonWave",
+      "157": "DragonCanon",
+      "158": "Unique_FairyDragon_FairyTornado",
+      "159": "Funnel_DreamDemon",
+      "160": "Funnel_RaijinDaughter",
+      "161": "Funnel_RaijinDaughter_Water",
+      "162": "StardustArrow",
+      "163": "Tremor",
+      "164": "FrostBreath",
+      "165": "DiamondFall",
+      "166": "BeamSlicer",
+      "167": "Commet",
+      "168": "DarkBall",
+      "169": "PoisonFog",
+      "170": "DarkLegion",
+      "171": "DarkCanon",
+      "172": "DarkArrow",
+      "173": "DarkPulse",
+      "174": "Apocalypse",
+      "175": "StarMine",
+      "176": "AirBlade",
+      "177": "HolyBlast",
+      "178": "RootLance",
+      "179": "LineGeyser",
+      "180": "WallSplash",
+      "181": "TriSpark",
+      "182": "ThunderStorm",
+      "183": "SandTwister",
+      "184": "IcicleLine",
+      "185": "ThreeCommet",
+      "186": "CommetRain",
+      "187": "BlastCanon",
+      "188": "ChargeCanon",
+      "189": "RangeThunder",
+      "190": "Railbolt",
+      "191": "ShokeiLaser",
+      "192": "BubbleShower",
+      "193": "WaterBalloon",
+      "194": "IciclePierce",
+      "195": "DoubleIcicleThrow",
+      "196": "IceAge",
+      "197": "RaidCutter",
+      "198": "WindEdge",
+      "199": "FlareTwister",
+      "200": "TrisRing",
+      "201": "Unique_BirdDragon_FireBreath",
+      "202": "Unique_BlackMetalDragon_FirePunch",
+      "203": "Unique_DarkScorpion_Pierce",
+      "204": "Unique_GhostBeast_Tossin",
+      "205": "Unique_JetDragon_JumpBeam",
+      "206": "Unique_ThunderBird_ThunderStorm",
+      "207": "Unique_Yeti_SnowBall",
+      "208": "Unique_NaughtyCat_CatPress",
+      "209": "Unique_IceDeer_IceHorn",
+      "210": "Unique_KingBahamut_AirCrash",
+      "211": "Unique_Manticore_InfernoStrike",
+      "212": "Unique_SoldierBee_NeedleLance",
+      "213": "Unique_ThunderDog_InazumaShorai",
+      "214": "Unique_BlackCentaur_TwoSpearRushes",
+      "215": "Unique_BlackGriffon_TackleLaser",
+      "216": "Unique_SakuraSaurus_SideTackle",
+      "217": "Unique_ThunderDragonMan_ThunderSwordAttack",
+      "218": "Unique_RedArmorBird_TriplePeck",
+      "219": "Unique_CaptainPenguin_BodySlide",
+      "220": "Unique_CaptainPenguin_Black_BodySlide_Electric",
+      "221": "Unique_Ronin_Iai",
+      "222": "Unique_GrassRabbitMan_GrassRoundKick",
+      "223": "Unique_SaintCentaur_OneSpearRushes",
+      "224": "Unique_Umihebi_WindingTackle",
+      "225": "Unique_WeaselDragon_FlyingTackle",
+      "226": "Unique_WhiteTiger_IceScratch",
+      "227": "Unique_IceCrocodile_SpitAttack",
+      "228": "Unique_BirdDragon_Ice_IceBreath",
+      "229": "Unique_FireKirin_Dark_DarkTossin",
+      "230": "Unique_VolcanicMonster_Ice_IceAttack",
+      "231": "Unique_LeafMomonga_SomerSault",
+      "232": "Unique_Yeti_Grass_GrassBall",
+      "233": "Unique_GrassPanda_Electric_ElectricPunch",
+      "234": "Unique_NightLady_WarpBeam",
+      "235": "Unique_NightLady_WarpBeam_Straight",
+      "236": "Unique_NightLady_FlameNightmare",
+      "237": "Unique_MoonQueen_MoonBeam",
+      "238": "Unique_MoonQueen_MoonBlade",
+      "239": "Unique_KingBahamut_ArmSmash",
+      "240": "Unique_WingGolem_RoundCutter",
+      "241": "Unique_ScorpionMan_Uppercut",
+      "242": "Unique_FeatherOstrich_Tossin",
+      "243": "Unique_DarkAlien_JumpScractch",
+      "244": "Unique_SifuDog_Counter",
+      "245": "Unique_ThunderDragonMan_NumerousSwordAttack",
+      "246": "Unique_ElecPanda_GatlingAttack",
+      "247": "Unique_LilyQueen_LilyHealing",
+      "248": "Unique_LilyQueen_LilyHealing_Boss",
+      "249": "Unique_LilyQueen_WindBarrier",
+      "250": "Unique_Horus_PerfectStorm",
+      "251": "Unique_BlackGriffon_TackleLaser2",
+      "252": "Unique_MoonQueen_IceMoonBlade",
+      "253": "Unique_DarkMechaDragon_SetFunnel",
+      "254": "Unique_DarkMechaDragon_ConvergentBeam",
+      "255": "Unique_DarkMechaDragon_FunnelLaser",
+      "256": "Unique_DarkMechaDragon_BeamSlash",
+      "257": "Unique_DarkMechaDragon_WarpComet",
+      "258": "Unique_Umihebi_Fire_FireWindingTackle",
+      "259": "Unique_PurpleSpider_SpiderRaid",
+      "260": "Unique_MysteryMask_LifeSteal",
+      "261": "Unique_GrimGirl_BrutalMachete",
+      "262": "Unique_SnowTigerBeastman_TrampleSlash",
+      "263": "Unique_SnowTigerBeastman_SnowImpact",
+      "264": "Unique_WhiteShieldDragon_ShieldTackle",
+      "265": "Unique_NightBlueHorse_DeathStep",
+      "266": "Unique_BlueThunderHorse_FlashDash",
+      "267": "Unique_WhiteDeer_HolyPillar",
+      "268": "Unique_GoldenHorse_StoneDash",
+      "269": "Unique_WhiteTiger_Ground_IronScratch",
+      "270": "Unique_FengyunDeeper_Electric_ThunderTempest",
+      "271": "Unique_Werewolf_Ice_SnowScratch",
+      "272": "Unique_Horus_Water_AquaStorm",
+      "273": "Unique_AmaterasuWolf_Dark_DarkCharge",
+      "274": "Unique_OctopursGirl_InkJet",
+      "275": "Unique_StuffedShark_HiddenWeapon",
+      "276": "Unique_Plesiosaur_LongBreath",
+      "277": "Unique_TropicalOstrich_DashKick",
+      "278": "Unique_GhostAnglerfish_SweepBait",
+      "279": "Unique_GhostAnglerfish_Fire_SweepBait_Fire",
+      "280": "Unique_PoseidonOrca_TorrentLaser",
+      "281": "Unique_VolcanoDragon_VolcanicLaser",
+      "282": "Unique_VolcanoDragon_MagmaSpit",
+      "283": "Unique_Sekhmet_RollingScratch",
+      "284": "Unique_Sekhmet_SomersaultScratch",
+      "285": "Unique_LegendDeer_WarpPillarBurst",
+      "286": "Unique_LegendDeer_BarrierRelease_Normal",
+      "287": "Unique_LegendDeer_BarrierRelease_Grass",
+      "288": "Unique_LegendDeer_BarrierRelease_Water",
+      "289": "Unique_LegendDeer_RadiantPurge",
+      "290": "Unique_LegendDeer_RadiantWingRush",
+      "291": "Unique_LegendDeer_RadiantPurge_Otomo",
+      "292": "PredatorBeam",
+      "293": "PredatorWave",
+      "294": "PredatorLockon",
+      "295": "RockBeat",
+      "296": "IceWall",
+      "297": "WindBurst",
+      "298": "Unique_SamuraiDog_Bite",
+      "299": "Unique_SamuraiDog_BiteV2",
+      "300": "Unique_NightBlueHorse_Neutral_Tossin",
+      "301": "Unique_NightBlueHorse_Neutral_AirStep",
+      "302": "Unique_Kirin_Ice_IceTackle",
+      "303": "Unique_ThunderDog_Ice_KoriShorai",
+      "304": "Unique_ScorpionMan_Erectric_UpperThunder",
+      "305": "Unique_ThunderDog_Ice_Bite",
+      "306": "Unique_ThunderDog_Ice_BiteV2",
+      "307": "Unique_BluePlatypus_Toboggan_Fire",
+      "308": "Unique_NightBlueHorse_Tossin",
+      "309": "Unique_BlueThunderHorse_Tossin",
+      "310": "Unique_MonochromeQueen_BalletJump",
+      "311": "Unique_CuteMole_DiggingAttack",
+      "312": "Unique_SamuraiDog_DashSlash",
+      "313": "Unique_GrassGolem_ArmCannon",
+      "314": "Unique_GrassGolem_RocketPunch",
+      "315": "Unique_SnakeGirl_SnakeShot",
+      "316": "Unique_MummyPal_MummyAttack",
+      "317": "Unique_ClownRabbit_TrickShow",
+      "318": "Unique_CubeTurtle_CubePress",
+      "319": "Unique_SumoDog_SumoStomp",
+      "320": "Unique_ElecSnail_ShellCharge",
+      "321": "Unique_LotusDragon_LotusBloom",
+      "322": "Unique_DomeArmorDragon_ExplosiveMissile",
+      "323": "Unique_GhostDragon_TailSlash",
+      "324": "Unique_GhostDragon_PhosphorousBeam",
+      "325": "Unique_GrassMinotaur_BullRush",
+      "326": "Unique_GrassMinotaur_Ice_BullRush",
+      "327": "Unique_PandaGirl_RapidKick",
+      "328": "Unique_LanternButler_LanternFlame",
+      "329": "Unique_RockBeast_RockHorn",
+      "330": "Unique_RockBeast_Ice_IceHorn",
+      "331": "Unique_ElecPomeranian_Bite",
+      "332": "Unique_ElecPomeranian_BiteV2",
+      "333": "Unique_BlueSkyDragon_Tossin",
+      "334": "Unique_BlueSkyDragon_SweepBreath",
+      "335": "Unique_BlueSkyDragon_DrainStorm",
+      "336": "Unique_RedFlowerBird_JumpKick",
+      "337": "Unique_WhiteDeer_Dark_DarkPillar",
+      "338": "Unique_GrassGolem_Dark_DarkArmCannon",
+      "339": "Unique_WingGolem_Fire_FlameCutter",
+      "340": "Unique_ThunderBird_Ice_SnowStrom",
+      "341": "Unique_CubeTurtle_Neutral_HolyPress",
+      "342": "Unique_VolcanoDragon_Ice_IcicleSpit",
+      "343": "Unique_VolcanoDragon_Ice_IceLaser",
+      "344": "Unique_GrassMinotaur_BullRush_Lower",
+      "345": "Unique_GrassMinotaur_Ice_BullRush_Lower",
+      "346": "Unique_Mothman_GiantSpore",
+      "347": "Unique_Mothman_SporeScatter",
+      "348": "Unique_FlowerPrince_PoisonGasDance",
+      "349": "Unique_FlowerPrince_PoisonGasTackle",
+      "350": "Unique_WorldTreeDragon_PaldiumShot",
+      "351": "Unique_WorldTreeDragon_PaldiumCannon",
+      "352": "Unique_WorldTreeDragon_PaldiumExplosion",
+      "353": "Unique_WorldTreeDragon_HaloBeam",
+      "354": "Unique_WorldTreeDragon_BigBang",
+      "355": "Unique_WorldTreeDragon_Supernova",
+      "356": "Unique_WorldTreeDragon_PaldiumRain",
+      "357": "Unique_WorldTreeDragon_HaloCutter",
+      "358": "Unique_WorldTreeDragon_LaserGliding",
+      "359": "Unique_LilyQueen_GYM_Act",
+      "360": "Unique_ThunderDragonMan_GYM_Act",
+      "361": "Unique_MoonQueen_GYM_Act",
+      "362": "Unique_MoonQueen_GYM_Hard_Act",
+      "363": "Unique_BlueSkyDragon_GYM_Act",
+      "364": "BlueThunderHorse_PartnerSkill",
+      "365": "Unique_Ronin_Iai_PartnerSkill",
+      "366": "PoseidonOrca_PartnerSkill_SpearBullet",
+      "367": "PoseidonOrca_PartnerSkill",
+      "368": "GrassGolem_PartnerSkill",
+      "369": "GrassGolem_Dark_PartnerSkill",
+      "370": "WorldTreeDragon_PartnerSkill",
+      "371": "Human_Rolling",
+      "372": "Weapon_Use",
+      "373": "Unique_Yakushima_SummonServant",
+      "374": "Unique_Yakushima_EyeTossin",
+      "375": "Unique_Yakushima_MouthTossin",
+      "376": "Unique_YakushimaMonster001_SlimePress_Normal",
+      "377": "Unique_YakushimaMonster001_SlimePress_Leaf",
+      "378": "Unique_YakushimaMonster001_SlimePress_Water",
+      "379": "Unique_YakushimaMonster001_SlimePress_Fire",
+      "380": "Unique_YakushimaMonster001_SlimePress_Dark",
+      "381": "Unique_YakushimaMonster001_SlimePress_Rainbow",
+      "382": "Unique_YakushimaBoss001_Small_DemonEyeCharge",
+      "383": "Unique_YakushimaMonster002_SwordCharge",
+      "384": "Unique_YakushimaMonster003_BatCharge",
+      "385": "Unique_YakushimaBoss001_Green_PhantasmalBolt",
+      "386": "Unique_YakushimaBoss001_Green_PhantasmalEye",
+      "387": "Unique_YakushimaBoss001_Green_PhantasmalSphere",
+      "388": "Unique_YakushimaBoss001_Green_PhantasmalDeathray",
+      "389": "Unique_YakushimaBoss002_PhantasmalBolt",
+      "390": "Unique_YakushimaBoss002_PhantasmalEye",
+      "391": "Unique_YakushimaBoss002_PhantasmalSphere",
+      "392": "Unique_YakushimaBoss002_PhantasmalDeathray",
+      "393": "Unique_YakushimaBoss001_Green_2_PhantasmalBolt",
+      "394": "Unique_YakushimaBoss001_Green_2_PhantasmalEye",
+      "395": "Unique_YakushimaBoss001_Green_2_PhantasmalSphere",
+      "396": "Unique_YakushimaBoss001_Green_2_PhantasmalDeathray",
+      "397": "Unique_YakushimaBoss002_2_PhantasmalBolt",
+      "398": "Unique_YakushimaBoss002_2_PhantasmalEye",
+      "399": "Unique_YakushimaBoss002_2_PhantasmalSphere",
+      "400": "Unique_YakushimaBoss002_2_PhantasmalDeathray",
+      "401": "Unique_TowerBoss_Otomo_MeleeCombo",
+      "402": "Unique_WorldTreeDragon_ElementBarrier",
+      "403": "Unique_ForestBoss_Otomo_MeleeCombo",
+      "404": "Unique_SakurajimaBoss_Otomo_MeleeCombo",
+      "405": "Unique_VikingBoss_Otomo_MeleeCombo",
+      "406": "Unique_SorajimaBoss_Otomo_MeleeCombo",
+      "407": "MAX"
+    },
+    "EPalInteractiveObjectIndicatorType": {
+      "124": "EntryBossBattleUltra",
+      "125": "Work_MaterialShortage",
+      "126": "Work_PowerShortage"
+    },
+    "EPalBossBattleDifficulty": {
+      "3": "Ultra"
+    },
+    "EPalStatusID": {
+      "74": "WorldTreeHolyWaterEffect_Self",
+      "75": "DefeatEnemy_ActiveSkillCoolTime_Decrease",
+      "76": "DefeatEnemy_RecoverHP",
+      "77": "RecoverHPOnHPThresholdPassive",
+      "78": "FloatStun",
+      "79": "PartnerSkillPresentation_StatusUp_Player",
+      "80": "PartnerSkillPresentation_StatusUpLarge_Pal",
+      "81": "PartnerSkillPresentation_StatusUpNormal_Pal",
+      "82": "PartnerSkillPresentation_BerserkAura_Pal",
+      "83": "PartnerSkillPresentation_FireGive_Pal",
+      "84": "PartnerSkillPresentation_FireReceive_Player",
+      "85": "Dance_StackBuff",
+      "86": "PartnerSkillStart_AttackDefenseUp",
+      "87": "PartnerSkillExecuting_AttackDefenseUp",
+      "88": "Heal_GrantPassiveToTarget",
+      "89": "HealTarget_AttackUp",
+      "90": "SurviveFatalDamage_PowerUp"
+    },
+    "EPalMapObjectDestroyFXType": {
+      "25": "Pickup_PalEgg",
+      "57": null
+    },
+    "EPalBuildObjectInstallStrategy": {
+      "30": "DiagonalFence",
+      "31": "WaterSurface"
+    },
+    "EPalPassiveSkillEffectType": {
+      "252": "DamageRateToPal",
+      "253": "DamageRateToHuman",
+      "254": "DamageRateByHighHP",
+      "255": "FastRegene_HP_Rate_IfBurn",
+      "256": "ElementResist_All",
+      "257": "ResistAdditionalEffect_All",
+      "258": "MutationRate",
+      "259": "OperatingTableCost_Increase",
+      "260": "CrimeDisable",
+      "261": "MeleeStaminaFree",
+      "262": "MeleeAlwaysWeakPoint",
+      "263": "Sanity_DecreaseInvalid",
+      "264": "MeleeDamageUp",
+      "265": "MeleeAttackSpeedUp",
+      "266": "GainItemDrop_BountyProof",
+      "267": "RideDamageInvalid_ForTrainer",
+      "268": "DefeatEnemy_DropMoney",
+      "269": "Dance_StackBuff",
+      "270": "PartnerSkillStart_AttackDefenseUp",
+      "271": "PartnerSkillExecuting_AttackDefenseUp",
+      "272": "HealTarget_AttackUp",
+      "273": "SurviveFatalDamage_PowerUp"
+    },
+    "EPalMapObjectOperationResult": {
+      "8": "FailedExceedMaxNumInBaseCamp",
+      "9": "FailedExceedMaxNumInBaseCamp_Expedition",
+      "10": "FailedTooNearOtherBaseCampArea",
+      "11": "FailedOtherGuildBaseCampArea",
+      "12": "FailedOtherGuildBaseCampAreaPaint",
+      "13": "FailedExceedMaxZ",
+      "14": "FailedUnderOceanPlane",
+      "15": "FailedCannotInstallNotInDoor",
+      "16": "FailedCannotInstallNotOnBase",
+      "17": "FailedNotExistsReplaceTarget",
+      "18": "FailNotFoundBaseCampWorkerDirectorBelongTo",
+      "19": "FailedNotEnoughMaterials",
+      "20": "FailedInValidWeakSelf",
+      "21": "FailedInValidRequestHandler",
+      "22": "FailedCannotDismantleNotAuthenticatedPasswordLock",
+      "23": "FailedCannotDismantleLockedPrivateByNotLocalPlayer",
+      "24": "FailedCannotDismantleGuildSecurityRestricted",
+      "25": "FailedNotReady",
+      "26": "FailNotFoundClass",
+      "27": "FailLackSupportedLevel",
+      "28": "FailNotConnectToOther",
+      "29": "FailedNotInstallOnBackground",
+      "30": "FailOverlap",
+      "31": "FailedIntersectOtherObject",
+      "32": "FailNotAttachToWall",
+      "33": "FailNotAttachToCeil",
+      "34": "FailNotFoundBuildObjectData",
+      "35": "FailNotAvailableBaseCampBelongTo",
+      "36": "FailNotFoundBaseCampBelongTo",
+      "37": "FailSpawnNotFoundBaseCampBelongTo",
+      "38": "FailedNotExistsItemProviderPlaceOn",
+      "39": "FailedNotFoundModel",
+      "40": "FailedNotBuildObject",
+      "41": "FailedNotFoundBuildProcess",
+      "42": "FailedNotBuildingState",
+      "43": "FailNotFoundRequestPlayerPalStorage",
+      "44": "FailNotEnoughPalBoxEmptySlot",
+      "45": "FailedNotInstallBySurface",
+      "46": "FailedTooSteepSlopeAngle",
+      "47": "FailedAccessPointCannotGrounded",
+      "48": "FailedChestCannotGrounded",
+      "49": "FailedNotCanDismantleState",
+      "50": "FailedNotExistRequestPlayer",
+      "51": "FailedNotCanPaintState",
+      "52": "FailedBuildingLimit",
+      "53": "FailedCannotInstallInRaidBossArea",
+      "54": "FailedExceedMaxBuildCountInRaidBossArea",
+      "55": "FailedCannotInstallOutOfBaseCampInRaidBossArea",
+      "56": "FailedPlayerCannotSpawn",
+      "57": "FailInvaderTarget",
+      "58": "FailedNoGuildPermission",
+      "59": "FailedServerValidationFloating",
+      "60": "FailedNoBlueprintItem",
+      "61": "FailedMissingPlayerBuildingPendingReservation",
+      "62": "FailedExceedMaxBuildingNumPerPlayer",
+      "63": "Success"
+    },
+    "EPalLogType": {
+      "80": "PartnerSkillExecute_LifeDrainPower_AttackUp",
+      "81": "PartnerSkillExecute_SearchDungeonGoal_Failed",
+      "82": "ObtainNote",
+      "83": "OutdoorBedNortice",
+      "84": "CannotSkipNightOnDay",
+      "85": "FullPalBox",
+      "86": "FireBaseCamp",
+      "87": "SupplyDropStart",
+      "88": "CompleteGuildLabResearch",
+      "89": "FriendshipRankUp_First",
+      "90": "FriendshipRankUp",
+      "91": "PalDoping",
+      "92": "SphereRecovery",
+      "93": "AlphaEggConversion"
+    },
+    "EPalPlayerPlatform": {
+      "5": "Epic"
+    },
+    "EPalBaseCampModuleType": {
+      "11": "ProductionSupply"
+    },
+    "EPalBossBattleHardUnlockCondition": {
+      "2": "DefeatSameBossHard",
+      "3": "DefeatSpecifiedBossDifficulty"
+    },
+    "EPalBossBattleCombatResult": {
+      "4": "Surrender"
+    },
+    "EPalBuildObjectTypeForUIDisplay": {
+      "50": "WeaponDisplay",
+      "51": "SphereDisplay",
+      "52": "PalEggDisplay"
+    },
+    "EPalAudioBus": {
+      "12": "CraneGame",
+      "13": "MAX"
+    },
+    "EPalMapObjectConcreteModelModuleType": {
+      "18": "ProductionSupplySource"
+    },
+    "EPalAllowConnectPlatform": {
+      "4": "Epic"
+    },
+    "EPalWorldHUDWidgetBlueprintType": {
+      "31": "FishingRodRequired",
+      "32": "MapObjectLabel"
+    },
+    "EPalUIRewardDisplayType": {
+      "8": "UnlockUltraMode"
+    },
+    "EPalItemOperationResult": {
+      "35": "FailedNotAllowedByCategoryFilter",
+      "36": "FailedNotAllowedByIndividualItemFilter",
+      "37": "FailedExcludedByQuickMoveExceptionList"
+    },
+    "EPalUIConvertItemRequestStartResponse": {
+      "6": "FailedProductionReservationDisabled",
+      "7": "FailedInvalidProductionReservationNum",
+      "8": "FailedInvalidProductionMode"
+    },
+    "EPalMapObjectCharacterTeamMissionIconTextureType": {
+      "10": "Training"
+    },
+    "EPalVisualEffectID": {
+      "57": "PassiveDanceStackBuff",
+      "58": "PassivePartnerSkillStartBuff",
+      "59": "PassiveHealTargetAttackUp",
+      "60": "PassiveSurviveFatalPowerUp",
+      "61": "DebugRefresh",
+      "62": "SwimTrail"
+    },
+    "EPalPassiveAddTriggerType": {
+      "17": null,
+      "32": "ActiveOtomoBattle"
+    },
+    "EPalAIActionType": {
+      "6": "SubCooperation"
+    },
+    "EPalCurrentActionNotifyType": {
+      "3": "ComboCancelCheck"
+    },
+    "EPalEggSpecialType": {
+      "3": "SpecialMutation"
+    },
+    "EPalWazaExecuteConditionType": {
+      "3": "CharacterImpState"
+    },
+    "EPalDropItemAreaType": {
+      "0": "None",
+      "1": "WorldTree"
+    }
+  }
+}

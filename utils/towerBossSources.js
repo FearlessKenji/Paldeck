@@ -15,10 +15,13 @@ function towerBossSources(itemData) {
 		for (const item of bossEntry.value.OneTimeRewards || []) {
 			rewards.push({ gameId: item.Key, difficulty: `Normal`, firstClear: true, quantity: `1`, probability: `100%` });
 		}
-		const hard = bossEntry.value.DifficultyParameter.find(entry => entry.key.endsWith(`::Hard`))?.value;
-		for (const item of hard?.SuccessItemList || []) {
-			rewards.push({ gameId: item.ItemName.Key, difficulty: `Hard`, firstClear: false,
-				quantity: item.Min === item.Max ? String(item.Min) : `${item.Min}–${item.Max}`, probability: `${item.Rate}%` });
+		const difficultyLabels = { Normal: `Normal`, Hard: `Hard`, Ultra: `Extreme` };
+		for (const { key, value } of bossEntry.value.DifficultyParameter) {
+			const difficulty = difficultyLabels[key.split(`::`).at(-1)];
+			for (const item of value.SuccessItemList || []) {
+				rewards.push({ gameId: item.ItemName.Key, difficulty, firstClear: false,
+					quantity: item.Min === item.Max ? String(item.Min) : `${item.Min}–${item.Max}`, probability: `${item.Rate}%` });
+			}
 		}
 		for (const reward of rewards) {
 			const item = byGameId.get(reward.gameId);
@@ -48,6 +51,7 @@ function applyTowerBossSources(itemData) {
 	for (const item of itemData.Items) {
 		const tower = decodedTowerBossSources[item.id];
 		if (!tower) {
+			removeObsoleteTowerSource(item.acquisition);
 			continue;
 		}
 		item.acquisition ||= { sources: [] };
@@ -59,8 +63,17 @@ function applyTowerBossSources(itemData) {
 			continue;
 		}
 		const current = item.acquisition.mapSources?.maps || [item.acquisition.mapSources].filter(Boolean);
+		const currentTowerMarkers = current.flatMap(panel => (panel.markers || [])
+			.filter(marker => marker.legendType === `Tower Boss`).map(marker => [panel.map, marker]));
+		const map = tower.map || `palpagos`;
+		const mapPath = `data/item-maps/${item.id}-tower-sources.png`;
+		// Preserve marker order when the renderer already has the same tower placements.
+		if (item.acquisition.map === mapPath &&
+			JSON.stringify(currentTowerMarkers) === JSON.stringify(markers.map(marker => [map, marker]))) {
+			continue;
+		}
 		const panels = current.map(withoutTowerMarkers).filter(panel => panel?.markers?.length);
-		panels.push({ map: tower.map || `palpagos`, markers });
+		panels.push({ map, markers });
 		const mergedPanels = [];
 		for (const panel of panels) {
 			const existing = mergedPanels.find(value => value.map === panel.map);
@@ -70,10 +83,26 @@ function applyTowerBossSources(itemData) {
 				mergedPanels.push(panel);
 			}
 		}
-		item.acquisition.map = `data/item-maps/${item.id}-tower-sources.png`;
+		item.acquisition.map = mapPath;
 		item.acquisition.mapSources = mergedPanels.length === 1 ? mergedPanels[0] : { maps: mergedPanels };
 	}
 	return itemData;
+}
+
+function removeObsoleteTowerSource(acquisition) {
+	if (!acquisition?.sources?.some(source => source.type === `Tower Boss`)) {
+		return;
+	}
+	acquisition.sources = acquisition.sources.filter(source => source.type !== `Tower Boss`);
+	const current = acquisition.mapSources?.maps || [acquisition.mapSources].filter(Boolean);
+	const panels = current.map(withoutTowerMarkers).filter(panel => panel?.markers?.length);
+	// The old image still shows the removed tower pin until the remaining map is rendered.
+	delete acquisition.map;
+	if (panels.length) {
+		acquisition.mapSources = panels.length === 1 ? panels[0] : { maps: panels };
+	} else {
+		delete acquisition.mapSources;
+	}
 }
 
 module.exports = { applyTowerBossSources, curatedTowerBossMarkers, towerBossSources };

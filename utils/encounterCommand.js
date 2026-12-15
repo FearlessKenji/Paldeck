@@ -14,6 +14,8 @@ function commandData(command) {
 		.addSubcommand(subcommand => subcommand.setName(`normal`).setDescription(`Get a Normal difficulty recommendation.`)
 			.addStringOption(option => option.setName(optionName).setDescription(`Encounter to prepare for.`).setAutocomplete(true).setRequired(true)))
 		.addSubcommand(subcommand => subcommand.setName(`hard`).setDescription(`Get a Hard, Ultra, or Master difficulty recommendation.`)
+			.addStringOption(option => option.setName(optionName).setDescription(`Encounter to prepare for.`).setAutocomplete(true).setRequired(true)))
+		.addSubcommand(subcommand => subcommand.setName(`extreme`).setDescription(`Get an Extreme difficulty recommendation.`)
 			.addStringOption(option => option.setName(optionName).setDescription(`Encounter to prepare for.`).setAutocomplete(true).setRequired(true)));
 }
 
@@ -29,8 +31,9 @@ function readinessText(variant) {
 		`Recommended player level: **${Math.min(variant.recommendedPlayerLevel || variant.recommendedPalLevel || variant.level, GAME_MAX_LEVEL)}**`,
 		`Recommended Pal level: **${Math.min(variant.recommendedPalLevel || variant.level, GAME_MAX_LEVEL)}**`,
 		`Elements: **${variant.elements.join(` / `)}**`,
-		`HP: **${derivedEncounterHp(variant).toLocaleString(`en-US`)} HP**`,
+		`${variant.difficultyLabel === `Extreme` ? `Estimated solo HP` : `HP`}: **${derivedEncounterHp(variant).toLocaleString(`en-US`)} HP**`,
 		`Durability: **${mitigation}**`,
+		...(variant.hpScaling?.length ? [`Multiplayer HP multipliers: ${variant.hpScaling.map(({ key, value }) => `${key}p ×${value}`).join(` · `)}`] : []),
 		...(variant.battleTimeLimit ? [`Time limit: **${Math.round(variant.battleTimeLimit / 60)} minutes**`] : []),
 	].join(`\n`);
 }
@@ -40,7 +43,7 @@ function partyFields(variant, difficulty) {
 		name: entry.role ? `${entry.pal} — ${entry.role}` : entry.pal,
 		value: entry.strategy ?
 			`${entry.strategy}\nPassives: ${entry.passives.join(`, `)}` :
-			(difficulty === `hard` ?
+			(difficulty !== `normal` ?
 				`Moves: ${entry.moves.join(`, `)}\nPassives: ${entry.passives.join(`, `)}` :
 				`Use its strongest available counter-type attacks; a specialized bred moveset is not required.\nHelpful passives, if available: ${entry.passives.join(`, `)}`),
 		inline: false,
@@ -75,7 +78,7 @@ function researchGuidance(variant) {
 }
 
 function strategyField(variant, difficulty, encounterKind) {
-	const palboxArmy = usesPalboxArmy(encounterKind, difficulty);
+	const palboxArmy = variant.palboxArmy || usesPalboxArmy(encounterKind, difficulty);
 	const lines = [foodGuidance(variant, difficulty, palboxArmy),
 		...(palboxArmy ? [researchGuidance(variant)] : []),
 		...(variant.teamGuidance || []), ...(variant.raidComposition || []), ...(variant.notes || [])];
@@ -95,7 +98,7 @@ function encounterTypeName(command, difficulty, encounterKind) {
 	if (encounterKind === `story`) {
 		return `Story Boss`;
 	}
-	if (encounterKind === `tower-raid` && difficulty === `hard`) {
+	if (encounterKind === `tower-raid` && difficulty !== `normal`) {
 		return `Tower Raid`;
 	}
 	return command === `tower` ? `Tower Boss` : `Raid Boss`;
@@ -105,7 +108,7 @@ function buildPayload(command, difficulty, encounter) {
 	const variant = encounter.variants[difficulty];
 	const difficultyLabel = difficultyName(variant, difficulty);
 	const typeLabel = encounterTypeName(command, difficulty, encounter.kind);
-	const towerPresentation = command === `tower` || (encounter.kind === `tower-raid` && difficulty === `hard`);
+	const towerPresentation = command === `tower` || (encounter.kind === `tower-raid` && difficulty !== `normal`) || encounter.kind === `story`;
 	const strategy = new EmbedBuilder()
 		.setColor(towerPresentation ? 0x38bdf8 : 0xa855f7)
 		.setTitle(`${encounter.name} — ${difficultyLabel}`)

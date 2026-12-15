@@ -232,8 +232,8 @@ function validateRegionalItemMaps(context, fixtures) {
 	const expectedBuildId = readJson(`data`, `itemAvailability.json`).game.buildId;
 	const locationClasses = Object.entries(locationData.classes || {});
 	assert(
-		locationData.buildId === expectedBuildId && locationData.packageFailures === 0 && locationClasses.length === 154 &&
-		locationClasses.reduce((count, [, actors]) => count + actors.length, 0) === 47515 &&
+		locationData.buildId === expectedBuildId && locationData.packageFailures === 0 && locationClasses.length === 152 &&
+		locationClasses.reduce((count, [, actors]) => count + actors.length, 0) === 46409 &&
 		locationData.classes.BP_PalMapObjectSpawner_Treasure_Element_SkyIsland_C.length === 8 &&
 		locationData.classes.BP_PalMapObjectSpawner_Treasure_WorldTree_C.length === 38,
 		`Installed location data should retain the complete build-keyed placed-actor extraction.`,
@@ -284,7 +284,7 @@ function validateTreasureMapLootCards(itemData) {
 	const treasureMapLoot = itemData.Items.filter(item => item.acquisition?.sources?.some(source => source.type === `Treasure Maps`));
 
 	assert(
-		treasureMapLoot.length === 245 && treasureMapLoot.every(item =>
+		treasureMapLoot.length === 241 && treasureMapLoot.every(item =>
 			item.acquisition.sources.find(source => source.type === `Treasure Maps`).entries.every(entry =>
 				/^(?:Common|Uncommon|Rare|Epic|Legendary) Treasure Map$/u.test(entry.location) &&
 				/^\d+(?:\.\d+)?%$/u.test(entry.probability)) &&

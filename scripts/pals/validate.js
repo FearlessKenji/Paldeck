@@ -9,7 +9,7 @@ const { eligibleMutationChildren, mutationChildrenForParents } = require(`../../
 const TRAILING_PARTNER_TECH_PATTERN = /\s+Technology\s+\d+\s*$/i;
 const PROJECT_ROOT = path.resolve(__dirname, `..`, `..`);
 const EXPECTED_PARTNER_SKILL_TITLES = {
-	Astralym: `This Pal's abilities are a mystery...`,
+	Astralym: `Anagenesis`,
 	Gorirat: `Full-Power Gorilla Mode`,
 	[`Kitsun Noct`]: `Gloomhowl`,
 	Leezpunk: `Too Cool to be Seen`,

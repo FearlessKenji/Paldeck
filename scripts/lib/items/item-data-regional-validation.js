@@ -95,8 +95,8 @@ function validateLegalChestData(itemData, problems) {
 
 function validateTreasureMapLoot(itemData, problems) {
 	const treasureMapLoot = itemData.Items.filter(item => item.acquisition?.sources?.some(source => source.type === `Treasure Maps`));
-	if (treasureMapLoot.length !== 245) {
-		problems.push(`Expected 245 local card records backed by current Treasure Map loot tables, found ${treasureMapLoot.length}.`);
+	if (treasureMapLoot.length !== 241) {
+		problems.push(`Expected 241 local card records backed by current Treasure Map loot tables, found ${treasureMapLoot.length}.`);
 	}
 	for (const item of treasureMapLoot) {
 		const entries = item.acquisition.sources.find(source => source.type === `Treasure Maps`).entries;

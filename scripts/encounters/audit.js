@@ -22,11 +22,11 @@ const ACTORS = {
 	"lily-lyleen": [`GYM_LilyQueen`, `GYM_LilyQueen_2`],
 	"marcus-faleris": [`GYM_Horus`, `GYM_Horus_2`],
 	"moon-lord": [`RAID_YakushimaBoss002`, `RAID_YakushimaBoss002_2`],
-	panthalus: [`BOSS_KingWhale`],
+	panthalus: [`BOSS_KingWhale`, null, `BOSS_KingWhale_2`],
 	"saya-selyne": [`GYM_MoonQueen`, `GYM_MoonQueen_2`],
 	"victor-shadowbeak": [`GYM_BlackGriffon`, `GYM_BlackGriffon_2`],
 	xenolord: [`RAID_DarkMechaDragon`, `RAID_DarkMechaDragon_2`],
-	"zenara-astralym": [`GYM_WorldTreeDragon`, `GYM_WorldTreeDragon_2`],
+	"zenara-astralym": [`GYM_WorldTreeDragon`, `GYM_WorldTreeDragon_2`, `GYM_WorldTreeDragon_3`],
 	"zoe-grizzbolt": [`GYM_ElecPanda`, `GYM_ElecPanda_2`],
 };
 const RAID_REWARD_ROWS = {
@@ -79,7 +79,8 @@ function compareTowerDefaults(encounter, difficulty, variant, problems) {
 		return;
 	}
 	const boss = gameBossData.bosses.find(entry => entry.key === `EPalBossType::${bossType}`)?.value;
-	const source = boss?.DifficultyParameter?.find(entry => entry.key.endsWith(`::${difficulty === `hard` ? `Hard` : `Normal`}`))?.value;
+	const gameDifficulty = { normal: `Normal`, hard: `Hard`, extreme: `Ultra` }[difficulty];
+	const source = boss?.DifficultyParameter?.find(entry => entry.key.endsWith(`::${gameDifficulty}`))?.value;
 	if (!source) {
 		problems.push(`${encounter.name} ${difficulty}: missing decoded boss-manager defaults.`);
 		return;
@@ -217,7 +218,7 @@ function audit(snapshot) {
 			problems.push(`${encounter.name}: missing map ${encounter.map}.`);
 		}
 		const actorIds = ACTORS[encounter.id] || [];
-		for (const [index, difficulty] of [`normal`, `hard`].entries()) {
+		for (const [index, difficulty] of [`normal`, `hard`, `extreme`].entries()) {
 			const variant = encounter.variants[difficulty];
 			if (!variant) {
 				continue;

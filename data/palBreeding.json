@@ -905,6 +905,54 @@
 			"parentA": "Elgrove",
 			"parentB": "Pierdon Cryst",
 			"child": "Elgrove Cryst"
+		},
+		{
+			"row": "260",
+			"parentA": "Beakon",
+			"parentB": "Mossanda",
+			"child": "Grizzbolt"
+		},
+		{
+			"row": "261",
+			"parentA": "Petallia",
+			"parentB": "Lullu",
+			"child": "Lyleen"
+		},
+		{
+			"row": "262",
+			"parentA": "Ragnahawk",
+			"parentB": "Frostplume",
+			"child": "Faleris"
+		},
+		{
+			"row": "263",
+			"parentA": "Quivern",
+			"parentB": "Azurmane",
+			"child": "Orserk"
+		},
+		{
+			"row": "264",
+			"parentA": "Maraith",
+			"parentB": "Silvegis",
+			"child": "Shadowbeak"
+		},
+		{
+			"row": "265",
+			"parentA": "Wistella",
+			"parentB": "Splatterina",
+			"child": "Selyne"
+		},
+		{
+			"row": "266",
+			"parentA": "Lapure",
+			"parentB": "Cryolinx",
+			"child": "Bastigor"
+		},
+		{
+			"row": "267",
+			"parentA": "Ophydia",
+			"parentB": "Eidrolon",
+			"child": "Shaolong"
 		}
 	]
 }

@@ -338,11 +338,11 @@ function validateCuratedEncounterPublication() {
 	const missingMaps = pals.filter(pal => !pal.hidden && pal.habitat === `data/maps/unknown-habitat.png`);
 	assert(missingMaps.length === 5 && missingMaps.every(pal => /Summoning altar|Raid\/Egg/iu.test(pal.spawnTime)));
 	const expectedFooters = {
-		Astralym: `Boss`, Dandilord: `Alpha Only`, Eidrolon: `Alpha/Dungeons`, "Katress Ignis": `Dungeons/Factions`, Panthalus: `Boss`, Silvance: `Alpha Only`,
+		Astralym: `Quest reward after defeating the World Tree Boss`, Dandilord: `Alpha Only`, Eidrolon: `Alpha/Dungeons`, "Katress Ignis": `Dungeons/Factions`, Panthalus: `Boss`, Silvance: `Alpha Only`,
 		Xenogard: `Meteorite Event`, Xenovader: `Meteorite Event/Factions`,
 	};
 	for (const [name, footer] of Object.entries(expectedFooters)) {
-		assert(pals.find(pal => pal.name === name)?.spawnTime === footer);
+		assert(pals.find(pal => pal.name === name)?.spawnTime === footer, `${name} should display ${footer} on its Pal card.`);
 	}
 	assert(!pals.some(pal => /Captured Cage/iu.test(pal.spawnTime)), `Pal footers must use the broader Factions label.`);
 	const curatedHabitats = curatedPalHabitats(pals);

@@ -28,11 +28,12 @@ function removeIndirectTreasureMapMarkers(itemData) {
 					chestSelectors.some(selector => !MAPPABLE_CHEST_SELECTORS.has(selector))) {
 					return false;
 				}
-				if (panel.map === `worldtree` && marker.type === `Anti-Air Turret`) {
-					movedToPalpagos.push(marker);
+				// Drop indirect loot pins before moving direct turret sources to Palpagos.
+				if (type === `Treasure Map` && !treasureMapItem) {
 					return false;
 				}
-				if (type === `Treasure Map` && !treasureMapItem) {
+				if (panel.map === `worldtree` && marker.type === `Anti-Air Turret`) {
+					movedToPalpagos.push(marker);
 					return false;
 				}
 				if (type === `Enemy Camp` && !hasEnemyCampSource) {
