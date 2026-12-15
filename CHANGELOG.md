@@ -7,7 +7,7 @@ Notable changes to Paldeck are documented here.
 - Read breeding flags and fixed combinations from the verified installed-game tables. Synchronized eight fixed pairings and refreshed breeding order for Palworld build `27199634`.
 - Updated Astralym's Pal card and companion learnset and corrected Celesdir and Celesdir Noct's Partner Skill descriptions.
 - Refreshed item recipes, legality, Treasure Map loot, and placed actor data for build `27199634`. Corrected Polapup Terra Saddle's rarity and prevented indirect Treasure Map markers from surviving item synchronization.
-- Updated SQLite encryption, scheduling, environment loading, archive, and lint dependencies, along with their compatible overrides.
+- Updated SQLite encryption, scheduling, environment loading, archive, and lint dependencies, and raised the `node-gyp` override to 13.2.0 so the patched `tar` release installs and builds cleanly.
 - Refreshed boss and encounter data, added Extreme lookup and per-encounter multiplayer HP scaling, and regenerated maps for changed tower rewards.
 - Added Side by Side catalog entries, verified Ancient Hatchery and Golden Chikipi odds, and refreshed the journal catalog from build `27199634`.
 - Added a build-verified v1.1 mapping repair and synchronized existing World Tree drop groups using the native row order and both sets of drop slots.
