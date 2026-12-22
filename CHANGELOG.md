@@ -2,6 +2,10 @@
 
 Notable changes to Paldeck are documented here.
 
+## Unreleased
+
+- Removed bot-host configuration details from the `v1.13.1` user-facing patch notes in `docs/patch-notes.md`.
+
 ## v1.13.1 - 2026-12-22 - Performance and Reliability Improvements
 
 - Linked the README's verified Palworld build reference to the checked-in item availability snapshot.
