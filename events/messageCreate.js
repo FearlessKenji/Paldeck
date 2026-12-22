@@ -1,10 +1,11 @@
 const { EmbedBuilder, Events } = require(`discord.js`);
 const config = require(`../config/configCheck.js`);
-const { Channels, Suggestions } = require(`../database/dbObjects.js`);
+const { Suggestions } = require(`../database/dbObjects.js`);
 const { warn } = require(`../utils/writeLog.js`);
 const { isBannedUser, messageBlockedSubject } = require(`../utils/botAccess.js`);
 const { isConfiguredOwner } = require(`../utils/configValues.js`);
 const { forwardDirectMessage, handleDmForwardReply } = require(`../utils/dmForwarding.js`);
+const { getSuggestionsChannelId } = require(`../utils/suggestionsChannel.js`);
 
 const MAX_EMBED_DESCRIPTION = 3500;
 const MAX_FIELD_VALUE = 1024;
@@ -146,9 +147,9 @@ async function handleGuildMessage(message) {
 		return;
 	}
 
-	const suggestionChannel = await Channels.findOne({ where: { name: `Suggestions` } });
+	const suggestionChannelId = await getSuggestionsChannelId();
 
-	if (!suggestionChannel || message.channelId !== suggestionChannel.id) {
+	if (!suggestionChannelId || message.channelId !== suggestionChannelId) {
 		return;
 	}
 

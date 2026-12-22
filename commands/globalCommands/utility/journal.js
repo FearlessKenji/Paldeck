@@ -3,6 +3,7 @@ const path = require(`node:path`);
 const { AttachmentBuilder, EmbedBuilder, MessageFlags, SlashCommandBuilder } = require(`discord.js`);
 const journalData = require(`../../../data/journalData.json`);
 const { resolvedItemData } = require(`../../../utils/itemData.js`);
+const { replyWithAttachmentSafety } = require(`../../../utils/interactionNavigation.js`);
 
 const JOURNALS = journalData.Journals;
 const JOURNAL_ITEMS = resolvedItemData().Items.filter(item => item.journalEntry);
@@ -59,6 +60,6 @@ module.exports = {
 			files.push(new AttachmentBuilder(mapPath, { name }));
 			embeds[0].setImage(`attachment://${name}`);
 		}
-		await interaction.reply({ embeds, files });
+		await replyWithAttachmentSafety(interaction, { embeds, files });
 	},
 };

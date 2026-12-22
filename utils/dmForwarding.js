@@ -8,18 +8,51 @@ const { warn } = require(`./writeLog.js`);
 
 const DM_FORWARD_CHANNEL_KEY = `dm_forward_channel_id`;
 const DISCORD_MESSAGE_LIMIT = 2000;
+const DM_CHANNEL_CACHE_TTL_MS = 60 * 1000;
+
+let dmChannelLoadedAt = 0;
+let dmChannelIdCache = null;
+let dmChannelLoadPromise = null;
+
+function invalidateDmForwardChannelCache() {
+	dmChannelLoadedAt = 0;
+	dmChannelIdCache = null;
+}
+
+for (const hookName of [`afterCreate`, `afterUpsert`, `afterDestroy`, `afterBulkCreate`, `afterBulkDestroy`, `afterUpdate`]) {
+	BotSettings.removeHook(hookName, `paldeckDmForwardCache`);
+	BotSettings.addHook(hookName, `paldeckDmForwardCache`, invalidateDmForwardChannelCache);
+}
 
 async function getDmForwardChannelId() {
-	const setting = await BotSettings.findByPk(DM_FORWARD_CHANNEL_KEY);
-	return setting?.value || null;
+	if (dmChannelLoadedAt && Date.now() - dmChannelLoadedAt < DM_CHANNEL_CACHE_TTL_MS) {
+		return dmChannelIdCache;
+	}
+
+	if (!dmChannelLoadPromise) {
+		dmChannelLoadPromise = BotSettings.findByPk(DM_FORWARD_CHANNEL_KEY).then(setting => {
+			dmChannelIdCache = setting?.value || null;
+			dmChannelLoadedAt = Date.now();
+			return dmChannelIdCache;
+		}).finally(() => {
+			dmChannelLoadPromise = null;
+		});
+	}
+
+	return dmChannelLoadPromise;
 }
 
 async function saveDmForwardChannelId(channelId) {
-	await BotSettings.upsert({ key: DM_FORWARD_CHANNEL_KEY, value: String(channelId) });
+	const normalized = String(channelId);
+	await BotSettings.upsert({ key: DM_FORWARD_CHANNEL_KEY, value: normalized });
+	dmChannelIdCache = normalized;
+	dmChannelLoadedAt = Date.now();
 }
 
 async function clearDmForwardChannelId() {
 	await BotSettings.destroy({ where: { key: DM_FORWARD_CHANNEL_KEY } });
+	dmChannelIdCache = null;
+	dmChannelLoadedAt = Date.now();
 }
 
 function senderName(author) {

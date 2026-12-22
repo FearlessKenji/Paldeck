@@ -8,7 +8,7 @@ const { resolvedItemData } = require(`../../../utils/itemData.js`);
 const { createItemSourceFilters } = require(`../../../utils/itemSourceFilters.js`);
 const { createItemVariantIndex, normalizeItemName, schematicFamilyName } = require(`../../../utils/itemVariants.js`);
 const { shouldHideItem } = require(`../../../utils/itemVisibility.js`);
-const { replaceInteractionMessage } = require(`../../../utils/interactionNavigation.js`);
+const { replaceInteractionMessage, replyWithAttachmentSafety } = require(`../../../utils/interactionNavigation.js`);
 const paldeck = require(`./paldeck.js`);
 
 const ITEMS = resolvedItemData().Items;
@@ -17,7 +17,9 @@ const SEARCHABLE_ITEMS = ITEMS.filter(item => !shouldHideItem(item));
 const ITEM_VARIANTS = createItemVariantIndex(SEARCHABLE_ITEMS);
 const SOURCE_FILTERS = createItemSourceFilters(palData.Pals.filter(pal => !pal.hidden));
 const SOURCE_FILTERS_BY_NAME = new Map(SOURCE_FILTERS.map(filter => [normalizeItemName(filter.label), filter]));
+const SOURCE_ITEMS_CACHE = new Map();
 const SOURCE_SEARCHES = new Map();
+const MAX_SOURCE_SEARCHES = 500;
 const SOURCE_RESULTS_PER_PAGE = 20;
 const SOURCE_SEARCH_TTL_MS = 15 * 60 * 1000;
 const UNAUTHORIZED_CONTROL_MESSAGE = `I'm not your button, pal!`;
@@ -29,22 +31,36 @@ function uniqueAutocompleteItems() {
 		const key = normalizeItemName(displayName);
 		const current = itemsByName.get(key);
 		if (!current || item.rarityRank < current.rarityRank) {
-			itemsByName.set(key, { displayName, item });
+			itemsByName.set(key, {
+				choice: { name: displayName, value: displayName },
+				item,
+				normalizedName: key,
+			});
 		}
 	}
 	return [...itemsByName.values()];
 }
 
+const AUTOCOMPLETE_ITEMS = uniqueAutocompleteItems();
+const AUTOCOMPLETE_SOURCES = SOURCE_FILTERS.map(filter => ({
+	choice: { name: filter.label, value: filter.label },
+	normalizedLabel: normalizeItemName(filter.label),
+}));
+
 function itemAutocompleteChoices(input) {
 	const needle = normalizeItemName(input);
-	return uniqueAutocompleteItems().filter(entry => normalizeItemName(entry.displayName).includes(needle)).slice(0, 25)
-		.map(entry => ({ name: entry.displayName, value: entry.displayName }));
+	return AUTOCOMPLETE_ITEMS
+		.filter(entry => entry.normalizedName.includes(needle))
+		.slice(0, 25)
+		.map(entry => entry.choice);
 }
 
 function sourceAutocompleteChoices(input) {
 	const needle = normalizeItemName(input);
-	return SOURCE_FILTERS.filter(filter => normalizeItemName(filter.label).includes(needle)).slice(0, 25)
-		.map(filter => ({ name: filter.label, value: filter.label }));
+	return AUTOCOMPLETE_SOURCES
+		.filter(entry => entry.normalizedLabel.includes(needle))
+		.slice(0, 25)
+		.map(entry => entry.choice);
 }
 
 function rarityAutocompleteChoices(name, input) {
@@ -77,14 +93,28 @@ function sourceSearchPayload(state, requestedPage) {
 	return { embeds: [embed], components: rows, files: [] };
 }
 
+function evictOldestSourceSearch() {
+	const oldestKey = SOURCE_SEARCHES.keys().next().value;
+	if (!oldestKey) {
+		return;
+	}
+	const oldest = SOURCE_SEARCHES.get(oldestKey);
+	clearTimeout(oldest?.timeout);
+	SOURCE_SEARCHES.delete(oldestKey);
+}
+
 function storeSourceSearch(ownerId, source, items) {
-	const id = crypto.randomUUID();
-	const state = { id, ownerId, source, items };
-	SOURCE_SEARCHES.set(id, state);
+	if (SOURCE_SEARCHES.size >= MAX_SOURCE_SEARCHES) {
+		evictOldestSourceSearch();
+	}
+	// Compact 12-character IDs keep button customIds comfortably within Discord's 100-character limit.
+	const id = crypto.randomBytes(9).toString(`base64url`);
 	const timeout = setTimeout(() => SOURCE_SEARCHES.delete(id), SOURCE_SEARCH_TTL_MS);
 	if (typeof timeout.unref === `function`) {
 		timeout.unref();
 	}
+	const state = { id, ownerId, source, items, timeout };
+	SOURCE_SEARCHES.set(id, state);
 	return state;
 }
 
@@ -181,8 +211,12 @@ module.exports = {
 				await interaction.reply({ content: `Choose a source from autocomplete.`, flags: MessageFlags.Ephemeral });
 				return;
 			}
-			const items = SEARCHABLE_ITEMS.filter(filter.matches)
-				.sort((left, right) => left.name.localeCompare(right.name) || left.rarityRank - right.rarityRank);
+			let items = SOURCE_ITEMS_CACHE.get(filter.label);
+			if (!items) {
+				items = SEARCHABLE_ITEMS.filter(filter.matches)
+					.sort((left, right) => left.name.localeCompare(right.name) || left.rarityRank - right.rarityRank);
+				SOURCE_ITEMS_CACHE.set(filter.label, items);
+			}
 			await interaction.reply(sourceSearchPayload(storeSourceSearch(interaction.user.id, filter.label, items), 0));
 			return;
 		}
@@ -192,7 +226,7 @@ module.exports = {
 			await interaction.reply({ content: message, flags: MessageFlags.Ephemeral });
 			return;
 		}
-		await interaction.reply(paldeck.buildItemResponse(item, null, interaction.user.id));
+		await replyWithAttachmentSafety(interaction, paldeck.buildItemResponse(item, null, interaction.user.id));
 	},
 
 	async handleButton(interaction) {

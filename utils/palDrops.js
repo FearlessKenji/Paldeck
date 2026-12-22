@@ -15,6 +15,21 @@ function uniqueSorted(values) {
 
 const itemFile = resolvedItemData();
 const itemsByName = new Map(itemFile.Items.map(item => [normalize(item.name), item]));
+const structuredDropsByPal = new Map();
+for (const item of itemFile.Items) {
+	for (const drop of item.droppedBy || []) {
+		const key = normalize(drop.pal);
+		const entries = structuredDropsByPal.get(key) || [];
+		entries.push({
+			itemName: item.name,
+			level: drop.level,
+			probability: drop.probability,
+			quantity: drop.quantity,
+			variant: drop.variant,
+		});
+		structuredDropsByPal.set(key, entries);
+	}
+}
 const encountersByPal = new Map();
 for (const encounter of encounterFile.Encounters) {
 	const key = normalize(encounter.pal);
@@ -59,8 +74,7 @@ function autocompleteDropValues(pal) {
 }
 
 function distinctPalDrops(pal) {
-	const structured = itemFile.Items.filter(item =>
-		(item.droppedBy || []).some(drop => normalize(drop.pal) === normalize(pal.name))).map(item => item.name);
+	const structured = (structuredDropsByPal.get(normalize(pal.name)) || []).map(entry => entry.itemName);
 	return uniqueSorted([...splitValues(pal.drops), ...worldTreeDropValues(pal), ...encounterDropValues(pal), ...structured]);
 }
 
@@ -96,17 +110,12 @@ function mergeStoryBossDrops(groups, bossLevel) {
 
 function structuredPalDrops(pal) {
 	const groups = new Map();
-	for (const item of itemFile.Items) {
-		for (const drop of item.droppedBy || []) {
-			if (normalize(drop.pal) !== normalize(pal.name)) {
-				continue;
-			}
-			const label = drop.variant || `Normal`;
-			const key = `${label}\0${drop.level || ``}`;
-			const group = groups.get(key) || { label, level: drop.level, drops: [] };
-			group.drops.push({ item: item.name, probability: drop.probability, quantity: drop.quantity });
-			groups.set(key, group);
-		}
+	for (const drop of structuredDropsByPal.get(normalize(pal.name)) || []) {
+		const label = drop.variant || `Normal`;
+		const key = `${label}\0${drop.level || ``}`;
+		const group = groups.get(key) || { label, level: drop.level, drops: [] };
+		group.drops.push({ item: drop.itemName, probability: drop.probability, quantity: drop.quantity });
+		groups.set(key, group);
 	}
 	const bossLevel = WORLD_TREE_BOSS_LEVELS.get(normalize(pal.name));
 	if (bossLevel) {
@@ -136,15 +145,30 @@ function comparePalDrops(first, second) {
 	return first.item.localeCompare(second.item, `en`, { sensitivity: `base` });
 }
 
+function joinLinesWithinLimit(lines, limit = 1024) {
+	const output = [];
+	let length = 0;
+	for (const line of lines) {
+		const addition = output.length ? line.length + 1 : line.length;
+		if (length + addition > limit) {
+			break;
+		}
+		output.push(line);
+		length += addition;
+	}
+	return output.join(`\n`) || lines[0]?.slice(0, limit) || `None`;
+}
+
 function palDropFields(pal) {
 	const groups = structuredPalDrops(pal);
 	if (!groups.length) {
-		return [{ name: `Pal Drops:`, value: splitValues(pal.drops).map(item => `• ${item}`).join(`\n`) || `None` }];
+		return [{ name: `Pal Drops:`, value: joinLinesWithinLimit(splitValues(pal.drops).map(item => `• ${item}`)) }];
 	}
 	return groups.map(group => {
 		const context = ` — ${group.label}${group.level ? `: Lvl ${group.level}` : ``}${group.variant ? ` (${group.variant})` : ``}`;
-		return { name: `Pal Drops${context}`, value: [...group.drops].sort(comparePalDrops)
-			.map(drop => `• ${drop.item} ×${drop.quantity}: ${drop.probability}`).join(`\n`).slice(0, 1024) };
+		const lines = [...group.drops].sort(comparePalDrops)
+			.map(drop => `• ${drop.item} ×${drop.quantity}: ${drop.probability}`);
+		return { name: `Pal Drops${context}`, value: joinLinesWithinLimit(lines) };
 	});
 }
 

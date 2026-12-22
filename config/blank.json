@@ -1,4 +1,5 @@
 {
 	"botOwner": "(REQUIRED)",
-	"guildId": "(REQUIRED)"
+	"guildId": "(REQUIRED)",
+	"suggestionsChannelId": ""
 }

@@ -1,5 +1,21 @@
 const { SlashCommandBuilder, EmbedBuilder, MessageFlags } = require(`discord.js`);
-const { Channels, Suggestions } = require(`../../../database/dbObjects.js`);
+const { Suggestions } = require(`../../../database/dbObjects.js`);
+const { getSuggestionsChannelId } = require(`../../../utils/suggestionsChannel.js`);
+const { error } = require(`../../../utils/writeLog.js`);
+
+function buildSuggestionEmbed(interaction, savedSuggestion, idea) {
+	const sourceParts = [
+		interaction.guild?.name ? `Server: ${interaction.guild.name}` : null,
+		interaction.channel?.name ? `Channel: #${interaction.channel.name}` : null,
+	].filter(Boolean);
+
+	return new EmbedBuilder()
+		.setAuthor({ name: `Suggestion number ${savedSuggestion.id}` })
+		.setColor([255, 255, 255])
+		.setTitle(`${interaction.user.username}'s suggestion:`)
+		.setDescription(idea)
+		.setFooter({ text: sourceParts.join(` | `) || `Direct message or unknown source` });
+}
 
 module.exports = {
 	data: new SlashCommandBuilder()
@@ -16,16 +32,16 @@ module.exports = {
 		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 
 		const idea = interaction.options.getString(`idea`);
-		const suggestionChannel = await Channels.findOne({ where: { name: `Suggestions` } });
+		const suggestionChannelId = await getSuggestionsChannelId();
 
-		if (!suggestionChannel) {
+		if (!suggestionChannelId) {
 			await interaction.editReply(`Suggestions are not configured yet.`);
 			return;
 		}
 
-		const channel = await interaction.client.channels.fetch(suggestionChannel.id).catch(() => null);
+		const channel = await interaction.client.channels.fetch(suggestionChannelId).catch(() => null);
 
-		if (!channel?.isTextBased()) {
+		if (!channel?.isTextBased?.() || typeof channel.send !== `function`) {
 			await interaction.editReply(`The suggestions channel could not be found.`);
 			return;
 		}
@@ -41,17 +57,7 @@ module.exports = {
 			accepted: false,
 		});
 
-		const sourceParts = [
-			interaction.guild?.name ? `Server: ${interaction.guild.name}` : null,
-			interaction.channel?.name ? `Channel: #${interaction.channel.name}` : null,
-		].filter(Boolean);
-
-		const suggestion = new EmbedBuilder()
-			.setAuthor({ name: `Suggestion number ${savedSuggestion.id}` })
-			.setColor([255, 255, 255])
-			.setTitle(`${interaction.user.username}'s suggestion:`)
-			.setDescription(idea)
-			.setFooter({ text: sourceParts.join(` | `) || `Direct message or unknown source` });
+		const suggestion = buildSuggestionEmbed(interaction, savedSuggestion, idea);
 
 		try {
 			const message = await channel.send({ embeds: [suggestion] });
@@ -59,8 +65,9 @@ module.exports = {
 			await savedSuggestion.update({ suggestion_id: message.id });
 			await interaction.editReply(`Suggestion sent!`);
 		} catch (err) {
-			await savedSuggestion.destroy();
-			throw err;
+			await savedSuggestion.destroy().catch(() => null);
+			error(`Failed to post suggestion ${savedSuggestion.id} to channel ${suggestionChannelId}.`, err);
+			await interaction.editReply(`I could not deliver your suggestion right now. Please try again later.`);
 		}
 	},
 };

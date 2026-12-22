@@ -6,9 +6,31 @@ const {
 const config = require(`../../../config/configCheck.js`);
 const { broadcastLatestPatchNotes } = require(`../../../utils/announcements.js`);
 const { isConfiguredOwner } = require(`../../../utils/configValues.js`);
-const { error: logError, info } = require(`../../../utils/writeLog.js`);
+const { error: logError, info, warn } = require(`../../../utils/writeLog.js`);
 
 const RESULT_MESSAGE_LIMIT = 1900;
+const EXPIRED_TOKEN_CODES = new Set([10062, 50027]);
+
+function isExpiredTokenError(err) {
+	return EXPIRED_TOKEN_CODES.has(err?.code) || EXPIRED_TOKEN_CODES.has(err?.rawError?.code);
+}
+
+async function deliverBroadcastSummary(interaction, resultMessages) {
+	try {
+		await interaction.editReply({ content: resultMessages[0] });
+		for (const content of resultMessages.slice(1)) {
+			await interaction.followUp({ content, flags: MessageFlags.Ephemeral });
+		}
+	} catch (err) {
+		if (!isExpiredTokenError(err)) {
+			throw err;
+		}
+		warn(`Patch-note broadcast interaction token expired before reporting the summary; attempting DM fallback.`);
+		for (const content of resultMessages) {
+			await interaction.user.send({ content }).catch(() => null);
+		}
+	}
+}
 
 function appendResultText(messages, text) {
 	let remaining = text;
@@ -111,13 +133,10 @@ module.exports = {
 
 			const resultMessages = summarizeResults(results);
 
-			await interaction.editReply({ content: resultMessages[0] });
-			for (const content of resultMessages.slice(1)) {
-				await interaction.followUp({ content, flags: MessageFlags.Ephemeral });
-			}
+			await deliverBroadcastSummary(interaction, resultMessages);
 		} catch (err) {
 			logError(`Failed to broadcast patch notes:`, err);
-			await interaction.editReply({ content: `Failed to broadcast patch notes: ${err.message}` });
+			await interaction.editReply({ content: `Failed to broadcast patch notes: ${err.message}` }).catch(() => null);
 		}
 	},
 };

@@ -17,10 +17,24 @@ const { buildBackToPalButton } = require(`../../../utils/palDrops.js`);
 
 const PAGE_SIZE = 10;
 const LIST_TTL_MS = 15 * 60 * 1000;
+const MAX_CACHED_LISTS = 500;
 const calculator = createBreedingCalculator(palFile, breedingFile);
 const PAL_COLORS = palFile.Colors?.[0] || {};
 const PAL_DATA_BY_NAME = new Map(palFile.Pals.map(pal => [normalizeBreedingName(pal.name), pal]));
 const listCache = new Map();
+
+function buildAutocompleteIndex(pals) {
+	return pals.map(pal => {
+		const choice = { name: pal.name.slice(0, 100), value: pal.name };
+		return {
+			choice,
+			searchText: normalizeBreedingName(`${choice.name} ${choice.value}`),
+		};
+	});
+}
+
+const AUTOCOMPLETE_PARENTS = buildAutocompleteIndex(calculator.parentPals);
+const AUTOCOMPLETE_CHILDREN = buildAutocompleteIndex(calculator.childPals);
 
 function formatPalLabel(pal) {
 	return pal.name;
@@ -79,12 +93,7 @@ function formatPartnerLine(entry) {
 }
 
 function getAutocompleteChoices(optionName) {
-	const pals = optionName === `child` ? calculator.childPals : calculator.parentPals;
-
-	return pals.map(pal => ({
-		name: pal.name.slice(0, 100),
-		value: pal.name,
-	}));
+	return optionName === `child` ? AUTOCOMPLETE_CHILDREN : AUTOCOMPLETE_PARENTS;
 }
 
 function buildResultEmbed(result) {
@@ -198,8 +207,22 @@ function buildListComponents(listId, page, totalPages, state) {
 	return rows;
 }
 
+function evictOldestList() {
+	const oldestKey = listCache.keys().next().value;
+	if (!oldestKey) {
+		return;
+	}
+	const oldest = listCache.get(oldestKey);
+	clearTimeout(oldest?.timeout);
+	listCache.delete(oldestKey);
+}
+
 function storeList(userId, state) {
-	const listId = crypto.randomUUID();
+	if (listCache.size >= MAX_CACHED_LISTS) {
+		evictOldestList();
+	}
+	// Compact 12-character IDs keep long-named Pal mutation buttons within Discord's 100-character custom_id cap.
+	const listId = crypto.randomBytes(9).toString(`base64url`);
 	const expiresAt = Date.now() + LIST_TTL_MS;
 	const timeout = setTimeout(() => listCache.delete(listId), LIST_TTL_MS);
 
@@ -210,6 +233,7 @@ function storeList(userId, state) {
 	listCache.set(listId, {
 		...state,
 		expiresAt,
+		timeout,
 		userId,
 	});
 
@@ -351,9 +375,17 @@ async function handleMutationResultBack(interaction) {
 
 async function handleMutationListBack(interaction) {
 	const [, , originalListId, originalPage, ownerId] = interaction.customId.split(`:`);
+	if (ownerId !== interaction.user.id) {
+		await interaction.reply({ content: `I'm not your button, pal!`, flags: MessageFlags.Ephemeral });
+		return;
+	}
 	const originalState = getList(originalListId);
-	if (!originalState || ownerId !== interaction.user.id || originalState.userId !== interaction.user.id) {
+	if (!originalState) {
 		await interaction.reply({ content: `This breeding list has expired. Run the command again.`, flags: MessageFlags.Ephemeral });
+		return;
+	}
+	if (originalState.userId !== interaction.user.id) {
+		await interaction.reply({ content: `I'm not your button, pal!`, flags: MessageFlags.Ephemeral });
 		return;
 	}
 	const totalPages = getTotalPages(originalState.lines);
@@ -383,8 +415,16 @@ async function handleListPage(interaction, listId, rawPage) {
 }
 
 async function handleMutationParentsButton(interaction, { childName, ownerId, sourceListId, sourcePage }) {
+	if (ownerId !== interaction.user.id) {
+		await interaction.reply({ content: `I'm not your button, pal!`, flags: MessageFlags.Ephemeral });
+		return;
+	}
 	const sourceState = getList(sourceListId);
-	if (ownerId !== interaction.user.id || !sourceState || sourceState.userId !== interaction.user.id) {
+	if (!sourceState) {
+		await interaction.reply({ content: `This breeding list has expired. Run the command again.`, flags: MessageFlags.Ephemeral });
+		return;
+	}
+	if (sourceState.userId !== interaction.user.id) {
 		await interaction.reply({ content: `I'm not your button, pal!`, flags: MessageFlags.Ephemeral });
 		return;
 	}
@@ -449,8 +489,9 @@ module.exports = {
 		const focusedOption = interaction.options.getFocused(true);
 		const focusedValue = normalizeBreedingName(focusedOption.value);
 		const filtered = getAutocompleteChoices(focusedOption.name)
-			.filter(choice => normalizeBreedingName(`${choice.name} ${choice.value}`).includes(focusedValue))
-			.slice(0, 25);
+			.filter(entry => entry.searchText.includes(focusedValue))
+			.slice(0, 25)
+			.map(entry => entry.choice);
 
 		await interaction.respond(filtered);
 	},

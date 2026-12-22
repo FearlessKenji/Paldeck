@@ -162,6 +162,9 @@ async function validateBotRestrictions() {
 		await BannedUsers.destroy({ where: { user_id: banCommandTargetId } });
 		await JoinedServers.destroy({ where: { guild_id: guildId } });
 	}
+
+	const { isBannedUser } = require(resolveProject(`utils`, `botAccess.js`));
+	assert(!await isBannedUser(bannedUserId), `Removing a ban record should invalidate the in-memory restriction cache immediately.`);
 }
 
 async function validateSearchSessionCleanup() {

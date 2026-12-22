@@ -2,13 +2,14 @@
 // or SQLCipher driver during module initialization.
 require(`./config/configCheck.js`);
 
-const { Client, Collection, GatewayIntentBits, ActivityType, Events, Partials } = require(`discord.js`);
+const { Client, Collection, GatewayIntentBits, ActivityType, Events, Options, Partials } = require(`discord.js`);
 const { initCrashHandlers, startLogCleanup, stopLogCleanup, warn, info, error } = require(`./utils/writeLog.js`);
 const { CronJob } = require(`cron`);
 const path = require(`node:path`);
 const fs = require(`node:fs`);
 const { loadCommandCollection } = require(`./utils/commandLoader.js`);
 const { dbInit } = require(`./database/dbInit.js`);
+const { sequelize } = require(`./database/dbObjects.js`);
 const {
 	cleanupExpiredSearchSessions,
 	startSearchSessionCleanup,
@@ -18,10 +19,30 @@ const {
 initCrashHandlers();
 startLogCleanup({ runImmediately: true });
 
-// Create a new client instance
+// Create a new client instance with bounded caches so long-running memory stays flat across servers.
 const client = new Client({
 	intents: [GatewayIntentBits.DirectMessages, GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages],
+	makeCache: Options.cacheWithLimits({
+		...Options.DefaultMakeCacheSettings,
+		MessageManager: 10,
+	}),
 	partials: [Partials.Channel],
+	sweepers: {
+		...Options.DefaultSweeperSettings,
+		messages: {
+			interval: 1800,
+			lifetime: 900,
+		},
+	},
+});
+
+// Prevent unhandled Discord gateway or shard errors from terminating the process.
+client.on(Events.Error, err => {
+	error(`Discord client error.`, err);
+});
+
+client.on(Events.ShardError, (err, shardId) => {
+	error(`Discord shard ${shardId} encountered an error.`, err);
 });
 
 client.commands = new Collection();
@@ -69,8 +90,9 @@ client.once(Events.ClientReady, () => {
 });
 
 let shuttingDown = false;
+const SHUTDOWN_TIMEOUT_MS = 8000;
 
-function shutdown() {
+async function shutdown() {
 	if (shuttingDown) {
 		return;
 	}
@@ -80,8 +102,22 @@ function shutdown() {
 	updateStatus.stop();
 	stopLogCleanup();
 	stopSearchSessionCleanup();
-	client.destroy();
-	process.exit(0);
+
+	// Ensure PM2 restarts cannot hang indefinitely if a socket or database close stalls.
+	const forceExitTimer = setTimeout(() => process.exit(0), SHUTDOWN_TIMEOUT_MS);
+	if (typeof forceExitTimer.unref === `function`) {
+		forceExitTimer.unref();
+	}
+
+	try {
+		await client.destroy();
+		await sequelize.close();
+	} catch (err) {
+		error(`Error during graceful shutdown.`, err);
+	} finally {
+		clearTimeout(forceExitTimer);
+		process.exit(0);
+	}
 }
 
 async function start() {
@@ -95,7 +131,8 @@ async function start() {
 		updateStatus.stop();
 		stopLogCleanup();
 		stopSearchSessionCleanup();
-		client.destroy();
+		await client.destroy().catch(() => null);
+		await sequelize.close().catch(() => null);
 		process.exit(1);
 	}
 }

@@ -12,12 +12,11 @@ const crypto = require(`node:crypto`);
 const path = require(`node:path`);
 const { createItemCards } = require(`../../../utils/itemCards.js`);
 const { SearchSessions } = require(`../../../database/dbObjects.js`);
-const { cleanupExpiredSearchSessions } = require(`../../../utils/searchSessions.js`);
 const palFile = require(`../../../data/palData.json`);
 const { resolvedItemData } = require(`../../../utils/itemData.js`);
 const { createItemVariantIndex } = require(`../../../utils/itemVariants.js`);
 const { getPalColor } = require(`../../../utils/palColors.js`);
-const { replaceInteractionMessage } = require(`../../../utils/interactionNavigation.js`);
+const { replaceInteractionMessage, replyWithAttachmentSafety } = require(`../../../utils/interactionNavigation.js`);
 const { buildLearnedMovesButton, showLearnedMoves } = require(`../../../utils/palMoves.js`);
 const {
 	autocompleteDropValues,
@@ -37,6 +36,7 @@ const PAL_COLORS = palFile.Colors?.[0] || {};
 const PROJECT_ROOT = path.resolve(__dirname, `..`, `..`, `..`);
 const RESULTS_PER_PAGE = 25;
 const SEARCH_TTL_MS = 15 * 60 * 1000;
+const MAX_CACHED_SEARCHES = 500;
 const searchCache = new Map();
 const itemFile = resolvedItemData();
 const ITEMS_BY_ID = new Map(itemFile.Items.map(item => [item.id, item]));
@@ -63,7 +63,37 @@ const RARITY_CHOICES = [
 	{ name: `Legendary`, value: `Legendary` },
 ];
 
-const palByNumber = number => PALS.find(pal => normalizeNumber(pal.number) === normalizeNumber(number));
+const normalizeText = value => String(value || ``).trim().toLowerCase();
+
+function normalizeNumber(value) {
+	const trimmed = String(value || ``).trim();
+	const match = trimmed.match(/^(\d+)([a-z])?$/i);
+
+	if (!match) {
+		return trimmed.toLowerCase();
+	}
+
+	return `${match[1].padStart(3, `0`)}${(match[2] || ``).toLowerCase()}`;
+}
+
+const PALS_BY_NAME = new Map(PALS.map(pal => [normalizeText(pal.name), pal]));
+const PALS_BY_ALIAS = new Map();
+const PALS_BY_NUMBER = new Map();
+
+for (const pal of PALS) {
+	for (const alias of [pal.name, ...(pal.aliases || [])]) {
+		const key = normalizeText(alias);
+		if (!PALS_BY_ALIAS.has(key)) {
+			PALS_BY_ALIAS.set(key, pal);
+		}
+	}
+	const normalizedNum = normalizeNumber(pal.number);
+	const bucket = PALS_BY_NUMBER.get(normalizedNum) || [];
+	bucket.push(pal);
+	PALS_BY_NUMBER.set(normalizedNum, bucket);
+}
+
+const palByNumber = number => PALS_BY_NUMBER.get(normalizeNumber(number))?.[0] || null;
 
 const AUTOCOMPLETE_CHOICES = {
 	name: uniqueSorted(PALS.flatMap(pal => [pal.name, ...(pal.aliases || [])])),
@@ -71,8 +101,6 @@ const AUTOCOMPLETE_CHOICES = {
 	drops: uniqueSorted(PALS.flatMap(autocompleteDropValues)),
 	farmable: uniqueSorted(PALS.flatMap(farmableValues)),
 };
-
-const normalizeText = value => String(value || ``).trim().toLowerCase();
 
 function autocompleteChoices(optionName, input) {
 	const choices = AUTOCOMPLETE_CHOICES[optionName] || [];
@@ -102,17 +130,6 @@ function autocompleteChoices(optionName, input) {
 		})
 		.filter(choice => choice.value.length <= 100)
 		.slice(0, 25);
-}
-
-function normalizeNumber(value) {
-	const trimmed = String(value || ``).trim();
-	const match = trimmed.match(/^(\d+)([a-z])?$/i);
-
-	if (!match) {
-		return trimmed.toLowerCase();
-	}
-
-	return `${match[1].padStart(3, `0`)}${(match[2] || ``).toLowerCase()}`;
 }
 
 function getRarity(pal) {
@@ -348,11 +365,10 @@ function findSearchResults(criteria) {
 }
 
 function droppingPalResults(item) {
-	const palsByName = new Map(PALS.map(pal => [normalizeText(pal.name), pal]));
 	const seen = new Set();
 	const results = [];
 	for (const drop of item.droppedBy || []) {
-		const pal = palsByName.get(normalizeText(drop.pal));
+		const pal = PALS_BY_NAME.get(normalizeText(drop.pal));
 		const variant = String(drop.variant || ``).trim();
 		const key = `${normalizeText(drop.pal)}\0${normalizeText(variant)}`;
 		if (!pal || seen.has(key)) {
@@ -465,18 +481,29 @@ function buildSearchComponents({ searchId, page, totalPages, originPalNumber = n
 	return rows;
 }
 
-async function storeSearch({ userId, criteria, results, originPalNumber = null, originItemId = null, ownerId = null }) {
-	const searchId = crypto.randomUUID();
-	const expiresAt = Date.now() + SEARCH_TTL_MS;
-	const state = { userId, criteria, results, expiresAt, originPalNumber, originItemId, ownerId };
-	const timeout = setTimeout(() => searchCache.delete(searchId), SEARCH_TTL_MS);
+function cacheSearchState(searchId, state, ttlMs) {
+	if (searchCache.size >= MAX_CACHED_SEARCHES) {
+		const oldestKey = searchCache.keys().next().value;
+		const oldest = oldestKey ? searchCache.get(oldestKey) : null;
+		clearTimeout(oldest?.timeout);
+		searchCache.delete(oldestKey);
+	}
+
+	const timeout = setTimeout(() => searchCache.delete(searchId), Math.max(ttlMs, 1));
 
 	if (typeof timeout.unref === `function`) {
 		timeout.unref();
 	}
 
-	searchCache.set(searchId, state);
-	await cleanupExpiredSearchSessions();
+	searchCache.set(searchId, { ...state, timeout });
+}
+
+async function storeSearch({ userId, criteria, results, originPalNumber = null, originItemId = null, ownerId = null }) {
+	const searchId = crypto.randomBytes(9).toString(`base64url`);
+	const expiresAt = Date.now() + SEARCH_TTL_MS;
+	const state = { userId, criteria, results, expiresAt, originPalNumber, originItemId, ownerId };
+
+	cacheSearchState(searchId, state, SEARCH_TTL_MS);
 	await SearchSessions.create({
 		search_id: searchId,
 		user_id: userId,
@@ -492,6 +519,11 @@ async function getSearch(searchId) {
 	const cachedState = searchCache.get(searchId);
 
 	if (cachedState) {
+		if (cachedState.expiresAt <= Date.now()) {
+			clearTimeout(cachedState.timeout);
+			searchCache.delete(searchId);
+			return null;
+		}
 		return cachedState;
 	}
 
@@ -512,16 +544,7 @@ async function getSearch(searchId) {
 		results: JSON.parse(savedState.results),
 		expiresAt: savedState.expires_at,
 	};
-	const timeout = setTimeout(
-		() => searchCache.delete(searchId),
-		Math.max(savedState.expires_at - Date.now(), 1),
-	);
-
-	if (typeof timeout.unref === `function`) {
-		timeout.unref();
-	}
-
-	searchCache.set(searchId, state);
+	cacheSearchState(searchId, state, savedState.expires_at - Date.now());
 
 	return state;
 }
@@ -588,22 +611,20 @@ module.exports = {
 
 		if (subcommand === `name`) {
 			const palName = interaction.options.getString(`name`);
-			const normalizedName = normalizeText(palName);
-			const pal = PALS.find(palData => [palData.name, ...(palData.aliases || [])]
-				.some(name => normalizeText(name) === normalizedName));
+			const pal = PALS_BY_ALIAS.get(normalizeText(palName));
 
 			if (!pal) {
 				await interaction.reply({ content: `Nothing found.`, flags: MessageFlags.Ephemeral });
 				return;
 			}
 
-			await interaction.reply(buildPalResponse(pal, interaction.user.id));
+			await replyWithAttachmentSafety(interaction, buildPalResponse(pal, interaction.user.id));
 			return;
 		}
 
 		if (subcommand === `number`) {
 			const palNumber = normalizeNumber(interaction.options.getString(`number`));
-			const matches = PALS.filter(palData => normalizeNumber(palData.number) === palNumber);
+			const matches = PALS_BY_NUMBER.get(palNumber) || [];
 
 			if (!matches.length) {
 				await interaction.reply({ content: `Nothing found.`, flags: MessageFlags.Ephemeral });
@@ -615,7 +636,7 @@ module.exports = {
 				return;
 			}
 
-			await interaction.reply(buildPalResponse(matches[0], interaction.user.id));
+			await replyWithAttachmentSafety(interaction, buildPalResponse(matches[0], interaction.user.id));
 			return;
 		}
 

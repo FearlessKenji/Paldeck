@@ -237,6 +237,11 @@ async function validateMutationParentNavigation(breed, parentsPayload) {
 		},
 		user: { id: `smoke-test-user` },
 	});
+	const longNameParentsPayload = await runBreedCommand(breed, `parents`, { child: `Jormuntide Ignis` });
+	const longNameMutationButton = longNameParentsPayload?.components?.flatMap(row => row.components || [])
+		.find(component => component.data?.custom_id?.startsWith(`breed:mutation-parents:`));
+	assert(longNameMutationButton && longNameMutationButton.data.custom_id.length <= 100,
+		`Long-named Pal mutation buttons must stay within Discord's 100-character custom_id limit.`);
 	assert(serializeDiscordPayload(returnedPayload).includes(`Breeding Parents`),
 		`Back to Parent Pairs should restore the originating parent list.`);
 }

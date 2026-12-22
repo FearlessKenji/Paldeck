@@ -2,6 +2,14 @@
 
 Notable changes to Paldeck are documented here.
 
+## v1.13.1 - 2026-12-22 - Performance and Reliability Improvements
+
+- Linked the README's verified Palworld build reference to the checked-in item availability snapshot.
+- Moved the suggestions channel ID out of `database/dbInit.js` into optional `suggestionsChannelId` configuration in `config/config.json` (with a cached SQLite `Channels` fallback) and added cleaner error recovery in `/suggest`.
+- Added hook-invalidated in-memory caching for ban checks, DM forwarding channel lookups, and pending update-channel warnings; SQLite `busy_timeout`; memoized `resolvedItemData()`; precomputed Pal drop, breeding, item-source, and autocomplete indexes; and bounded in-memory session caches.
+- Deferred file-uploading replies and message replacements before Discord's 3-second interaction deadline, fixed deferred slash-command error reporting, shortened breeding/search session IDs to keep long-named Pal button `custom_id`s under 100 characters, fixed owner-vs-expired breeding button messages, and added bounded concurrency with expired-token DM fallback for `/announce patch-notes`.
+- Hardened bot lifecycle and reliability: added Discord `Error`/`ShardError` listeners, bounded message cache/sweeper limits, and clean Sequelize shutdown in `index.js`; preserved `JoinedServers` records during temporary Discord guild outages (`guild.available === false`); fixed `.tar.gz` log-archive date parsing so 30-day archive pruning runs; and guarded error logging against circular `Error.cause` chains.
+
 ## v1.13.0 - 2026-12-15 - Palworld Side by Side
 
 - Read breeding flags and fixed combinations from the verified installed-game tables. Synchronized eight fixed pairings and refreshed breeding order for Palworld build `27199634`.
