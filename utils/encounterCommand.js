@@ -1,6 +1,7 @@
 const path = require(`node:path`);
 const { AttachmentBuilder, EmbedBuilder, MessageFlags, SlashCommandBuilder } = require(`discord.js`);
 const { completionRewards, derivedEncounterHp, encountersFor, findEncounter, GAME_MAX_LEVEL, ROOT_DIR } = require(`./encounterRecommendations.js`);
+const { replyWithAttachmentSafety } = require(`./interactionNavigation.js`);
 
 function normalize(value) {
 	return String(value || ``).toLowerCase().replace(/[^a-z0-9]+/gu, ` `).trim();
@@ -156,7 +157,7 @@ function createEncounterCommand(command) {
 				await interaction.reply({ content: `Choose an encounter from autocomplete for that difficulty.`, flags: MessageFlags.Ephemeral });
 				return;
 			}
-			await interaction.reply(buildPayload(command, difficulty, encounter));
+			await replyWithAttachmentSafety(interaction, buildPayload(command, difficulty, encounter));
 		},
 	};
 }

@@ -27,6 +27,17 @@ function getConfiguredGuildIds(config = {}) {
 	return uniqueIdList(normalizeIdList(config.guildIds ?? config.guildIDs ?? config.guildId ?? config.guildID));
 }
 
+function getConfiguredSuggestionsChannelId(config = {}) {
+	const raw = config.suggestionsChannelId ?? config.suggestionsChannelID ?? config.suggestionChannelId ?? ``;
+	const normalized = String(raw || ``).trim();
+
+	if (!normalized || normalized.includes(`(REQUIRED)`) || normalized.includes(`(OPTIONAL)`)) {
+		return null;
+	}
+
+	return normalized;
+}
+
 function isConfiguredOwner(config = {}, userId) {
 	const ownerIds = getConfiguredOwnerIds(config);
 
@@ -36,6 +47,7 @@ function isConfiguredOwner(config = {}, userId) {
 module.exports = {
 	getConfiguredGuildIds,
 	getConfiguredOwnerIds,
+	getConfiguredSuggestionsChannelId,
 	isConfiguredOwner,
 	normalizeIdList,
 };

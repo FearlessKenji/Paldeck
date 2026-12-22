@@ -204,13 +204,18 @@ function simplifyErrorMessage(message) {
 	return humanMessage || message;
 }
 
-function cleanError(err) {
+function cleanError(err, seen = new Set()) {
 	if (!err) {
 		return null;
 	}
 
+	if (seen.has(err)) {
+		return `[Circular Error]`;
+	}
+
+	seen.add(err);
 	const cause = err.cause instanceof Error ?
-		cleanError(err.cause) :
+		cleanError(err.cause, seen) :
 		err.cause ? safeStringify(err.cause) : null;
 
 	return {
@@ -359,7 +364,8 @@ function parseLogDateName(name) {
 		return null;
 	}
 
-	const date = new Date(`${name}T00:00:00.000Z`);
+	// Build the ISO date from captured digits so .tar.gz archives parse cleanly for 30-day retention cleanup.
+	const date = new Date(`${match[1]}-${match[2]}-${match[3]}T00:00:00.000Z`);
 
 	if (Number.isNaN(date.getTime())) {
 		return null;
@@ -487,6 +493,10 @@ function startLogCleanup({ runImmediately = false } = {}) {
 	cleanupInterval = setInterval(() => {
 		runLogCleanup();
 	}, LOG_CLEANUP_INTERVAL_MS);
+
+	if (typeof cleanupInterval.unref === `function`) {
+		cleanupInterval.unref();
+	}
 
 	return cleanupInterval;
 }
@@ -633,6 +643,7 @@ module.exports = {
 	error,
 	info,
 	initCrashHandlers,
+	parseLogDateName,
 	setLogLevel,
 	startLogCleanup,
 	stopLogCleanup,

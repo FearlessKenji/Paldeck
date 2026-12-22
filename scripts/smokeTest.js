@@ -102,6 +102,7 @@ async function initializeSmokeSearchStorage() {
 		BannedServers,
 		BannedUsers,
 		BotSettings,
+		Channels,
 		JoinedServers,
 		SearchSessions,
 		sequelize,
@@ -113,6 +114,7 @@ async function initializeSmokeSearchStorage() {
 		BannedServers.sync(),
 		BannedUsers.sync(),
 		BotSettings.sync(),
+		Channels.sync(),
 		JoinedServers.sync(),
 		SearchSessions.sync(),
 	]);

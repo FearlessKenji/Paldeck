@@ -92,6 +92,7 @@ $ Copy-Item config/blank.json config/config.json
 
 - botOwner - Copy and paste your Discord user ID for owner-only commands. A comma-separated list or `botOwners` array is also supported.
 - guildId - Copy and paste your Discord server ID for private guild-access commands.
+- suggestionsChannelId - Optional Discord channel ID where `/suggest` submissions are posted. If omitted, Paldeck falls back to an existing `Suggestions` record in SQLite if present.
 
 `.env` and `config/config.json` are ignored by Git. Do not commit bot tokens or private IDs you do not want public.
 
@@ -171,7 +172,7 @@ $ npm run audit:palworld-data
 
 Item availability decisions are stored in `data/itemAvailability.json` with their reviewed Palworld build and rationale. CI validates that snapshot without requiring a game installation:
 
-The current checked-in Palworld data target is build `25246127`. Regenerate all build-keyed snapshots before accepting data from a different installed build.
+The [item availability snapshot](data/itemAvailability.json) records the verified Palworld build. Regenerate all build-keyed snapshots before accepting data from a different installed build.
 
 ```console
 $ npm run validate:item-availability
@@ -289,7 +290,7 @@ $ node scripts/breeding/audit-paldb.js --limit 10
 ```
 
 ## Suggestions
-Use `/suggest` to send a feature idea or feedback message. Suggestions are posted to the suggestions channel configured in the SQLite database and numbered from saved suggestion records.
+Use `/suggest` to send a feature idea or feedback message. Suggestions are posted to the `suggestionsChannelId` configured in `config/config.json` (falling back to any existing SQLite `Suggestions` channel record) and numbered from saved suggestion records.
 
 Do not submit private, confidential, or sensitive information through `/suggest`.
 

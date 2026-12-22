@@ -196,12 +196,24 @@ function resolveItem(itemData, item, lootPools) {
 	};
 }
 
+let cachedDefaultResolvedItemData = null;
+
 function resolvedItemData(itemData = rawItemData) {
+	if (itemData === rawItemData && cachedDefaultResolvedItemData) {
+		return cachedDefaultResolvedItemData;
+	}
+
 	const lootPools = indexedLootPools(itemData);
-	return {
+	const resolved = {
 		...itemData,
 		Items: itemData.Items.map(item => resolveItem(itemData, item, lootPools)),
 	};
+
+	if (itemData === rawItemData) {
+		cachedDefaultResolvedItemData = resolved;
+	}
+
+	return resolved;
 }
 
 function slug(value) {

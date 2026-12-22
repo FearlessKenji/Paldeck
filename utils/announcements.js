@@ -7,10 +7,51 @@ const { error, warn } = require(`./writeLog.js`);
 
 const PATCH_NOTES_PATH = path.resolve(__dirname, `..`, `docs`, `patch-notes.md`);
 const ANNOUNCEMENT_MESSAGE_LIMIT = 1900;
+const BROADCAST_CONCURRENCY = 5;
 const MANAGER_WARNING_LIMIT = 3;
 const MANAGER_WARNING_INTERVAL_MS = 15 * 60 * 1000;
 const MANAGER_WARNING_WINDOW_MS = 24 * 60 * 60 * 1000;
+const WARNING_GUILD_CACHE_TTL_MS = 60 * 1000;
 const RELEASE_HEADING_PATTERN = /^##\s+(v?\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)(?:\s|$)/u;
+
+let warningGuildIdsCache = null;
+let warningGuildIdsLoadPromise = null;
+
+function invalidateWarningGuildCache() {
+	warningGuildIdsCache = null;
+}
+
+for (const hookName of [`afterCreate`, `afterUpsert`, `afterDestroy`, `afterBulkCreate`, `afterBulkDestroy`, `afterUpdate`]) {
+	JoinedServers.removeHook(hookName, `paldeckAnnouncementWarningCache`);
+	JoinedServers.addHook(hookName, `paldeckAnnouncementWarningCache`, invalidateWarningGuildCache);
+}
+
+async function getGuildIdsWithPendingWarnings() {
+	if (warningGuildIdsCache && Date.now() - warningGuildIdsCache.loadedAt < WARNING_GUILD_CACHE_TTL_MS) {
+		return warningGuildIdsCache.ids;
+	}
+
+	if (!warningGuildIdsLoadPromise) {
+		warningGuildIdsLoadPromise = JoinedServers.findAll({
+			attributes: [`guild_id`],
+			raw: true,
+			where: {
+				paldeck_announcement_channel_id: { [Op.ne]: null },
+				paldeck_announcement_warning_key: { [Op.ne]: null },
+			},
+		}).then(rows => {
+			warningGuildIdsCache = {
+				ids: new Set(rows.map(row => String(row.guild_id))),
+				loadedAt: Date.now(),
+			};
+			return warningGuildIdsCache.ids;
+		}).finally(() => {
+			warningGuildIdsLoadPromise = null;
+		});
+	}
+
+	return warningGuildIdsLoadPromise;
+}
 
 const CLEARED_WARNING_STATE = {
 	paldeck_announcement_warning_count: 0,
@@ -324,6 +365,11 @@ async function sendAnnouncementWarningToManager(interaction, now = new Date()) {
 		return false;
 	}
 
+	const pendingWarningGuilds = await getGuildIdsWithPendingWarnings();
+	if (!pendingWarningGuilds.has(String(interaction.guildId))) {
+		return false;
+	}
+
 	const server = await JoinedServers.findByPk(interaction.guildId);
 	if (!server?.paldeck_announcement_channel_id || !server.paldeck_announcement_warning_key) {
 		return false;
@@ -421,6 +467,23 @@ async function sendLatestPatchNotesToGuild(client, guildId, { force = false } = 
 	};
 }
 
+async function runWithConcurrency(items, limit, worker) {
+	let nextIndex = 0;
+	const workerCount = Math.min(limit, items.length);
+	const results = new Array(items.length);
+
+	async function runNext() {
+		while (nextIndex < items.length) {
+			const currentIndex = nextIndex;
+			nextIndex += 1;
+			results[currentIndex] = await worker(items[currentIndex], currentIndex);
+		}
+	}
+
+	await Promise.all(Array.from({ length: workerCount }, runNext));
+	return results;
+}
+
 async function broadcastLatestPatchNotes(client, { force = false } = {}) {
 	const servers = await JoinedServers.findAll({
 		attributes: [`guild_id`, `guild_name`],
@@ -429,24 +492,23 @@ async function broadcastLatestPatchNotes(client, { force = false } = {}) {
 			paldeck_announcement_channel_id: { [Op.ne]: null },
 		},
 	});
-	const results = [];
 
-	for (const server of servers) {
+	const results = await runWithConcurrency(servers, BROADCAST_CONCURRENCY, async server => {
 		try {
 			const result = await sendLatestPatchNotesToGuild(client, server.guild_id, { force });
-			results.push({ ...result, guildName: result.guildName || server.guild_name || `Unknown Server` });
+			return { ...result, guildName: result.guildName || server.guild_name || `Unknown Server` };
 		} catch (err) {
 			error(`Failed to send Paldeck patch notes for guild ${server.guild_id}:`, err);
-			results.push({
+			return {
 				guildId: server.guild_id,
 				guildName: server.guild_name || `Unknown Server`,
 				ok: false,
 				sent: 0,
 				skipped: true,
 				message: err.message,
-			});
+			};
 		}
-	}
+	});
 
 	if (!servers.length) {
 		warn(`Patch-note broadcast skipped because no servers have Paldeck Updates channels configured.`);

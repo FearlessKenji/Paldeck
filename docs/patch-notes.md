@@ -4,6 +4,13 @@ These notes are written for server owners and moderators. They include changes
 that affect setup, day-to-day use, or visible bot behavior. For the full
 developer history, see [CHANGELOG.md](https://github.com/FearlessKenji/Paldeck/blob/main/CHANGELOG.md).
 
+## v1.13.1 - 2026-12-22 - Performance and Reliability Improvements
+
+- **Faster lookups and smoother uploads.** Pal, item, journal, breeding, and encounter commands now acknowledge interactions before uploading images and maps so slow connections do not time out, and autocomplete and repeated lookups respond faster.
+- **Breeding navigation fixes.** Long-named Pals such as **Jormuntide Ignis** no longer fail when opening **View Mutated Egg Parents** on later pages, and breeding buttons now distinguish expired lists from controls owned by another user.
+- **Update subscriptions and server reliability.** Temporary Discord server outages no longer clear a server's `/updates` subscription or stored server settings.
+- **Suggestions configuration and error handling.** Bot administrators can now configure the `/suggest` destination channel via `suggestionsChannelId` in `config/config.json` (falling back to an existing database record), and failed `/suggest` deliveries now report a clear private error message instead of leaving a loading placeholder.
+
 ## v1.13.0 - 2026-12-15 - Palworld Side by Side
 
 - **Extreme bosses.** Use `/tower extreme` or `/raid extreme` for Panthalus and Zenara & Astralym. Both commands show how to unlock each fight, suggested teams, rewards, and how boss HP scales with player count.

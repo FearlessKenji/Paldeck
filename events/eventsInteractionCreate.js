@@ -41,7 +41,12 @@ async function reportInteractionFailure(interaction, context, userMessage, err) 
 	error(context, err);
 
 	try {
-		if (interaction.replied || interaction.deferred) {
+		if (interaction.replied) {
+			await interaction.followUp({ content: userMessage, flags: MessageFlags.Ephemeral });
+		} else if (interaction.deferred && interaction.isChatInputCommand()) {
+			// Replace a deferred slash command's loading placeholder instead of leaving it unresolved.
+			await interaction.editReply({ content: userMessage });
+		} else if (interaction.deferred) {
 			await interaction.followUp({ content: userMessage, flags: MessageFlags.Ephemeral });
 		} else {
 			await interaction.reply({ content: userMessage, flags: MessageFlags.Ephemeral });

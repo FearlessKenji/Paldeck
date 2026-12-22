@@ -355,22 +355,55 @@ function collectMutationParentPairs(parentPals, childRange) {
 	return pairs;
 }
 
-function createMutationParentPairFinder(pals, parentPals, getPal) {
-	const candidates = eligibleMutationChildren(pals);
+function createMutationParentPairFinder(candidates, parentPals, getPal) {
+	const candidateNames = new Set(candidates.map(candidate => candidate.name));
 	const candidateRanges = mutationCandidateRankRanges(candidates);
+	const cache = new Map();
 	return childName => {
 		const child = getPal(childName);
-		if (!child || child.hidden || !candidates.some(candidate => candidate.name === child.name)) {
+		if (!child || child.hidden || !candidateNames.has(child.name)) {
 			return null;
+		}
+		if (cache.has(child.name)) {
+			return cache.get(child.name);
 		}
 		const childRange = candidateRanges.get(child.name);
 		if (!childRange) {
-			return { child, pairs: [] };
+			const emptyResult = { child, pairs: [] };
+			cache.set(child.name, emptyResult);
+			return emptyResult;
 		}
 		const pairs = collectMutationParentPairs(parentPals, childRange);
 		pairs.sort((first, second) => second.probability - first.probability ||
 			first.parentA.name.localeCompare(second.parentA.name) || first.parentB.name.localeCompare(second.parentB.name));
-		return { child, pairs };
+		const result = { child, pairs };
+		cache.set(child.name, result);
+		return result;
+	};
+}
+
+function createParentPairFinder({ parentPals, getPal, calculateForPals, resultHasChild, focusResultChild }) {
+	const cache = new Map();
+	return childName => {
+		const child = getPal(childName);
+		if (!child || !child.canBeChild || child.hidden) {
+			return null;
+		}
+		if (cache.has(child.name)) {
+			return cache.get(child.name);
+		}
+		const pairs = [];
+		for (let firstIndex = 0; firstIndex < parentPals.length; firstIndex += 1) {
+			for (let secondIndex = firstIndex; secondIndex < parentPals.length; secondIndex += 1) {
+				const result = calculateForPals(parentPals[firstIndex], parentPals[secondIndex]);
+				if (resultHasChild(result, child)) {
+					pairs.push(focusResultChild(result, child));
+				}
+			}
+		}
+		const response = { child, pairs };
+		cache.set(child.name, response);
+		return response;
 	};
 }
 
@@ -378,7 +411,11 @@ function createBreedingQueries(state, helpers, calculateForPals) {
 	const { childPals, pals, parentPals } = state;
 	const { focusResultChild, getPal, resultHasChild } = helpers;
 	const mutationCandidates = eligibleMutationChildren(pals);
-	const findMutationParentPairs = createMutationParentPairFinder(pals, parentPals, getPal);
+	const findMutationParentPairs = createMutationParentPairFinder(mutationCandidates, parentPals, getPal);
+	const findParentPairs = createParentPairFinder({
+		calculateForPals, focusResultChild, getPal, parentPals, resultHasChild,
+	});
+	const partnersCache = new Map();
 	function getMutatedChildrenForParents(parentAName, parentBName) {
 		const parentA = getPal(parentAName);
 		const parentB = getPal(parentBName);
@@ -415,35 +452,6 @@ function createBreedingQueries(state, helpers, calculateForPals) {
 		return calculateForPals(parentA, parentB, options.rankModifier);
 	}
 
-	function findParentPairs(childName) {
-		const child = getPal(childName);
-
-		if (!child) {
-			return null;
-		}
-
-		if (!child.canBeChild || child.hidden) {
-			return null;
-		}
-
-		const pairs = [];
-
-		for (let firstIndex = 0; firstIndex < parentPals.length; firstIndex += 1) {
-			for (let secondIndex = firstIndex; secondIndex < parentPals.length; secondIndex += 1) {
-				const result = calculateForPals(parentPals[firstIndex], parentPals[secondIndex]);
-
-				if (resultHasChild(result, child)) {
-					pairs.push(focusResultChild(result, child));
-				}
-			}
-		}
-
-		return {
-			child,
-			pairs,
-		};
-	}
-
 	function findPartners(parentName, childName) {
 		const parent = getPal(parentName);
 		const child = getPal(childName);
@@ -454,6 +462,11 @@ function createBreedingQueries(state, helpers, calculateForPals) {
 
 		if (!parent.canBeParent || !child.canBeChild || parent.hidden || child.hidden) {
 			return null;
+		}
+
+		const cacheKey = `${parent.name}\0${child.name}`;
+		if (partnersCache.has(cacheKey)) {
+			return partnersCache.get(cacheKey);
 		}
 
 		const partners = parentPals
@@ -467,11 +480,13 @@ function createBreedingQueries(state, helpers, calculateForPals) {
 				result: focusResultChild(entry.result, child),
 			}));
 
-		return {
+		const response = {
 			parent,
 			child,
 			partners,
 		};
+		partnersCache.set(cacheKey, response);
+		return response;
 	}
 
 	return {

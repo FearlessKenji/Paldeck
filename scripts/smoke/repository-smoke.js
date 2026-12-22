@@ -179,17 +179,42 @@ async function validateEventsLoad() {
 		isChatInputCommand: () => false,
 		isStringSelectMenu: () => false,
 	});
+
+	// Verify Discord guild outages do not wipe stored server records or /updates subscriptions.
+	const guildDeleteEvent = requireFresh(`events`, `guildDelete.js`);
+	const { JoinedServers } = require(resolveProject(`database`, `dbObjects.js`));
+	const outageGuildId = `530000000000000001`;
+	await JoinedServers.upsert({
+		guild_id: outageGuildId,
+		guild_name: `Outage Smoke Guild`,
+		owner_id: `530000000000000002`,
+		owner_username: `OutageOwner`,
+		paldeck_announcement_channel_id: `530000000000000003`,
+	});
+	try {
+		await guildDeleteEvent.execute({ available: false, id: outageGuildId, name: `Outage Smoke Guild` });
+		assert(await JoinedServers.findByPk(outageGuildId), `Temporary guild outages must not delete JoinedServers records.`);
+		await guildDeleteEvent.execute({ available: true, id: outageGuildId, name: `Outage Smoke Guild` });
+		assert(!await JoinedServers.findByPk(outageGuildId), `Actual guild removals should delete JoinedServers records.`);
+	} finally {
+		await JoinedServers.destroy({ where: { guild_id: outageGuildId } });
+	}
 }
 
 function validateStartupConfigurationOrder() {
 	const source = fs.readFileSync(resolveProject(`index.js`), `utf8`);
 	const ecosystem = requireFresh(`config`, `ecosystem.config.js`);
+	const { parseLogDateName } = requireFresh(`utils`, `writeLog.js`);
 	const configIndex = source.indexOf(`require(\`./config/configCheck.js\`)`);
 	const databaseIndex = source.indexOf(`require(\`./database/dbInit.js\`)`);
 
 	assert(configIndex >= 0 && databaseIndex >= 0 && configIndex < databaseIndex,
 		`index.js must load environment configuration before database modules choose a SQLite driver.`);
 	assert(ecosystem.apps?.[0]?.name === `Paldeck`, `The PM2 process must use the canonical Paldeck name.`);
+	assert(parseLogDateName(`2026-11-01`)?.toISOString() === `2026-11-01T00:00:00.000Z`,
+		`Log cleanup should parse dated log folder names.`);
+	assert(parseLogDateName(`2026-11-01.tar.gz`)?.toISOString() === `2026-11-01T00:00:00.000Z`,
+		`Log cleanup should parse dated .tar.gz archive names for retention pruning.`);
 }
 
 function validateBroadcastSummary(announceCommand) {
@@ -671,20 +696,36 @@ function validateReleaseWorkflow() {
 		`Release workflow must verify lint, smoke, audit, and data checks before publishing.`);
 }
 
-function validateConfigValueHelpers() {
+async function validateConfigValueHelpers() {
 	const {
 		getConfiguredGuildIds,
 		getConfiguredOwnerIds,
+		getConfiguredSuggestionsChannelId,
 		isConfiguredOwner,
 	} = requireFresh(`utils`, `configValues.js`);
+	const { getSuggestionsChannelId } = requireFresh(`utils`, `suggestionsChannel.js`);
+	const { resolvedItemData } = requireFresh(`utils`, `itemData.js`);
+	const { Channels } = require(resolveProject(`database`, `dbObjects.js`));
 	const config = {
 		botOwners: [`111`, `222 333`],
 		guildIds: [`444`, `555,666`],
+		suggestionsChannelId: ` 777888999 `,
 	};
 
 	assert(getConfiguredOwnerIds(config).join(`|`) === `111|222|333`, `Owner ID normalization failed.`);
 	assert(getConfiguredGuildIds(config).join(`|`) === `444|555|666`, `Guild ID normalization failed.`);
+	assert(getConfiguredSuggestionsChannelId(config) === `777888999`, `Suggestions channel ID normalization failed.`);
+	assert(getConfiguredSuggestionsChannelId({ suggestionsChannelId: `` }) === null, `Blank suggestions channel ID should resolve to null.`);
 	assert(isConfiguredOwner(config, `222`), `Owner lookup failed.`);
+	assert(await getSuggestionsChannelId(config) === `777888999`, `Configured suggestions channel ID should take precedence over SQLite fallback.`);
+	assert(resolvedItemData() === resolvedItemData(), `Default resolvedItemData() calls should reuse the memoized catalog.`);
+
+	await Channels.upsert({ id: `123456789012345678`, name: `Suggestions` });
+	try {
+		assert(await getSuggestionsChannelId({}) === `123456789012345678`, `Missing suggestionsChannelId should fall back to the SQLite Channels record.`);
+	} finally {
+		await Channels.destroy({ where: { name: `Suggestions` } });
+	}
 }
 
 function validateGitHygiene(warn = console.warn) {
